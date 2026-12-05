@@ -3,7 +3,7 @@
    Skills are listed in G23_PRACTICE (g23/catalog.js: id, module, file, title, order) and register from
    g23/practice/<module>/<file>.js with G23Practice.register({ id, make(score, rand, recent) -> question, board(q, rand) }),
    after the module's shared kit (g23/practice/<module>/_kit.js).
-   A question: { key, text, say, eq?, input: 'dial' (default, places) | 'choice' (choices, ans = index), fig?, check(v),
+   A question: { key, text, say, eq?, input: 'dial' (default, places) | 'choice' (choices, ans = index; choicesHtml? for rich choices such as stacked fractions, with choices kept as their spoken/aria text), fig?, check(v),
    detect(v) -> tag, tip(tag), explain: { steps, line?: { start, to }, fig?: like q.fig, shown after a miss }, tools, signed? (a sign wheel for negative
    answers), op? ('+' gives addition blocks: both numbers, ready to trade), blocks? (a G23BT config of its own), dialLabels? (e.g. { o: 'Digit' }), lineStart? (where the number line tool
    starts; default a) }. Kinds containing 'story' or 'compare' hide the equation (choosing the operation is the work).
@@ -17,7 +17,7 @@
   var S = window.G23Store, P = window.G23Practice = window.G23Practice || {};
   function el(tag, a, kids) {
     var n = document.createElement(tag); a = a || {};
-    Object.keys(a).forEach(function (k) { if (k === 'text') n.textContent = a[k]; else if (k === 'html') n.innerHTML = a[k]; else if (k.slice(0, 2) === 'on') n[k] = a[k]; else if (a[k] != null && a[k] !== false) n.setAttribute(k, a[k]); });
+    Object.keys(a).forEach(function (k) { if (k === 'text') { if (a[k] != null) n.textContent = a[k]; } else if (k === 'html') { if (a[k] != null) n.innerHTML = a[k]; } else if (k.slice(0, 2) === 'on') n[k] = a[k]; else if (a[k] != null && a[k] !== false) n.setAttribute(k, a[k]); });
     (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
     return n;
   }
@@ -77,6 +77,9 @@
       el('div', { 'class': 'pr-barwrap' }, [el('div', { 'class': 'pr-bar' }, [fill, el('span', { 'class': 'pr-gold', title: 'Gold zone: 90 to 100' })]), el('div', { 'class': 'pr-ticks', html: '<span>0</span><span>50</span><span class="g">🏅 90</span><span>100</span>' }), stats])]);
     app.appendChild(meter);
     var card = el('section', { 'class': 'g23-card pr-card' }); app.appendChild(card);
+    // a double-click on "Got it" or Check must not answer the next question: the second click of a double-click (e.detail > 1) on a new screen is ignored
+    var drawnAt = 0;
+    ['click', 'pointerup', 'dblclick'].forEach(function (ev) { card.addEventListener(ev, function (e) { if (Date.now() - drawnAt < 700 && (e.type === 'dblclick' || e.detail > 1)) { e.stopPropagation(); e.preventDefault(); } }, true); });
 
     function paintMeter(bump) {
       scoreNum.textContent = rec.score; fill.style.width = rec.score + '%';
@@ -103,7 +106,7 @@
       render();
     }
     function openBoard(auto) {
-      screenId++; var B = K.board(cur, R); cur.boarded = true; rec.boards = (rec.boards || 0) + 1; save();
+      screenId++; drawnAt = Date.now(); var B = K.board(cur, R); cur.boarded = true; rec.boards = (rec.boards || 0) + 1; save();
       card.innerHTML = ''; card.classList.remove('has-tool', 'no-left', 'has-fig');
       if (auto) card.appendChild(el('p', { 'class': 'wb-intro', text: 'Those were tricky. Let’s watch one together first.' }));
       var W = G23Board({ title: B.title, steps: B.steps, speak: speak, onDone: render });
@@ -112,7 +115,7 @@
       W.start();
     }
     function render() {
-      screenId++; card.innerHTML = ''; card.classList.remove('has-tool', 'no-left', 'has-fig');
+      screenId++; drawnAt = Date.now(); card.innerHTML = ''; card.classList.remove('has-tool', 'no-left', 'has-fig');
       var sayBtn = el('button', { type: 'button', 'class': 'g23-replay', 'aria-label': 'Hear it again', text: '🔊', onclick: function () { speak(cur.say); } });
       var wbBtn = K.board ? el('button', { type: 'button', 'class': 'pr-wbbtn', text: '📋 Show me an example', onclick: function () { openBoard(false); } }) : null;
       card.appendChild(el('div', { 'class': 'g23-sayrow' }, [sayBtn, el('p', { 'class': 'g23-say', text: cur.text }), wbBtn]));
@@ -134,7 +137,7 @@
       var d, picked = null, done = false, chk = el('button', { type: 'button', 'class': 'g23-check', text: '✓ Check' }), fb = el('div', { 'class': 'g23-fb', role: 'status' });
       if (cur.input === 'choice') {
         var ch = el('div', { 'class': 'g23-choices pr-choices' + (cur.choices.some(function (c) { return String(c).length > 14; }) ? ' long' : ''), role: 'group', 'aria-label': 'Choices' });
-        var btns = cur.choices.map(function (c, i) { var b = el('button', { type: 'button', 'class': 'g23-choice', 'aria-pressed': 'false', text: String(c), onclick: function () { if (done) return; picked = i; btns.forEach(function (x, j) { x.setAttribute('aria-pressed', j === i ? 'true' : 'false'); x.classList.toggle('picked', j === i); }); chk.disabled = false; } }); ch.appendChild(b); return b; });
+        var btns = cur.choices.map(function (c, i) { var b = el('button', { type: 'button', 'class': 'g23-choice', 'aria-pressed': 'false', text: cur.choicesHtml ? null : String(c), html: cur.choicesHtml ? cur.choicesHtml[i] : null, 'aria-label': cur.choicesHtml ? String(c) : null, onclick: function () { if (done) return; picked = i; btns.forEach(function (x, j) { x.setAttribute('aria-pressed', j === i ? 'true' : 'false'); x.classList.toggle('picked', j === i); }); chk.disabled = false; } }); ch.appendChild(b); return b; });
         d = { node: ch, get: function () { return picked; }, lock: function () { done = true; btns.forEach(function (b) { b.disabled = true; }); } };
         chk.disabled = true;
       } else d = G23Dial({ places: cur.places || ['t', 'o'], signed: !!cur.signed, labels: cur.dialLabels });
@@ -158,7 +161,7 @@
     }
 
     function explain(v, tag, before) {
-      var q = cur; card.innerHTML = ''; card.classList.remove('has-tool', 'no-left', 'has-fig');
+      var q = cur; drawnAt = Date.now(); card.innerHTML = ''; card.classList.remove('has-tool', 'no-left', 'has-fig');
       var shown = function (x) { return q.input === 'choice' ? '“' + q.choices[x] + '”' : x < 0 ? '−' + (-x) : String(x); };
       card.appendChild(el('div', { 'class': 'g23-sayrow' }, [el('p', { 'class': 'g23-say pr-no', text: 'Not quite. You answered ' + shown(v) + '. The answer is ' + shown(q.ans) + '.' })]));
       var left = el('div', { 'class': 'pr-left' }), right = el('div', { 'class': 'pr-right pr-why' });
