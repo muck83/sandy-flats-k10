@@ -99,7 +99,7 @@ Between batches the lead also does:
 - The pilot: which classes, and when real accounts are needed.
 
 ## Helper prompt: Practice to 100 for an existing Grade 2–3 lesson
-> Repo /home/user/sandy-flats-arcade (K–10 platform in `k10/`). Build Practice to 100 for the existing module `<id>` (read `k10/g23/modules/<id>.js` for its claims and misconception tags). Follow `k10/curriculum/k10/FLAGSHIP-BRIEF.md`, practice sections only, and copy the pattern of `k10/g23/practice/sub-2d/`.
+> Repo /home/user/sandy-flats-k10 (the K–10 platform). Build Practice to 100 for the existing module `<id>` (read `g23/modules/<id>.js` for its claims and misconception tags). Follow `curriculum/k10/FLAGSHIP-BRIEF.md`, practice sections only, and copy the pattern of `g23/practice/sub-2d/`.
 >
 > Steps:
 > 1. Add 6–12 skills plus a mixed review to `G23_PRACTICE` in `g23/catalog.js`, using the Edit tool, under a new marker for this module.
@@ -112,4 +112,4 @@ Between batches the lead also does:
 > Report the skills, levels, tags and whiteboards.
 
 ## Helper prompt: a new lesson module (Grades 4–10)
-> Build `<id>` ("<title>", <standards>): the lesson, Practice to 100 and whiteboards. Follow `k10/curriculum/k10/FLAGSHIP-BRIEF.md` exactly, plus the research section for this topic (write one first if it is missing). The catalog entry: add a `G23_BUILT` line and a practice marker (the lead does this first). Pick a demo class and student ids for the grade, a port, and a scratch folder.
+> Build `<id>` ("<title>", <standards>): the lesson, Practice to 100 and whiteboards. Follow `curriculum/k10/FLAGSHIP-BRIEF.md` exactly, plus the research section for this topic (write one first if it is missing). The catalog entry: add a `G23_BUILT` line and a practice marker (the lead does this first). Pick a demo class and student ids for the grade, a port, and a scratch folder.

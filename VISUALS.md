@@ -2,7 +2,7 @@
 
 Every manipulative, still figure (`G23Fig.*`), practice picture and whiteboard follows these rules. They come from the
 *Mathematical Visualization Design System* brief, adapted to K–10's own look. The Grade 8 warm-up has its own copy in
-the repository root (`VISUALS.md`); the two projects share no code, only the ideas.
+the `muck83/sandy-flats-arcade` repository (`VISUALS.md` there); the two projects share no code, only the ideas.
 
 The aim: a student reads a figure correctly at a glance, on a laptop, a phone (390 × 844, no scrolling) or a projector,
 with or without colour vision, with or without a screen reader.
