@@ -30,6 +30,9 @@
   - equations (`g10-rat-eq`, rateq): LCD solver with a pinned excluded-values banner, intersection graph, rate bars.
 - **Separation:** the platform has its own repository (`muck83/sandy-flats-k10`, moved out of `sandy-flats-arcade` on 8 Dec 2026, history kept). Old links under `muck83.github.io/sandy-flats-arcade/` (`g23*.html` and `k10/…`) forward here.
 - **Teacher dashboard:** a practice grid per module, demo classes DEMO2 to DEMO10, and help on request ("Show me a picture").
+- **All grades view** (`g23-teach.html#library`): every grade, its concepts (lessons) by strand, and each concept's practice skills, with teacher previews (`g23.html?guest=1`, `g23-practice.html?preview=1`). It also shows:
+  - the planned concepts for Grades 4–10, greyed out, from `curriculum/k10/planned.js` (a CCSS draft until the Phase 0 maps exist; delete a line when that concept is built);
+  - the "In progress" and "Backlog" sections of this file, read live. Keep those two headings so the view can find them.
 - **Spaced review in Practice to 100** (`g23/review.js`), from the Grade 8 warm-up's design:
   - a skill joins review at 70; it comes back after 1, 3, 7, 14 and 30 days, and a miss brings it back tomorrow;
   - a daily quick review of up to 2 questions (`g23-practice.html?review=1`), shown on the home card and skill lists;
@@ -51,7 +54,7 @@
    - students see recommendations;
    - no locks.
 3. ~~Phase 1 of `curriculum/k10/BUILDOUT-PLAN.md`~~: done (Practice to 100 for every Grade 2–3 lesson).
-4. **Phase 0 for Grades 4–10:** curriculum maps per grade (CCSS plus the AISR pacing guides; ask the teacher which Integrated Math sequence they use), then research sections per strand.
+4. **Phase 0 for Grades 4–10:** replace the draft list in `curriculum/k10/planned.js` with curriculum maps per grade (CCSS plus the AISR pacing guides; ask the teacher which Integrated Math sequence they use), then research sections per strand.
 5. **Phases 2–4:** full Grades 4–5, then 6–8, then Integrated Math I–II, built strand by strand with the new tools listed in the plan.
 6. **Finish:**
    - real-device and VoiceOver passes;

@@ -120,6 +120,8 @@
 
   P.run = function (app) {
     var q0 = new URLSearchParams(location.search), me = S.me();
+    // teacher preview from the dashboard (?preview=1): a stand-in student whose scores stay under the id 'preview'
+    if (!me && q0.get('preview')) me = { sid: 'preview', name: 'Teacher preview', pic: '👩‍🏫', cls: '' };
     if (!me) { location.href = 'g23.html'; return; }
     if (q0.get('review')) return reviewPage(app, me);
     if (q0.get('mod') && !q0.get('s')) return listPage(app, q0.get('mod'), me);
