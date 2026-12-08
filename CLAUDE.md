@@ -1,8 +1,17 @@
 # K–10 conceptual maths platform: how to work here
 
-Static site, no build step. Plain HTML, CSS and ES5-style JavaScript, served by GitHub Pages at `…/sandy-flats-arcade/k10/`. The data stays in the browser (`localStorage`). There are no accounts yet.
+Static site, no build step. Plain HTML, CSS and ES5-style JavaScript, served by GitHub Pages at https://muck83.github.io/sandy-flats-k10/ from this repository (`muck83/sandy-flats-k10`). The data stays in the browser (`localStorage`). There are no accounts yet.
 
 **Start each session with `NEXT.md`:** what's done, what's in progress, and the backlog in order.
+
+## Repository rules
+- **No real student data.** The repository is public. Placement files, rosters and names stay off it; the demo classes use invented names.
+- **Pull requests:** open one only when asked, and never merge without the teacher's explicit OK. Squash-merge is the usual choice.
+- **Commits:** end each message with the attribution lines the session provides. Don't put model names in commits or pull requests.
+- **Writing:** plain, short sentences; British/international spelling in student-facing text; no em dashes in student-facing text.
+- **Printable documents** use a white page background.
+- **Keep the repo clean:** don't commit screenshots or test output (`/*.png` and `/shots*/` are ignored); keep scratch files out.
+- **Separate from the Grade 8 project.** The Grade 8 arcade and warm-ups live in `muck83/sandy-flats-arcade` and share nothing with this repository. Its warm-up engine (`warmup-engine.js`, plan in `WARMUP-SIX-MONTH-PLAN.md` there) is a design reference for Practice to 100: borrow ideas such as spaced review at 1, 3, 7, 14 and 30 days, checking assumed skills, credit for prerequisites, the stuck rule after 8 tries, a growth view, looking back at earlier notes, and stretch problems after mastery. Don't copy its code. How these map here is in `NEXT.md` (backlog item "Spaced review").
 
 ## Layout
 | Path | What |
@@ -85,10 +94,10 @@ ElevenLabs is no longer used. Settings, and the sha256 of the model files, are i
 
 **Making the clips:** clone both audio repositories next to the main repository once per session (`narrate.py` says so if one is missing):
 ```
-git clone --depth 1 https://github.com/muck83/sandy-flats-audio-g2-5 ../../sandy-flats-audio-g2-5
-git clone --depth 1 https://github.com/muck83/sandy-flats-audio-g6-10 ../../sandy-flats-audio-g6-10
+git clone --depth 1 https://github.com/muck83/sandy-flats-audio-g2-5 ../sandy-flats-audio-g2-5
+git clone --depth 1 https://github.com/muck83/sandy-flats-audio-g6-10 ../sandy-flats-audio-g6-10
 ```
-Then, after adding or editing a lesson, run from `k10/`:
+Then, after adding or editing a lesson, run from the repository root:
 ```
 python3 g23/tools/narrate.py <module>          # voice new or changed lines only
 python3 g23/tools/narrate.py <module> --list   # check what will be spoken (fractions show as "line  ->  spoken")

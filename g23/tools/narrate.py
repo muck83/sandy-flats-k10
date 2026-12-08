@@ -1,4 +1,4 @@
-"""Voice every narrated line of a lesson module (Kokoro, offline, by default; ElevenLabs with --eleven). Run from k10/:
+"""Voice every narrated line of a lesson module (Kokoro, offline, by default; ElevenLabs with --eleven). Run from the repository root:
 
     python3 g23/tools/narrate.py pv-bundle            # make clips that are missing
     python3 g23/tools/narrate.py pv-bundle --redo     # remake all clips (e.g. after changing the voice)
@@ -33,7 +33,7 @@ def audio_dir(mod):
     g = dict(cat).get(mod)
     if g is None: raise SystemExit('%s is not in g23/catalog.js; add it there first (its grade decides the audio repository)' % mod)
     repo = 'sandy-flats-audio-' + ('g6-10' if int(g) >= 6 else 'g2-5')
-    base = os.environ.get('G23_AUDIO_DIR') or os.path.dirname(os.path.dirname(os.path.dirname(ROOT)))
+    base = os.environ.get('G23_AUDIO_DIR') or os.path.dirname(os.path.dirname(ROOT))
     d = os.path.join(base, repo)
     if not os.path.isdir(os.path.join(d, '.git')):
         raise SystemExit('No checkout of %s at %s. Clone it next to the main repository:\n    git clone --depth 1 https://github.com/muck83/%s %s' % (repo, d, repo, d))

@@ -90,7 +90,7 @@
   G.key = function (s) { return fnv(spoken(s)); };
   // narration clips live in two separate repositories, each its own GitHub Pages site (1 GB each): Grades 2-5 and 6-10,
   // by the module's grade in g23/catalog.js. g23/tools/narrate.py writes them with the same rule (see "Narration" in
-  // k10/CLAUDE.md). window.G23_AUDIO_BASE overrides the address, e.g. to test clips from a local checkout.
+  // CLAUDE.md). window.G23_AUDIO_BASE overrides the address, e.g. to test clips from a local checkout.
   G.audioBand = function (id) { var b = (window.G23_BUILT || []).filter(function (x) { return x.id === id; })[0]; return b && +b.grade >= 6 ? 'g6-10' : 'g2-5'; };
   G.clipUrl = function (id, key) { return (window.G23_AUDIO_BASE || 'https://muck83.github.io/sandy-flats-audio-' + G.audioBand(id) + '/') + id + '/' + key + '.mp3'; };
   // a module with autoFrac: true also has its plain slash fractions (3/4, 2/(x + 1)) drawn stacked in captions, feedback,

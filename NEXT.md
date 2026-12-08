@@ -28,7 +28,7 @@
   - graphs (`g10-rat-graphs`, ratgraph): zoom table, a/h/k sliders, holes;
   - expressions (`g10-rat-expr`, ratexpr): factor chips that refuse to cancel terms, common-denominator builder;
   - equations (`g10-rat-eq`, rateq): LCD solver with a pinned excluded-values banner, intersection graph, rate bars.
-- **Separation:** the platform lives in `k10/`, apart from the Grade 8 arcade and warm-ups. Old `g23*.html` links at the repository root redirect here.
+- **Separation:** the platform has its own repository (`muck83/sandy-flats-k10`, moved out of `sandy-flats-arcade` on 8 Dec 2026, history kept). Old links under `muck83.github.io/sandy-flats-arcade/` (`g23*.html` and `k10/…`) forward here.
 - **Teacher dashboard:** a practice grid per module, demo classes DEMO2 to DEMO10, and help on request ("Show me a picture").
 - **Spaced review in Practice to 100** (`g23/review.js`), from the Grade 8 warm-up's design:
   - a skill joins review at 70; it comes back after 1, 3, 7, 14 and 30 days, and a miss brings it back tomorrow;
@@ -101,12 +101,12 @@ Between batches the lead also does:
 > Repo /home/user/sandy-flats-arcade (K–10 platform in `k10/`). Build Practice to 100 for the existing module `<id>` (read `k10/g23/modules/<id>.js` for its claims and misconception tags). Follow `k10/curriculum/k10/FLAGSHIP-BRIEF.md`, practice sections only, and copy the pattern of `k10/g23/practice/sub-2d/`.
 >
 > Steps:
-> 1. Add 6–12 skills plus a mixed review to `G23_PRACTICE` in `k10/g23/catalog.js`, using the Edit tool, under a new marker for this module.
-> 2. Only create files in `k10/g23/practice/<id>/`. No commits.
+> 1. Add 6–12 skills plus a mixed review to `G23_PRACTICE` in `g23/catalog.js`, using the Edit tool, under a new marker for this module.
+> 2. Only create files in `g23/practice/<id>/`. No commits.
 >
 > Verify:
-> - `node k10/g23/tools/validate-practice.js <id> 1500` passes;
-> - a browser run of every skill at 1366x768 and 390x844 (via `k10/g23/tools/serve.js`) shows no errors and no scrolling.
+> - `node g23/tools/validate-practice.js <id> 1500` passes;
+> - a browser run of every skill at 1366x768 and 390x844 (via `g23/tools/serve.js`) shows no errors and no scrolling.
 >
 > Report the skills, levels, tags and whiteboards.
 

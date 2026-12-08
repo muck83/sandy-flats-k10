@@ -3,8 +3,8 @@ Usage: python3 g23/tools/status.py"""
 import json, os, re, subprocess
 ids = subprocess.check_output(['node', '-e', "global.window={};eval(require('fs').readFileSync('g23/catalog.js','utf8'));console.log(JSON.stringify(window.G23_BUILT))"])
 rows = json.loads(ids)
-# clips are in the audio repositories cloned next to the main one (see "Narration" in k10/CLAUDE.md)
-BASE = os.environ.get('G23_AUDIO_DIR') or os.path.join('..', '..')
+# clips are in the audio repositories cloned next to the main one (see "Narration" in CLAUDE.md)
+BASE = os.environ.get('G23_AUDIO_DIR') or '..'
 def narr(i, grade):
     d = os.path.join(BASE, 'sandy-flats-audio-' + ('g6-10' if int(grade or 2) >= 6 else 'g2-5'), i)
     if not os.path.isdir(d): return 'needs narration'
