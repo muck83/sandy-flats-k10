@@ -120,6 +120,7 @@
 
   P.run = function (app) {
     var q0 = new URLSearchParams(location.search), me = S.me();
+    q0goal = q0.get('goal') || '';
     // teacher preview from the dashboard (?preview=1): a stand-in student whose scores stay under the id 'preview'
     if (!me && q0.get('preview')) me = { sid: 'preview', name: 'Teacher preview', pic: '👩‍🏫', cls: '' };
     if (!me) { location.href = 'g23.html'; return; }
@@ -160,6 +161,7 @@
     var rb = reviewBanner(me); if (rb) app.appendChild(rb);
     app.appendChild(el('section', { 'class': 'g23-card pr-listcard' }, [el('p', { 'class': 'pr-listhint', text: 'Pick a skill. Answer questions to grow your score to 100.' }), list]));
   }
+  var q0goal = '';
   function runSkill(app, id, me, opts) {
     opts = opts || {}; var queue = opts.queue || null, reviewing = !!queue, revTotal = queue ? queue.length : 0, revDone = 0, revRight = 0, pendingStuck = null;
     var K = P.skills[id];
@@ -180,6 +182,9 @@
     var meter = el('section', { 'class': 'pr-meter', 'aria-label': 'Practice score' }, [
       el('div', { 'class': 'pr-scorebox' }, [el('span', { text: 'Score' }), scoreNum]),
       el('div', { 'class': 'pr-barwrap' }, [el('div', { 'class': 'pr-bar' }, [fill, el('span', { 'class': 'pr-gold', title: 'Gold zone: 90 to 100' })]), el('div', { 'class': 'pr-ticks', html: '<span>0</span><span>50</span><span class="g">🏅 90</span><span>100</span>' }), stats])]);
+    // a practice goal from the teacher (?goal=<id>): a target line on the bar, and a mark once it is reached
+    var goal = reviewing ? null : (S.practiceAssignments ? S.practiceAssignments().filter(function (g) { return g.id === q0goal && g.skills.indexOf(id) >= 0; })[0] : null), goalBar = null;
+    if (goal) { goalBar = el('span', { 'class': 'pr-target', style: 'left:' + goal.target + '%', title: 'Your goal: ' + goal.target }); meter.querySelector('.pr-bar').appendChild(goalBar); meter.classList.add('pr-goalmeter'); }
     app.appendChild(meter);
     var card = el('section', { 'class': 'g23-card pr-card' }); app.appendChild(card);
     // a double-click on "Got it" or Check must not answer the next question: the second click of a double-click (e.detail > 1) on a new screen is ignored
@@ -193,6 +198,18 @@
       meter.classList.toggle('gold', rec.score >= 90);
       var mins = Math.round((Date.now() - sessionStart) / 60000);
       stats.textContent = sessionQ + (sessionQ === 1 ? ' question' : ' questions') + ' today · ' + mins + ' min';
+      if (goal) {
+        var reached = S.goalReached(goal, me.sid, id);
+        if (!reached && rec.score >= goal.target) { S.goalMark(goal.id, me.sid, id); reached = true; }
+        meter.classList.toggle('pr-goalmet', reached);
+        if (!reached) stats.textContent = '🎯 Goal ' + goal.target + ' · ' + stats.textContent;
+        else {
+          var nxt = goal.skills.filter(function (k) { return !S.goalReached(goal, me.sid, k); })[0], nm = nxt && (P.list().filter(function (x) { return x.id === nxt; })[0] || {}).title;
+          stats.textContent = '';
+          stats.appendChild(el('b', { 'class': 'pr-goalok', text: '✓ Goal reached ' }));
+          stats.appendChild(nxt ? el('a', { href: 'g23-practice.html?s=' + nxt + '&goal=' + goal.id, text: 'Next: ' + (nm || 'skill') + ' ➜' }) : el('a', { href: 'g23.html', text: 'All goals done ➜' }));
+        }
+      }
       if (bump) { scoreNum.classList.remove('up', 'down'); void scoreNum.offsetWidth; scoreNum.classList.add(bump); }
     }
     function save() { S.savePractice(me.sid, id, rec); }

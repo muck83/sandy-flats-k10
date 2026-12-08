@@ -42,7 +42,7 @@ Each item is marked **done**, **partly done** or **next**, with the reason when 
 | Item | Status |
 |---|---|
 | Three visible stages instead of seven | **Done.** Explore, Understand and Master (and Review for a check-back), each with a progress bar. |
-| Design tokens and type | **Done.** Navigation #254761, Mastery #398266, Discovery #D5A24D, Support #6C9BC6, Canvas #FCFBF7, Nunito Sans, touch targets of at least 48 px. |
+| Design tokens and type | **Done.** Navigation #1B3A8C, Mastery #13806B, Discovery #E0A526, Support #5B8DEF, Canvas #FFFFFF, Nunito Sans (December 2026 theme; first set as #254761, #398266, #D5A24D, #6C9BC6, #FCFBF7), touch targets of at least 48 px. |
 | Sound helpful, not required | **Done.** Every line is written on screen. The opening screen says so, and sound and Arabic choices are remembered. Arabic text is marked right to left. |
 | Restart behind confirmation | **Done.** It's a small link at the bottom with a confirmation. |
 | Session progress separate from mastery status | **Done.** "Session complete" is shown separately from Not yet assessed, Developing, Mastered (with check-back due) or Review due. Small samples show "2 of 2" and "only a little evidence so far" instead of a percentage. |

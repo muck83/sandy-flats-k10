@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teacher · Grade 2–3 Maths</title>
+<title>Teacher · Sandy Flats Maths</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800;6..12,900&display=swap">
-<link rel="stylesheet" href="g23/g23.css?v=20261208e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800;6..12,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="g23/g23.css?v=20261208t">
 <link rel="stylesheet" href="g23/arrays.css?v=20261208e">
 <link rel="stylesheet" href="g23/bar.css?v=20261208e">
 <link rel="stylesheet" href="g23/shapes.css?v=20261208e">
@@ -32,12 +32,12 @@
 <link rel="stylesheet" href="g23/dnl.css?v=20261208e">
 <link rel="stylesheet" href="g23/decgrid.css?v=20261208e">
 <link rel="stylesheet" href="g23/gear.css?v=20261208a">
-<link rel="stylesheet" href="g23/teach.css?v=20261208g">
+<link rel="stylesheet" href="g23/teach.css?v=20261208t">
 </head><body class="td">
 <a class="td-skip" href="#main">Skip to content</a>
 <div class="td-shell">
   <aside class="td-side" aria-label="Teacher navigation">
-    <div class="td-brand"><span class="td-logo" aria-hidden="true">▦</span><div><b>Grade 2–3 Maths</b><small>Teacher dashboard</small></div></div>
+    <div class="td-brand"><span class="td-logo" aria-hidden="true">⚙</span><div><b>Sandy Flats Maths</b><small>Grades 2–10 · teacher dashboard</small></div></div>
     <nav class="td-nav">
       <a href="#today" data-nav="today"><span aria-hidden="true">◎</span>Today</a>
       <a href="#classes" data-nav="classes"><span aria-hidden="true">▤</span>Classes</a>
@@ -49,7 +49,7 @@
       <a href="#studio" data-nav="studio"><span aria-hidden="true">✎</span>Teaching Studio</a>
     </nav>
     <div class="td-side-foot">
-      <div class="td-me">👩‍🏫 <b>Demo Teacher</b><small>2 demo classes · invented students</small></div>
+      <div class="td-me">👩‍🏫 <b>Demo Teacher</b><small>9 demo classes · invented students</small></div>
       <a href="g23.html">Student view →</a>
       <a href="curriculum/grade2-3/teacher-guide.html" target="_blank" rel="noopener">Teacher guide (print) ↗</a>
       <a href="../index.html">← Sandy Flats</a>
@@ -76,7 +76,7 @@
 <script src="curriculum/k10/planned.js?v=20261208f"></script>
 <script src="curriculum/k10/progressions.js?v=20261208a"></script>
 <script src="g23/gear.js?v=20261208a"></script>
-<script src="g23/store.js?v=20261208e"></script>
+<script src="g23/store.js?v=20261208t"></script>
 <script src="g23/review.js?v=20261208e"></script>
 <script src="g23/seed.js?v=20261208e"></script>
 <script src="g23/evidence.js?v=20261208e"></script>
@@ -120,6 +120,7 @@
 (function () {
   var S = G23Store; S.ensureSeed();
   var built = {}; (window.G23_BUILT || []).forEach(function (b) { built[b.id] = b; });
+  var hasPr = {}; (window.G23_PRACTICE || []).forEach(function (p) { hasPr[p.module] = true; });
   var MODES = [['adaptive', 'Adaptive learning (recommended)', 'Starts with questions, investigates any mistakes, and teaches only what each student needs.'],
     ['introduce', 'Introduce', 'Builds the concept from the beginning, with the full discovery lesson.'],
     ['practice', 'Practice', 'Focuses on the skill, with short support when needed.'],
@@ -164,8 +165,12 @@
       var row = document.createElement('div'); row.className = 'tl-row'; row.dataset.mod = m.id;
       var pc = paceFor(m.id).filter(function (w) { return /^Unit/.test(w.unit); })[0];
       row.innerHTML = '<div><b>' + esc(m.title) + '</b><small>' + (m.strandName ? esc(m.strandName) + ' · ' : '') + 'Grade ' + esc(m.grade) + ' · ' + esc(m.standards.join(', ')) + (pc ? ' · <span class="tl-pc">AISR Grade 3 ' + esc(pc.unit.split(':')[0]) + ', ' + fmt(pc.from) + '</span>' : '') + '</small></div>' +
-        (built[m.id] ? '<button class="tl-assign" type="button">Assign</button>' : '<span class="tl-soon">In development</span>');
+        (built[m.id] ? '<span class="tl-btns"><button class="tl-assign" type="button">Assign lesson</button>' + (hasPr[m.id] ? '<button class="tl-assign tl-pr" type="button">Assign practice</button>' : '') + '</span>' : '<span class="tl-soon">In development</span>');
       if (built[m.id]) row.querySelector('.tl-assign').onclick = function () { toggle(row, m); };
+      if (built[m.id] && hasPr[m.id]) row.querySelector('.tl-pr').onclick = function () {
+        if (open) { var same = open.dataset.id === 'pr:' + m.id; open.remove(); open = null; if (same) return; }
+        var p = document.createElement('div'); p.className = 'tl-panel'; p.dataset.id = 'pr:' + m.id; p.appendChild(G23Dash.practiceForm({ module: m.id })); row.appendChild(p); open = p;
+      };
       list.appendChild(row);
     });
   }
@@ -221,6 +226,6 @@
   document.getElementById('reset').onclick = function () { if (confirm('Reset all demo data (assignments, student work, teacher notes, sign-ins) and reload the simulated classes?')) { S.resetDemo(); S.seed(); location.hash = '#today'; location.reload(); } };
 })();
 </script>
-<script src="g23/dash.js?v=20261208h"></script>
+<script src="g23/dash.js?v=20261208t"></script>
 <script src="g23/viz.js?v=20261208e"></script>
 </body></html>

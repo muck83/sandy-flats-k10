@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grade 2–3 Maths · Sandy Flats</title>
+<title>Sandy Flats Maths · Sandy Flats</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800;6..12,900&family=Nunito:wght@800;900&display=swap">
-<link rel="stylesheet" href="g23/g23.css?v=20261208e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800;6..12,900&family=Nunito:wght@800;900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="g23/g23.css?v=20261208t">
 <link rel="stylesheet" href="g23/arrays.css?v=20261208e">
 <link rel="stylesheet" href="g23/bar.css?v=20261208e">
 <link rel="stylesheet" href="g23/shapes.css?v=20261208e">
@@ -37,7 +37,7 @@
   <div id="app"></div>
 </main>
 <script src="g23/catalog.js?v=20261208e"></script>
-<script src="g23/store.js?v=20261208e"></script>
+<script src="g23/store.js?v=20261208t"></script>
 <script src="g23/review.js?v=20261208e"></script>
 <script src="g23/seed.js?v=20261208e"></script>
 <script src="g23/evidence.js?v=20261208e"></script>
@@ -131,7 +131,18 @@
           el('div', {}, [el('div', { 'class': 'g23-kicker', text: i ? 'Also assigned' : 'Today\'s assignment' }), el('h2', { text: b.icon + ' ' + b.title }), el('p', { text: st.t + (a.minutes ? ' · about ' + a.minutes + ' minutes' : '') })]),
           el('a', { 'class': 'g23-go', href: 'g23.html?m=' + a.module + '&asg=' + a.id, text: st.k === 'new' ? 'Start ➜' : st.k === 'done' ? 'See my work' : 'Continue learning ➜' })]));
       });
-    } else wrap.appendChild(el('section', { 'class': 'g23-today' }, [el('div', {}, [el('div', { 'class': 'g23-kicker', text: 'Today' }), el('h2', { text: 'No assignment yet' }), el('p', { text: 'Explore a skill below while you wait.' })])]));
+    } else if (!S.practiceForStudent(me.sid).length) wrap.appendChild(el('section', { 'class': 'g23-today' }, [el('div', {}, [el('div', { 'class': 'g23-kicker', text: 'Today' }), el('h2', { text: 'No assignment yet' }), el('p', { text: 'Explore a skill below while you wait.' })])]));
+    // practice goals set by the teacher: skills to grow to a target score (70 to 100), no lesson
+    var prById = {}; (window.G23_PRACTICE || []).forEach(function (p) { prById[p.id] = p; });
+    S.practiceForStudent(me.sid).forEach(function (a) {
+      var b = byId[a.module] || { title: a.module, icon: '🎯' }, ok = a.skills.map(function (id) { return S.goalReached(a, me.sid, id); }), done = ok.filter(Boolean).length, next = a.skills.filter(function (id, i) { return !ok[i]; })[0];
+      var due = a.due ? new Date(a.due + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+      var rows = el('ul', { 'class': 'g23-goals' }, a.skills.map(function (id, i) { var p = prById[id] || { title: id, icon: '🎯' }, r = S.practice(me.sid, id); return el('li', {}, [el('a', { href: 'g23-practice.html?s=' + id + '&goal=' + a.id }, [el('span', { text: (p.icon || '🎯') + ' ' + p.title }), el('b', { 'class': ok[i] ? 'ok' : '', text: ok[i] ? '✓ ' + a.target : (r ? r.score : 0) + ' / ' + a.target })])]); }));
+      wrap.appendChild(el('section', { 'class': 'g23-today g23-goal' + (done === a.skills.length ? ' done' : '') }, [
+        el('div', {}, [el('div', { 'class': 'g23-kicker', text: '🎯 Practice goal' + (due ? ' · by ' + due : '') }), el('h2', { text: b.icon + ' ' + (a.skills.length === 1 ? (prById[a.skills[0]] || {}).title || b.title : b.title) }),
+          el('p', { text: done === a.skills.length ? 'Goal reached on every skill. Well done!' : 'Reach ' + a.target + ' on ' + (a.skills.length === 1 ? 'this skill' : 'each skill') + '. ' + done + ' of ' + a.skills.length + ' done.' }), a.skills.length > 1 ? rows : null]),
+        done === a.skills.length ? el('span', { 'class': 'g23-goalbadge', text: '🏅' }) : el('a', { 'class': 'g23-go', href: 'g23-practice.html?s=' + next + '&goal=' + a.id, text: done ? 'Keep going ➜' : 'Start ➜' })]));
+    });
     // Practice to 100: one card per module with practice skills, for this child's grade (the list page has every skill)
     var prCls = S.cls(me.cls), prAll = (window.G23_PRACTICE || []).filter(function (p) { return !prCls || !p.grade || p.grade === prCls.grade; }), prMods = [];
     prAll.forEach(function (p) { if (prMods.indexOf(p.module) < 0) prMods.push(p.module); });

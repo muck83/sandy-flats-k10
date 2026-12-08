@@ -3,6 +3,8 @@
 **Last updated:** 8 December 2026.
 
 ## Done
+- **Practice-only assignments (8 December 2026):** a teacher can assign one or more practice skills with no lesson, with a target score from 70 to 100 (default 80, remembered). Assign from the Curriculum list ("Assign practice"), from a gear's panel, or per skill. Students see a "Practice goal" card on their home page with each skill's score against the target; in Practice to 100 the bar shows the target line, and reaching it is marked once (`S.goalMark`) so a later drop doesn't undo it. The class page shows an "Assigned practice" table (✓ reached, current score, ⚠ stuck) with Remove. Storage: `pasg` and `pgoal.*` in `g23/store.js`.
+- **New theme "drafting workshop" (8 December 2026):** blueprint blue (`--nav #1B3A8C`, sidebar `#10245C` with a faint drafting grid), brass (`--brass #C8962E`) and teal mastery (`#13806B`) on white; cool neutrals replace the beige ones. Space Grotesk for page titles, Inter for the teacher pages; lesson screens keep Nunito Sans so layouts don't move. Brand renamed "Sandy Flats Maths" (Grades 2–10) with a ⚙ logo. Manipulative colours (VISUALS meaning colours) are unchanged.
 - **Grades 2–3:** all 46 lesson modules on the curriculum map, and Practice to 100 with whiteboards for every one of them (46 modules, about 600 skills in all; batches A–F of the ten-hour run below).
 - **New Grade 4–5 modules (batch G),** each with a research section, lesson, Practice to 100 and whiteboards:
   - `g4-mult` multi-digit multiplication (new area-model tool `pvarea`)
