@@ -1,4 +1,4 @@
-"""Voice every narrated line of a Grade 2-3 module (Kokoro, offline, by default; ElevenLabs with --eleven).
+"""Voice every narrated line of a lesson module (Kokoro, offline, by default; ElevenLabs with --eleven). Run from k10/:
 
     python3 g23/tools/narrate.py pv-bundle            # make clips that are missing
     python3 g23/tools/narrate.py pv-bundle --redo     # remake all clips (e.g. after changing the voice)
@@ -26,8 +26,14 @@ VOICE = json.load(open(os.path.join(HERE, 'voice.json')))
 
 EXTRACT = r"""
 const fs = require('fs'); const lines = new Set();
-global.window = global; global.G23 = { S: (c, s) => { const t = s ? c + '¦' + s : c; lines.add(s || c); return t; }, module: () => {} };
+global.window = global; let MOD = {};
+global.G23 = { S: (c, s) => { const t = s ? c + '¦' + s : c; lines.add(s || c); return t; }, module: (m) => { MOD = m || {}; } };
 const src = fs.readFileSync(process.argv[1], 'utf8');
+// fractions are spoken as the page's browser voice speaks them (G23Frac.say, after G23Frac.auto in an autoFrac module):
+// {{frac:3|4}} and, with autoFrac, 3/4 become 'three quarters'; the clip's key stays the hash of the line as written
+const eng = fs.readFileSync(require('path').join(require('path').dirname(process.argv[1]), '..', 'engine.js'), 'utf8');
+const a = eng.indexOf('window.G23Frac = '), b = eng.indexOf('})();', eng.indexOf('return { has: has', a)) + 5;
+eval(eng.slice(a, b)); const FR = global.G23Frac;
 // shared helper files (g23/modules/_*.js) load first, as on the pages (only the module's own source is scanned for S('...')
 // literals below, so keep literal narrated lines in the modules, not in the shared files)
 const dir = require('path').dirname(process.argv[1]);
@@ -40,7 +46,8 @@ const lit = String.raw`'((?:[^'\\]|\\.)*)'`;
 const re = new RegExp(String.raw`\bS\(\s*` + lit + String.raw`(?:\s*,\s*` + lit + String.raw`)?\s*\)`, 'g');
 const unq = (x) => x.replace(/\\(.)/g, '$1');
 for (const m of src.matchAll(re)) lines.add(m[2] !== undefined ? unq(m[2]) : unq(m[1]));
-console.log(JSON.stringify([...lines]));
+const say = (l) => FR.say(MOD.autoFrac ? FR.auto(l, MOD.autoFrac) : l);
+console.log(JSON.stringify([...lines].map((l) => [l, say(l)])));
 """
 
 def fnv(s):
@@ -94,7 +101,7 @@ def kokoro_engine():
 def voice_kokoro(text, out):
     import soundfile as sf
     cfg = VOICE['kokoro']
-    a, sr = kokoro_engine().create(re.sub(r'\s*~+\s*', ', ', text).strip(' ,'), voice=cfg['voice'], speed=cfg['speed'], lang=cfg['lang'])
+    a, sr = kokoro_engine().create(re.sub(r',\s*([,.?!:;])', r'\1', re.sub(r'\s*~+\s*', ', ', text)).strip(' ,'), voice=cfg['voice'], speed=cfg['speed'], lang=cfg['lang'])
     with tempfile.TemporaryDirectory() as d:
         w = os.path.join(d, 'a.wav'); sf.write(w, a, sr)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-af', 'loudnorm=I=%d:TP=-1.5:LRA=11' % cfg['loudness_lufs'],
@@ -107,10 +114,10 @@ def main():
     src = os.path.join(ROOT, 'modules', mod + '.js')
     lines = json.loads(subprocess.check_output(['node', '-e', EXTRACT, src]).decode())
     if '--list' in sys.argv:
-        for l in lines: print(fnv(l), l)
+        for l, t in lines: print(fnv(l), t if t == l else l + '  ->  ' + t)
         return
     out = os.path.join(ROOT, 'audio', mod); os.makedirs(out, exist_ok=True)
-    want = {fnv(l): l for l in lines if l.replace("~", "").strip(" ,")}
+    want = {fnv(l): t for l, t in lines if t.replace("~", "").strip(" ,")}
     eleven = '--eleven' in sys.argv or VOICE.get('engine') != 'kokoro'
     speak = voice if eleven else voice_kokoro
     made = chars = 0

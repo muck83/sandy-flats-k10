@@ -262,7 +262,7 @@
     if (lv <= 2) return numQ({ key: p.key, kind: 'unit-dial', level: lv, ans: u, wrong: [[c * n, 'divide-wrong-way'], [c - n, 'additive-scaling']], steps: steps, data: { n: n, c: c },
       text: r.s(n, c) + ' How many ' + per + '?', fig: F('dnl', { a: n, b: c, batches: 1, split: lv === 1 ? n : 1, names: r.names, hideBot: lv === 1 ? [1] : [], sel: lv === 1 ? 1 : null }),
       figDone: F('dnl', { a: n, b: c, batches: 1, split: n, names: r.names, sel: 1 }) });
-    var inv = r2(n / c);
+    var inv = '1/' + u; // n ÷ c = n ÷ (n × u) = 1/u exactly: a fraction, as textbooks write it (not a rounded 0.33)
     if (lv === 3) return choiceQ({ key: p.key, kind: 'unit-pick', level: lv, text: r.s(n, c) + ' What is the unit rate in ' + per + '?', steps: steps, data: { n: n, c: c },
       opts: [{ t: u + ' ' + per, ok: true }, { t: inv + ' ' + per, tag: 'divide-wrong-way' }, { t: u + ' ' + r.ones + ' per ' + r.what.replace(/s$/, ''), tag: 'unit-rate-unit-missing' }, { t: String(u), tag: 'unit-rate-unit-missing' }] }, R);
     var other = r.ones + ' per ' + r.what.replace(/s$/, '');
@@ -276,7 +276,7 @@
     var steps = [{ say: n + ' kg of dates cost ' + c + ' riyals. What is the price of 1 kg? Draw the batch on a double number line.', ink: dnlFrame(yT, yB, 'dates (kg)', 'riyals').concat(dnlTick(X(0), yT, yB, 0, 0), dnlTick(X(n), yT, yB, n, c)) },
       { say: 'Split the batch into ' + n + ' equal pieces, so a tick lands on 1 kg.', ink: ticks },
       { say: 'Split the riyals the same way: ' + c + ' ÷ ' + n + ' = ' + u + '. That is ' + u + ' riyals per kg.', ink: [A(X(1), yB + 30, u), T(300, 300, c + ' ÷ ' + n + ' = ' + u + ' riyals per kg', 'lab good')] }];
-    if (q.level >= 3) steps.push({ say: 'The other unit rate goes the other way: ' + n + ' ÷ ' + c + ' kg per riyal. Always name the units.', ink: [T(300, 60, n + ' ÷ ' + c + ' = ' + r2(n / c) + ' kg per riyal', 'small')] });
+    if (q.level >= 3) steps.push({ say: 'The other unit rate goes the other way: ' + n + ' ÷ ' + c + ' kg per riyal. Always name the units.', ink: [T(300, 60, n + ' ÷ ' + c + ' = 1/' + u + ' kg per riyal', 'small')] });
     return { title: 'Finding the 1 mark', steps: steps };
   }
 
@@ -331,7 +331,7 @@
     var tot = (a + b) * u, w = 52, x0 = 150, diff = q.data.mode === 'diff';
     var steps = [{ say: 'Red to yellow beads is ' + a + ' : ' + b + '. ' + (diff ? 'There are ' + (b - a) * u + ' more yellow than red.' : 'There are ' + tot + ' beads.') + ' Draw ' + a + ' boxes for red and ' + b + ' for yellow, all the same size.', ink: tapeRow(x0, 50, a, w, 'red').concat(tapeRow(x0, 110, b, w, 'yellow')) }];
     if (diff) steps.push({ say: 'The extra yellow boxes are the difference: ' + (b - a) + ' boxes make ' + (b - a) * u + '.', ink: [L(x0 + a * w, 168, x0 + b * w, 168, 'ring'), T(x0 + (a + b) * w / 2, 196, (b - a) * u, 'small red')] });
-    else steps.push({ say: 'All ' + (a + b) + ' boxes together make ' + tot + '.', ink: [{ t: 'path', d: 'M' + (x0 + b * w + 14) + ' 50 q12 0 12 12 v38 q0 8 10 8 q-10 0 -10 8 v38 q0 12 -12 12', cls: 'axis' }, TL(x0 + b * w + 46, 116, tot, 'lab')] });
+    else steps.push({ say: 'All ' + (a + b) + ' boxes together make ' + tot + '.', ink: [{ t: 'path', d: 'M' + (x0 + Math.max(a, b) * w + 14) + ' 50 q12 0 12 12 v38 q0 8 10 8 q-10 0 -10 8 v38 q0 12 -12 12', cls: 'axis' }, TL(x0 + Math.max(a, b) * w + 46, 116, tot, 'lab')] });  // (past the longer row, red or yellow)
     steps.push({ say: 'So one box is ' + (diff ? (b - a) * u + ' ÷ ' + (b - a) : tot + ' ÷ ' + (a + b)) + ' = ' + u + '.', ink: tapeFill(x0, 50, a, w, u).concat(tapeFill(x0, 110, b, w, u)) });
     steps.push({ say: 'Red is ' + a + ' × ' + u + ' = ' + a * u + ', yellow is ' + b + ' × ' + u + ' = ' + b * u + '.', ink: [T(300, 250, 'red ' + a * u + ', yellow ' + b * u, 'lab good'), T(300, 300, R_(a, b) + ' × ' + u + ' = ' + R_(a * u, b * u), 'small')] });
     if (q.level >= 3) steps.splice(1, 0, { say: 'A trap: ' + a + ' : ' + b + ' does not mean red is ' + a + '/' + b + ' of all the beads. Count all the boxes.', ink: [TL(430, 40, a + '/' + b + ' ✗', 'small red')] });
@@ -474,6 +474,9 @@
 
   /* ---------- registry: generator, whiteboard and audit for each skill ---------- */
   var GEN = { language: genLanguage, table: genTable, dnl: genDNL, unit: genUnit, howmany: genHowMany, tape: genTape, compare: genCompare, graph: genGraph, percent: genPercent, convert: genConvert };
+  // autoFrac: g23/practice.js draws fractions such as 3/8 stacked in what the student reads, the whiteboard included
+  // (unit-rate working written 12 ÷ 3 = 4 keeps its ÷); q.choices and q.say stay plain text
+  Object.keys(GEN).forEach(function (k) { var g = GEN[k]; GEN[k] = function (score, R, recent) { var q = g(score, R, recent); if (q) q.autoFrac = true; return q; }; });
   var BOARD = { language: boardLanguage, table: boardTable, dnl: boardDNL, unit: boardUnit, howmany: boardHowMany, tape: boardTape, compare: boardCompare, graph: boardGraph, percent: boardPercent, convert: boardConvert };
   function skillOf(q) { var k = q.kind || ''; return /^lang/.test(k) ? 'language' : /^table/.test(k) ? 'table' : k === 'dnl' ? 'dnl' : /^unit/.test(k) ? 'unit' : k === 'howmany' ? 'howmany' : /^tape/.test(k) ? 'tape' : /^compare/.test(k) ? 'compare' : /^graph/.test(k) ? 'graph' : /^pct/.test(k) ? 'percent' : 'convert'; }
   // re-derive every answer from the question's own numbers (independently of how it was built)
