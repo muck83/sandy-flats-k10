@@ -1,4 +1,4 @@
-/* G23Viz: the figure safety net from k10/VISUALS.md, for every page that shows figures (lessons, Practice to 100,
+/* G23Viz: the figure safety net from VISUALS.md, for every page that shows figures (lessons, Practice to 100,
    whiteboards, warm-ups, the teacher's views). Load it last. It watches the page and, after every change to a figure
    and on resize:
      1. Text floor: an SVG label that would show below 12 px on screen (a figure drawn in its own units and squeezed to
