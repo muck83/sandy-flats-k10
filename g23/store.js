@@ -52,6 +52,16 @@
     assignment: function (id) { return (get('asg') || []).filter(function (a) { return a.id === id; })[0] || null; },
     assign: function (a) { var all = get('asg') || []; a.id = 'a' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36); a.at = Date.now(); all.unshift(a); put('asg', all); return a; },
     unassign: function (id) { put('asg', (get('asg') || []).filter(function (a) { return a.id !== id; })); },
+    /* practice assignments (Practice to 100 skills with a target score set by the teacher, 70 to 100), kept apart from
+       lesson assignments: { id, at, cls, sids|null, module, skills: [ids], target, due: 'YYYY-MM-DD'|null, title } */
+    assignPractice: function (a) { var all = get('pasg') || []; a.id = 'p' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36); a.at = Date.now(); a.target = Math.max(70, Math.min(100, Math.round(+a.target || 80))); all.unshift(a); put('pasg', all); return a; },
+    unassignPractice: function (id) { put('pasg', (get('pasg') || []).filter(function (a) { return a.id !== id; })); },
+    practiceAssignments: function (code) { return (get('pasg') || []).filter(function (a) { return !code || a.cls === code; }); },
+    practiceForStudent: function (sid) { var s = S.student(sid); if (!s) return []; return S.practiceAssignments(s.cls).filter(function (a) { return !a.sids || a.sids.indexOf(sid) >= 0; }); },
+    // a goal is reached once the score touches the target after the assignment (marked by the practice page), or if the
+    // current score is already at or above it
+    goalMark: function (aid, sid, skill) { var k = 'pgoal.' + aid + '.' + sid + '.' + skill; if (!get(k)) put(k, Date.now()); },
+    goalReached: function (a, sid, skill) { if (get('pgoal.' + a.id + '.' + sid + '.' + skill)) return true; var r = S.practice(sid, skill); return !!(r && r.score >= a.target); },
     forStudent: function (sid) { var s = S.student(sid); if (!s) return []; return S.assignments(s.cls).filter(function (a) { return !a.sids || a.sids.indexOf(sid) >= 0; }); },
     /* demo data */
     resetDemo: function () { var ks = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(NS) === 0 && k !== NS + 'ar' && k !== NS + 'mute') ks.push(k); } ks.forEach(function (k) { localStorage.removeItem(k); }); },

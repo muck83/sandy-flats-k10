@@ -1,6 +1,6 @@
 # How the adaptive lessons and Practice to 100 talk to each other
 
-A design note for the sub-2d pilot (subtracting two-digit numbers), written so the same pattern can be used for every module. Sections 1 and 2 are built. Sections 3 to 5 are proposals, and the decisions for you are at the end.
+A design note for the sub-2d pilot (subtracting two-digit numbers), written so the same pattern can be used for every module. Sections 1, 2 and 5 are built. Sections 3 and 4 are proposals, and the decisions for you are at the end.
 
 ## 1. The two halves have different jobs
 
@@ -47,9 +47,9 @@ Both halves already use the same misconception tags. Practice reads wrong answer
 3. **Retained evidence from practice (decision needed).** A score of 70 or more on a skill, reached at least 7 days after the lesson, could count as retained evidence for that claim. That would let practice replace the one-week check-back for students who keep practising.
 4. **Practice within the lesson stays.** The lesson's own Practice mode is supported practice with pictures after a miss. Practice to 100 is independent practice afterwards. They don't replace each other.
 
-## 5. Assigning practice (proposed)
+## 5. Assigning practice (built, December 2026)
 
-Teachers can already assign lessons. Practice could be assigned the same way, with a target instead of a time:
+Teachers can assign practice skills with no lesson, with a target score from 70 to 100 (default 80) and an optional due date. Students keep free choice of every other skill. The original proposal:
 - "Reach 70 on Break a ten to subtract by Thursday."
 - The report shows who reached the target, who is stuck (many questions, score not rising), and who used the whiteboard a lot.
 
@@ -60,6 +60,6 @@ Teachers can already assign lessons. Practice could be assigned the same way, wi
    - only as *retained* (a score of 70 or more, a week or more after the lesson);
    - also as *independent*.
    *My suggestion: retained only.*
-2. **Assigning:** should teachers be able to assign Practice to 100 with a target score and due date, or should it stay student choice? *My suggestion: both.*
+2. **Assigning:** should teachers be able to assign Practice to 100 with a target score and due date, or should it stay student choice? *Decided: both (built December 2026, target 70 to 100 set by the teacher).*
 3. **Who sees recommendations:** should students see "Practise next" and ⭐ recommended, or only teachers? *My suggestion: both, because it keeps students moving without the teacher.*
 4. **Locking:** should practice skills stay locked until the lesson has introduced the idea? *My suggestion: no locks, just the ⭐.*

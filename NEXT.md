@@ -3,6 +3,8 @@
 **Last updated:** 8 December 2026.
 
 ## Done
+- **Practice-only assignments (8 December 2026):** a teacher can assign one or more practice skills with no lesson, with a target score from 70 to 100 (default 80, remembered). Assign from the Curriculum list ("Assign practice"), from a gear's panel, or per skill. Students see a "Practice goal" card on their home page with each skill's score against the target; in Practice to 100 the bar shows the target line, and reaching it is marked once (`S.goalMark`) so a later drop doesn't undo it. The class page shows an "Assigned practice" table (✓ reached, current score, ⚠ stuck) with Remove. Storage: `pasg` and `pgoal.*` in `g23/store.js`.
+- **New theme "drafting workshop" (8 December 2026):** blueprint blue (`--nav #1B3A8C`, sidebar `#10245C` with a faint drafting grid), brass (`--brass #C8962E`) and teal mastery (`#13806B`) on white; cool neutrals replace the beige ones. Space Grotesk for page titles, Inter for the teacher pages; lesson screens keep Nunito Sans so layouts don't move. Brand renamed "Sandy Flats Maths" (Grades 2–10) with a ⚙ logo. Manipulative colours (VISUALS meaning colours) are unchanged.
 - **Grades 2–3:** all 46 lesson modules on the curriculum map, and Practice to 100 with whiteboards for every one of them (46 modules, about 600 skills in all; batches A–F of the ten-hour run below).
 - **New Grade 4–5 modules (batch G),** each with a research section, lesson, Practice to 100 and whiteboards:
   - `g4-mult` multi-digit multiplication (new area-model tool `pvarea`)
@@ -34,6 +36,7 @@
   - equations (`g10-rat-eq`, rateq): LCD solver with a pinned excluded-values banner, intersection graph, rate bars.
 - **Separation:** the platform has its own repository (`muck83/sandy-flats-k10`, moved out of `sandy-flats-arcade` on 8 Dec 2026, history kept). Old links under `muck83.github.io/sandy-flats-arcade/` (`g23*.html` and `k10/…`) forward here.
 - **Teacher dashboard:** a practice grid per module, demo classes DEMO2 to DEMO10, and help on request ("Show me a picture").
+- **Concept gears (the Mastery Engine, plan in `curriculum/k10/MASTERY-ENGINE.md`):** the Curriculum tab is now a gear map. Each grade is a machine, each strand an assembly of real meshing gears in research order, each concept a gear whose teeth are its practice skills and whose hub is lesson understanding. It shows progress for a class or a student. The old list is "Search and assign" (now every grade). Gear figure `g23/gear.js`, checked by `g23/tools/validate-gears.js`; concept links and order in `curriculum/k10/progressions.js` (from the CCSS Progressions documents; page numbers still to check).
 - **All grades view** (`g23-teach.html#library`): every grade, its concepts (lessons) by strand, and each concept's practice skills, with teacher previews (`g23.html?guest=1`, `g23-practice.html?preview=1`). It also shows:
   - the planned concepts for Grades 4–10, greyed out, from `curriculum/k10/planned.js` (a CCSS draft until the Phase 0 maps exist; delete a line when that concept is built);
   - the "In progress" and "Backlog" sections of this file, read live. Keep those two headings so the view can find them.
@@ -51,6 +54,7 @@
 - Draft pull request: https://github.com/muck83/sandy-flats-arcade/pull/52 (mark it ready after the label checker finishes and a final `check-all.sh walk` passes; merge only with the teacher's OK).
 
 ## Backlog, in order
+0. **Mastery Engine, next steps** (see `curriculum/k10/MASTERY-ENGINE.md`): the student's gear in Practice to 100 and the "tooth fitted" moment; the student workshop; then the Grade 8 robot pilot. Teacher decision needed: update the `after` lists in `g23/catalog.js` where the research disagrees (listed in that file).
 1. **The rest of the warm-up's ideas** (spaced review is done): check assumed skills (one question confirms a prerequisite the first time it comes up); a growth view per strand; looking back at earlier notes; stretch problems right after 100.
 2. **Lesson ↔ practice links:** the four decisions in `curriculum/grade2-3/PRACTICE-LINKS.md` are waiting on the teacher. My suggestions:
    - practice counts as *retained* evidence only;

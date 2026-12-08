@@ -26,6 +26,7 @@ Static site, no build step. Plain HTML, CSS and ES5-style JavaScript, served by 
 | `g23/evidence.js`, `g23/dash.js` | evidence model; teacher dashboard views |
 | `g23/<tool>.js` + `.css` | manipulatives, one per file, each exposing `G23Tools.<name>`, a pure `state()` and a still `G23Fig.<name>`; there is a test page in `g23/dev/<name>-test.html` |
 | `g23/modules/<id>.js` | one lesson module per file. Shared helpers live in `g23/modules/_*.js`. |
+| `g23/gear.js` + `.css` | concept gears (Mastery Engine): real meshing gears for the Curriculum gear map; plan in `curriculum/k10/MASTERY-ENGINE.md`, links in `curriculum/k10/progressions.js` |
 | `g23/practice.js`, `g23/whiteboard.js` | Practice to 100 runner (scoring, question contract, the whiteboard opening after two misses); whiteboard player |
 | `g23/practice/<module>/` | `_kit.js` (generators, tags, tips, whiteboards) plus one file per skill |
 | `g23/tools/` | checks and helpers (below) |
