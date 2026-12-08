@@ -4,6 +4,8 @@
     python3 g23/tools/narrate.py pv-bundle --redo     # remake all clips (e.g. after changing the voice)
     python3 g23/tools/narrate.py pv-bundle --list     # just list the lines
     python3 g23/tools/narrate.py pv-bundle --eleven   # use ElevenLabs instead of the engine in voice.json
+    python3 g23/tools/narrate.py pv-bundle --redo-pronounce   # remake lines with a word in voice.json "pronounce"
+    python3 g23/tools/narrate.py pv-bundle --redo-pronounce=Noura,Huda   # just lines with these words
 
 Kokoro (voice.json "engine": "kokoro"): Kokoro-82M, open source (Apache-2.0), runs on the CPU, no API or key. It reads the
 line in one pass with '~' as a comma, voice af_heart at 0.9 speed, normalised to the ElevenLabs clips' loudness.
@@ -117,7 +119,19 @@ def kokoro_engine():
 def voice_kokoro(text, out):
     import soundfile as sf
     cfg = VOICE['kokoro']
-    a, sr = kokoro_engine().create(re.sub(r',\s*([,.?!:;])', r'\1', re.sub(r'\s*~+\s*', ', ', text)).strip(' ,'), voice=cfg['voice'], speed=cfg['speed'], lang=cfg['lang'])
+    k, line = kokoro_engine(), re.sub(r',\s*([,.?!:;])', r'\1', re.sub(r'\s*~+\s*', ', ', text)).strip(' ,')
+    # voice.json "pronounce": words Kokoro says wrongly (riyal, names), as IPA. The line is turned into sounds and each
+    # listed word's default sounds are swapped for the given ones; the text, and so the clip's key, stays the same.
+    fix = [(w, ipa) for w, ipa in cfg.get('pronounce', {}).items() if re.search(r'\b%s\b' % re.escape(w), line, re.I)]
+    if fix:
+        # the text between listed words is turned into sounds as usual; each listed word gets its given sounds
+        lex = {w.lower(): ipa for w, ipa in fix}
+        parts = re.split(r'\b(%s)\b' % '|'.join(re.escape(w) for w, _ in sorted(fix, key=lambda x: -len(x[0]))), line, flags=re.I)
+        ph = ' '.join(lex[p.lower()] if i % 2 else k.tokenizer.phonemize(p, cfg['lang']).strip() for i, p in enumerate(parts) if p.strip())
+        ph = re.sub(r'\s+([,.?!:;])', r'\1', ph)
+        a, sr = k.create(ph, voice=cfg['voice'], speed=cfg['speed'], lang=cfg['lang'], is_phonemes=True)
+    else:
+        a, sr = k.create(line, voice=cfg['voice'], speed=cfg['speed'], lang=cfg['lang'])
     with tempfile.TemporaryDirectory() as d:
         w = os.path.join(d, 'a.wav'); sf.write(w, a, sr)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-af', 'loudnorm=I=%d:TP=-1.5:LRA=11' % cfg['loudness_lufs'],
@@ -127,6 +141,11 @@ def voice_kokoro(text, out):
 def main():
     if len(sys.argv) < 2: raise SystemExit(__doc__)
     mod = sys.argv[1]; redo = '--redo' in sys.argv
+    # --redo-pronounce: remake only the clips whose line holds a word in voice.json "pronounce" (after editing that list)
+    # (--redo-pronounce=Noura,Huda for just those words, e.g. after adding them to the list)
+    rp = [a for a in sys.argv if a.startswith('--redo-pronounce')]
+    words = (rp[0].split('=', 1)[1].split(',') if '=' in rp[0] else list(VOICE['kokoro'].get('pronounce', {}))) if rp else []
+    hit = lambda t: any(re.search(r'\b%s\b' % re.escape(w), t, re.I) for w in words)
     src = os.path.join(ROOT, 'modules', mod + '.js')
     lines = json.loads(subprocess.check_output(['node', '-e', EXTRACT, src]).decode())
     if '--list' in sys.argv:
@@ -139,7 +158,7 @@ def main():
     made = chars = 0
     for k, l in want.items():
         f = os.path.join(out, k + '.mp3')
-        if os.path.exists(f) and not redo: continue
+        if os.path.exists(f) and not redo and not (words and hit(l)): continue
         n = speak(l, f); made += 1; chars += len(l); print('voiced', k, n, 'bytes:', l[:70])
     gone = [f for f in os.listdir(out) if f.endswith('.mp3') and f[:-4] not in want]
     for f in gone: os.remove(os.path.join(out, f))

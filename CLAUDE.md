@@ -89,6 +89,7 @@ ElevenLabs is no longer used. Settings, and the sha256 of the model files, are i
 - Wrap every line the student hears in `S('caption')`. If the screen text and the spoken words should differ, use `S('caption', 'spoken')`. Spell out symbols in the spoken text: "3 × 4" is spoken as "3 times 4", and "x²" as "x squared".
 - `~` is a short pause and `~~` a longer one. Kokoro reads both as a comma.
 - Fractions in spoken text are fine as `{{frac:N|D}}` tokens. In an `autoFrac` module, plain 3/4 is fine too. The narrator reads them as words, as the browser voice does: "3 quarters", "x plus 3, over x plus 5". A plain slash outside an `autoFrac` module is read as "slash", so write fractions as words or tokens there.
+- **Words Kokoro says wrongly** go in `"pronounce"` in `g23/tools/voice.json`, as IPA. It covers riyal, Riyadh, souq, AISR (spelled out) and the names Reem, Yousef, Noura and Huda. The narrator swaps the sounds without changing the text, so clip names stay the same. After editing the list, run `narrate.py <module> --redo-pronounce` for every module (a `for` loop over `g23/modules`) to remake just the lines with those words. To check a word, listen to one test clip first. Arabic names are the usual suspects.
 - Keep literal `S('…')` lines in the module itself, not in the shared `_*.js` files. The narrator scans the module's source for lines that only run after a mistake.
 - Each clip is named by a hash of the line's text. An edited line therefore gets a new clip, and the old clip is deleted on the next run.
 
