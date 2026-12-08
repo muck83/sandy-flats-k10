@@ -1,6 +1,7 @@
 #!/bin/sh
 # One command to check the whole Grades 2-10 platform.
-#   sh g23/tools/check-all.sh          answers: every lesson (validate.js) and every practice skill (validate-practice.js)
+#   sh g23/tools/check-all.sh          answers: every lesson (validate.js) and every practice skill (validate-practice.js),
+#                                      spaced review (validate-review.js) and gear meshing (validate-gears.js)
 #   sh g23/tools/check-all.sh walk     also plays every Grade 4-10 module and four Grade 2-3 modules in a browser
 #   sh g23/tools/check-all.sh [walk] labels   also runs the figure-label checker on every practice skill (report only, slow)
 # Exit code is non-zero if anything fails.
@@ -17,6 +18,7 @@ done
 echo "lessons checked: $n"
 lim 900 node g23/tools/validate-practice.js "" 200 > /tmp/g23-practice.txt 2>&1; tail -1 /tmp/g23-practice.txt; grep -q "PRACTICE CHECK OK" /tmp/g23-practice.txt || { grep FAIL /tmp/g23-practice.txt | head -20; fail=1; }
 lim 60 node g23/tools/validate-review.js | tail -1 | tee /tmp/g23-review.txt; grep -q "REVIEW CHECK OK" /tmp/g23-review.txt || fail=1
+lim 120 node g23/tools/validate-gears.js | tail -1 | tee /tmp/g23-gears.txt; grep -q "GEAR CHECK OK" /tmp/g23-gears.txt || fail=1
 if [ "$1" = "walk" ]; then
   out=${TMPDIR:-/tmp}/g23-walks; mkdir -p "$out"
   # module and a student in that grade's demo class (sids in g23/store.js)

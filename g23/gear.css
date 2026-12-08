@@ -1,0 +1,9 @@
+/* Concept gears (g23/gear.js) */
+.gr-asm{display:block;max-width:100%;height:auto;overflow:visible}
+.gr-gear{cursor:pointer;outline:none}
+.gr-gear .gr-focus{stroke:transparent;stroke-width:3}
+.gr-gear:hover .gr-focus{stroke:#C9D2DB}
+.gr-gear:focus-visible .gr-focus,.gr-gear.sel .gr-focus{stroke:#2B6CB0;stroke-width:3}
+.gr-gear.sel .gr-focus{stroke-dasharray:6 4}
+.gr-fig{display:block;margin:0 auto;max-width:100%;height:auto}
+.gr-ic{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}

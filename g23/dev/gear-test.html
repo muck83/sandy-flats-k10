@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept Gears Test Page</title>
+<link rel="stylesheet" href="../g23.css">
+<link rel="stylesheet" href="../gear.css">
+<style>
+  body{background:#fff}
+  .t-sec{margin:0 0 28px}
+  .t-sec h2{font-size:20px;color:var(--nav);margin:0 0 4px}
+  .t-sec p{margin:0 0 8px;font-size:15px;color:var(--muted)}
+  .t-row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+  .t-row figure{margin:0;text-align:center;font-size:14px;font-weight:700;color:var(--nav)}
+  .t-row button{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:800;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="g23-wrap" style="max-width:1100px">
+  <h1 style="color:var(--nav);font-size:26px">Concept gears (test page)</h1>
+  <section class="t-sec"><h2>The five gear states</h2><p>Teeth are practice skills (fill height = score, brass = 100). The hub is understanding (fill level; outline style). They change independently.</p><div class="t-row" id="states"></div></section>
+  <section class="t-sec"><h2>Practice milestones on one gear</h2><p>0, 20, 50, 75, 95 and 100 on a 10-tooth gear.</p><div class="t-row" id="ms"></div></section>
+  <section class="t-sec"><h2>An assembly: gears fit together like real gears</h2><p>One tooth size for every gear, so a gear with more skills is bigger. Each gear meshes with the one before it.</p>
+    <div class="t-row"><button type="button" id="turn" aria-pressed="false">Turn the gears</button></div><div id="asm"></div></section>
+  <section class="t-sec"><h2>The same chain at phone width (360 px)</h2><div id="asm2" style="max-width:360px"></div></section>
+</div>
+<script src="../gear.js"></script>
+<script>
+(function () {
+  var G = window.G23Gear;
+  var T = [100, 100, 60, 100, 30, 0, 100, 80, 0, 100];
+  var S = [
+    ['Not started', { teeth: [0,0,0,0,0,0,0,0,0,0], hubStyle: 'none' }],
+    ['Constructing', { teeth: T, hubStyle: 'developing' }],
+    ['Practice complete', { teeth: [100,100,100,100,100,100,100,100,100,100], hubStyle: 'emerging' }],
+    ['Operational', { teeth: T, hubStyle: 'secure' }],
+    ['Fully mastered', { teeth: [100,100,100,100,100,100,100,100,100,100], hubStyle: 'transfer' }],
+    ['Planned', { planned: true }]];
+  document.getElementById('states').innerHTML = S.map(function (s) { s[1].icon = '🍰'; s[1].label = s[0]; return '<figure>' + G.figure(s[1]) + '<figcaption>' + s[0] + '<br><small>' + (s[1].planned ? '' : 'state(): ' + G.state(s[1].teeth, s[1].hubStyle).label) + '</small></figcaption></figure>'; }).join('');
+  document.getElementById('ms').innerHTML = '<figure>' + G.figure({ teeth: [0, 20, 50, 75, 95, 100, 0, 20, 50, 75], hubStyle: 'developing', num: 3, icon: '📈', label: 'milestones' }) + '</figure>';
+  var items = [12, 9, 10, 15, 8, 11, 10, 13, 9, 10, 8, 14].map(function (n, i) { var t = []; for (var k = 0; k < n; k++) t.push(((i * 37 + k * 23) % 7) * 20 > 100 ? 100 : ((i * 37 + k * 23) % 7) * 20); return { teeth: t, hubStyle: ['none', 'emerging', 'developing', 'secure', 'transfer'][i % 5], icon: '⚙', num: i + 1, label: 'Concept ' + (i + 1) }; });
+  items.push({ planned: true, num: 13, label: 'Planned concept' });
+  function draw() {
+    var a = document.getElementById('asm'); a.innerHTML = G.assembly(items, a.clientWidth || 1000, { label: 'Test assembly' }).svg; G.still(a);
+    var b = document.getElementById('asm2'); b.innerHTML = G.assembly(items, b.clientWidth || 360, { label: 'Phone assembly' }).svg; G.still(b);
+  }
+  draw();
+  document.getElementById('turn').onclick = function () { var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', on); this.textContent = on ? 'Stop the gears' : 'Turn the gears'; [].forEach.call(document.querySelectorAll('svg.gr-asm'), function (s) { G.turn(s, on); }); };
+})();
+</script>
+</body></html>

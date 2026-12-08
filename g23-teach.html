@@ -31,7 +31,8 @@
 <link rel="stylesheet" href="g23/cubes.css?v=20261208e">
 <link rel="stylesheet" href="g23/dnl.css?v=20261208e">
 <link rel="stylesheet" href="g23/decgrid.css?v=20261208e">
-<link rel="stylesheet" href="g23/teach.css?v=20261208f">
+<link rel="stylesheet" href="g23/gear.css?v=20261208a">
+<link rel="stylesheet" href="g23/teach.css?v=20261208g">
 </head><body class="td">
 <a class="td-skip" href="#main">Skip to content</a>
 <div class="td-shell">
@@ -61,9 +62,10 @@
 
     <!-- Curriculum: the skill library and the assign panel -->
     <section id="lib" hidden>
-      <header class="td-head"><div><div class="td-kicker">Curriculum</div><h1>Assign a skill</h1><p class="td-sub">Search the Grade 2–3 plan. Built skills can be assigned now.</p></div></header>
+      <header class="td-head"><div><div class="td-kicker">Curriculum</div><h1>Search and assign</h1><p class="td-sub">Find a concept in any grade and assign it. Built concepts can be assigned now; planned ones show what is coming.</p></div></header>
+      <nav class="gm-tabs" aria-label="Curriculum views"><a href="#curriculum">⚙ Gear map</a><a href="#curriculum/list" aria-current="page">Search and assign</a></nav>
       <input class="tl-search" id="q" type="search" placeholder="Search skills or standards… (e.g. place value, addition, 3.NF)" aria-label="Search skills or standards">
-      <div class="tl-filters" role="group" aria-label="Filter"><button class="tl-f" aria-pressed="false" data-g="">All</button><button class="tl-f" aria-pressed="false" data-g="2">Grade 2</button><button class="tl-f" aria-pressed="false" data-g="3">Grade 3</button><button class="tl-f" aria-pressed="true" data-g="built">Ready to assign</button><button class="tl-f" aria-pressed="false" data-g="g3now">This week in Grade 3</button></div>
+      <div class="tl-filters" role="group" aria-label="Filter"><button class="tl-f" aria-pressed="false" data-g="">All</button><button class="tl-f" aria-pressed="false" data-g="2">G2</button><button class="tl-f" aria-pressed="false" data-g="3">G3</button><button class="tl-f" aria-pressed="false" data-g="4">G4</button><button class="tl-f" aria-pressed="false" data-g="5">G5</button><button class="tl-f" aria-pressed="false" data-g="6">G6</button><button class="tl-f" aria-pressed="false" data-g="7">G7</button><button class="tl-f" aria-pressed="false" data-g="8">G8</button><button class="tl-f" aria-pressed="false" data-g="9">G9</button><button class="tl-f" aria-pressed="false" data-g="10">G10</button><button class="tl-f" aria-pressed="true" data-g="built">Ready to assign</button><button class="tl-f" aria-pressed="false" data-g="g3now">This week in Grade 3</button></div>
       <div id="pace" class="tl-pace" hidden></div>
       <div id="list" class="g23-card"></div>
       <p class="tl-note">Demo: everything is stored in this browser only. In a pilot, the same screens would read a school-owned record (first name, class and the evidence; nothing else).</p>
@@ -72,6 +74,8 @@
 </div>
 <script src="g23/catalog.js?v=20261208e"></script>
 <script src="curriculum/k10/planned.js?v=20261208f"></script>
+<script src="curriculum/k10/progressions.js?v=20261208a"></script>
+<script src="g23/gear.js?v=20261208a"></script>
 <script src="g23/store.js?v=20261208e"></script>
 <script src="g23/review.js?v=20261208e"></script>
 <script src="g23/seed.js?v=20261208e"></script>
@@ -135,6 +139,7 @@
       var at = -1; out.forEach(function (m, i) { if ((m.strandName || '').split(' ')[0] === (b.strand || '').split(' ')[0]) at = i; });
       out.splice(at + 1, 0, row(b));
     });
+    (window.K10_PLANNED || []).forEach(function (p) { out.push({ id: 'p:' + p.grade + ':' + p.standard, title: p.title, grade: p.grade, standards: [p.standard], strandName: p.strand, objective: '' }); });
     all = out;
     paint(); flush();
   }).catch(function () { all = (window.G23_BUILT || []).map(function (b) { return { id: b.id, title: b.title, grade: b.grade, standards: [b.standard], strandName: b.strand }; }); paint(); flush(); });
@@ -151,7 +156,7 @@
     var rows = all.filter(function (m) {
       if (grade === 'built' && !built[m.id]) return false;
       if (grade === 'g3now') return wk && wk.modules.indexOf(m.id) >= 0;
-      if (grade && grade !== 'built' && String(m.grade).indexOf(grade) < 0) return false;
+      if (grade && grade !== 'built' && String(m.grade).split(/[^0-9]+/).indexOf(grade) < 0) return false;
       return !t || (m.title + ' ' + (m.strandName || '') + ' ' + m.standards.join(' ') + ' ' + m.id + ' ' + (m.objective || '')).toLowerCase().indexOf(t) >= 0;
     }).sort(function (a, b) { return (built[b.id] ? 1 : 0) - (built[a.id] ? 1 : 0); });
     list.innerHTML = rows.length ? '' : '<p>No skills match.</p>';
@@ -216,6 +221,6 @@
   document.getElementById('reset').onclick = function () { if (confirm('Reset all demo data (assignments, student work, teacher notes, sign-ins) and reload the simulated classes?')) { S.resetDemo(); S.seed(); location.hash = '#today'; location.reload(); } };
 })();
 </script>
-<script src="g23/dash.js?v=20261208f"></script>
+<script src="g23/dash.js?v=20261208h"></script>
 <script src="g23/viz.js?v=20261208e"></script>
 </body></html>
