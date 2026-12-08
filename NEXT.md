@@ -16,6 +16,10 @@
   - `g5-dec-add` adding and subtracting decimals (`decgrid` add and subtract modes)
   - `g5-coord` the coordinate plane (`cgrid` point mode)
   - `g5-frac-div` fractions as division and unit-fraction division (new sharing tool `fshare`: share, unit and how-many modes; ÷ beside the stacked result)
+  - `g5-dec-mult` multiplying and dividing decimals (`decgrid` shift, times, area, share and measure modes)
+  - `g5-convert` converting measurements, metric and time (`dnl` units option)
+  - `g5-lineplots` line plots with fractions in eighths (`graphs` stacked fraction labels, `marks: 0.125`)
+  - `g6-frac-div` dividing fractions by fractions (`fshare` measure and per modes)
 - **Grades 4–10:** one flagship each, with practice and whiteboards. Each has its own manipulative (overview in `curriculum/k10/README.md`).
   - G4: equivalent and comparing fractions (fsplit)
   - G5: adding and subtracting fractions (funit)
@@ -30,6 +34,9 @@
   - equations (`g10-rat-eq`, rateq): LCD solver with a pinned excluded-values banner, intersection graph, rate bars.
 - **Separation:** the platform has its own repository (`muck83/sandy-flats-k10`, moved out of `sandy-flats-arcade` on 8 Dec 2026, history kept). Old links under `muck83.github.io/sandy-flats-arcade/` (`g23*.html` and `k10/…`) forward here.
 - **Teacher dashboard:** a practice grid per module, demo classes DEMO2 to DEMO10, and help on request ("Show me a picture").
+- **All grades view** (`g23-teach.html#library`): every grade, its concepts (lessons) by strand, and each concept's practice skills, with teacher previews (`g23.html?guest=1`, `g23-practice.html?preview=1`). It also shows:
+  - the planned concepts for Grades 4–10, greyed out, from `curriculum/k10/planned.js` (a CCSS draft until the Phase 0 maps exist; delete a line when that concept is built);
+  - the "In progress" and "Backlog" sections of this file, read live. Keep those two headings so the view can find them.
 - **Spaced review in Practice to 100** (`g23/review.js`), from the Grade 8 warm-up's design:
   - a skill joins review at 70; it comes back after 1, 3, 7, 14 and 30 days, and a miss brings it back tomorrow;
   - a daily quick review of up to 2 questions (`g23-practice.html?review=1`), shown on the home card and skill lists;
@@ -37,7 +44,7 @@
   - the stuck rule: 8 answers without a new high under 70 offers the weakest earlier skill and puts ⚠ on the teacher grid.
   - Tested by `g23/tools/validate-review.js`.
 - **Double-click guard,** so a double-click can't answer the next question.
-- **Checks:** `g23/tools/check-all.sh` (with time limits per step). All 67 lessons and 662 practice skills pass.
+- **Checks:** `g23/tools/check-all.sh` (with time limits per step). All 71 lessons and about 700 practice skills pass.
 
 ## In progress
 - The research sections written in this run (Grade 4 place value, multiplication, division; Grade 5 decimals, volume, multiplying fractions) cite sources from general knowledge; confirm the citations before quoting them. The Arabic terms on the new notes screens need a native speaker's check (g5-frac-div adds المقسوم, المقسوم عليه, ناتج القسمة).
@@ -51,7 +58,7 @@
    - students see recommendations;
    - no locks.
 3. ~~Phase 1 of `curriculum/k10/BUILDOUT-PLAN.md`~~: done (Practice to 100 for every Grade 2–3 lesson).
-4. **Phase 0 for Grades 4–10:** curriculum maps per grade (CCSS plus the AISR pacing guides; ask the teacher which Integrated Math sequence they use), then research sections per strand.
+4. **Phase 0 for Grades 4–10:** replace the draft list in `curriculum/k10/planned.js` with curriculum maps per grade (CCSS plus the AISR pacing guides; ask the teacher which Integrated Math sequence they use), then research sections per strand.
 5. **Phases 2–4:** full Grades 4–5, then 6–8, then Integrated Math I–II, built strand by strand with the new tools listed in the plan.
 6. **Finish:**
    - real-device and VoiceOver passes;
@@ -83,6 +90,8 @@ Between batches the lead also does:
 
 ## Small fixes noted by helpers (lead's files)
 - Not yet stacked: small inline `c/x` inside the rat-expr complex-fraction whiteboard, ratgraph SVG legend labels, the trig choice "θ = 1 ÷ cos(0.35)". Division signs (decided 7 Dec 2026, following Common Core and Illustrative Mathematics): ÷ stays for the act of dividing in Grades 3–6 (56 ÷ 8, 12 ÷ 4, (2/3) ÷ (3/4)); an answer that is a fraction is stacked (4 ÷ 12 = 1/3 kg per riyal, not 0.33); the fraction bar replaces ÷ from algebra (Grade 7 on).
+- `ruler.js` only marks halves and quarters; g5-lineplots draws its own eighths ruler. Adding `marks: 0.125` to `ruler.js` would let both share it.
+- Whiteboard pen animation turns dashed outlines solid (g6-frac-div's partial group).
 - `G23Fig.jug`: the top label ("10 L") is clipped by `.jug-body{overflow:hidden}` in `g23.css`. mass-volume practice works around it inline; check the lesson's jug before changing the CSS.
 - `G23Fig.scale` has no unit option (it always says kilograms); mass-volume swaps the caption for grams.
 - Whiteboard text is small on phones (worst in "Who is right?" boards).

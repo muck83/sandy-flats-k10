@@ -1,6 +1,7 @@
 /* Teacher dashboard shell for the Grade 2-3 prototype (g23-teach.html). Hash routes:
      #today                          command centre: classes, students to review, assignments due, recommended actions
      #classes, #class/<code>         class list; class understanding matrix (students x claims)
+     #library[/<grade>]              all grades: every concept (lesson) and its practice skills, plus planned concepts and NEXT.md's pending work
      #curriculum                     skill library and assign panel (inline script in g23-teach.html, G23Lib)
      #live[/<asg>]                   activity during an assignment (activity, never mastery)
      #evidence[/<sid>/<mod>[/<claim>]]  review queue; evidence detail for one student and skill, with teacher overrides
@@ -372,6 +373,106 @@
       return '<li><div><b>' + what + '</b>' + (st ? ' · <a href="#evidence/' + o.sid + '/' + o.mod + '">' + esc(st.pic + ' ' + st.name) + '</a>' : '') + '</div>' + (lab ? '<div class="td-sub">' + esc(lab) + (o.inferred ? ' · original inference: ' + esc(MISS[o.inferred.status] || o.inferred.status) + (o.inferred.evidence ? ' (' + plural(o.inferred.evidence.length, 'piece') + ' of evidence)' : '') : '') + '</div>' : '') + (o.note ? '<div class="td-note">“' + esc(o.note) + '”</div>' : '') + '<small>' + esc(o.by) + ' · ' + when(o.at) + '</small></li>';
     }).join('') + '</ol>';
   }
+  /* ---------- All grades: every grade, its concepts (lesson modules) and their practice skills ----------
+     Built modules come from G23_BUILT, practice skills from G23_PRACTICE, planned concepts from K10_PLANNED
+     (curriculum/k10/planned.js), and the pending platform work from the "In progress" and "Backlog" sections of NEXT.md. */
+  var LIB = { q: '', planned: true };
+  function natCmp(a, b) { return String(a).localeCompare(String(b), undefined, { numeric: true }); }
+  function libGrades() {
+    var PR = window.G23_PRACTICE || [], PL = window.K10_PLANNED || [], g = {};
+    function grade(k) { return g[k] || (g[k] = { grade: k, strands: [], byStrand: {}, built: 0, skills: 0, planned: 0 }); }
+    function put(G, item) { var s = item.strand || 'Other'; if (!G.byStrand[s]) { G.byStrand[s] = []; G.strands.push(s); } G.byStrand[s].push(item); }
+    BUILT.forEach(function (b) {
+      var sk = PR.filter(function (p) { return p.module === b.id; }).sort(function (x, y) { return (x.order || 0) - (y.order || 0); });
+      var G = grade(String(b.grade)); G.built++; G.skills += sk.length;
+      put(G, { kind: 'built', id: b.id, info: b, title: b.title, strand: b.strand, standard: b.standard || '', skills: sk });
+    });
+    PL.forEach(function (p) {
+      var G = grade(String(p.grade)); G.planned++; put(G, { kind: 'planned', title: p.title, strand: p.strand, standard: p.standard, tool: p.tool });
+    });
+    return Object.keys(g).sort(natCmp).map(function (k) {
+      var G = g[k]; G.strands.forEach(function (s) { G.byStrand[s].sort(function (x, y) { return natCmp(x.standard, y.standard); }); }); return G;
+    });
+  }
+  // a small Markdown reader for NEXT.md: bullets (nested by indent), numbered items, **bold**, `code`, ~~done~~ and links
+  function mdInline(t) {
+    return esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/~~([^~]+)~~/g, '<s>$1</s>')
+      .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+  }
+  function mdSection(md, name) {
+    var lines = md.split('\n'), out = [], on = false;
+    lines.forEach(function (l) { if (/^##\s/.test(l)) { on = l.replace(/^##\s+/, '').toLowerCase().indexOf(name) === 0; return; } if (on) out.push(l); });
+    var html = '', depth = [];
+    out.forEach(function (l) {
+      var m = l.match(/^(\s*)(?:[-*]|\d+\.)\s+(.*)$/);
+      if (!m) { if (l.trim()) html += (depth.length ? '' : '<p>') + ' ' + mdInline(l.trim()) + (depth.length ? '' : '</p>'); return; }
+      var lvl = Math.floor(m[1].replace(/\t/g, '  ').length / 2);
+      while (depth.length > lvl + 1) html += '</li></' + depth.pop() + '>';
+      if (depth.length < lvl + 1) { var tag = /^\s*\d+\./.test(l) ? 'ol' : 'ul'; html += '<' + tag + '>'; depth.push(tag); } else html += '</li>';
+      html += '<li>' + mdInline(m[2]);
+    });
+    while (depth.length) html += '</li></' + depth.pop() + '>';
+    return html;
+  }
+  function libConcept(c) {
+    if (c.kind === 'planned') {
+      return '<div class="lb-mod planned" data-find="' + esc((c.title + ' ' + c.standard + ' ' + c.strand + ' planned').toLowerCase()) + '"><div class="lb-sum"><span class="lb-ic" aria-hidden="true">○</span><span class="lb-t"><b>' + esc(c.title) + '</b><small>' + esc(c.standard) + (c.tool ? ' · tool: ' + esc(c.tool) : '') + '</small></span><span class="lb-chip planned">Planned</span><span class="lb-chip planned">Practice planned</span></div></div>';
+    }
+    var lessonUrl = function (mode) { return 'g23.html?guest=1&m=' + encodeURIComponent(c.id) + '&mode=' + mode; };
+    var find = [c.title, c.standard, c.strand, c.id].concat(c.skills.map(function (p) { return p.title + ' ' + (p.blurb || ''); })).join(' ').toLowerCase();
+    return '<details class="lb-mod" data-find="' + esc(find) + '"><summary class="lb-sum"><span class="lb-ic" aria-hidden="true">' + esc(c.info.icon || '•') + '</span><span class="lb-t"><b>' + esc(c.title) + '</b><small>' + esc(c.standard) + ' · <code>' + esc(c.id) + '</code></small></span>' +
+      '<span class="lb-chip built">✓ Lesson</span><span class="lb-chip' + (c.skills.length ? ' built' : ' planned') + '">' + (c.skills.length ? '🎯 ' + plural(c.skills.length, 'skill') : 'Practice planned') + '</span></summary>' +
+      '<div class="lb-body"><div class="td-actrow"><span class="lb-lab">Preview the lesson:</span>' +
+      ['adaptive', 'introduce', 'practice', 'assess'].map(function (m) { return '<a class="td-btn xs ghost" href="' + lessonUrl(m) + '" target="_blank" rel="noopener">' + MODEN[m] + ' ↗</a>'; }).join('') +
+      '<span class="td-spacer"></span><button type="button" class="td-btn xs primary" data-assign="' + esc(c.id) + '">Assign…</button><a class="td-btn xs ghost" href="#studio/' + esc(c.id) + '">Studio</a></div>' +
+      (c.skills.length ? '<ol class="lb-skills">' + c.skills.map(function (p) {
+        return '<li data-find="' + esc((p.title + ' ' + (p.blurb || '')).toLowerCase()) + '"><span class="lb-sk-ic" aria-hidden="true">' + esc(p.icon || '🎯') + '</span><span class="lb-t"><b>' + esc(p.title) + '</b>' + (p.blurb ? '<small>' + esc(p.blurb) + '</small>' : '') + '</span><code class="lb-id">' + esc(p.id) + '</code><a class="td-btn xs ghost" href="g23-practice.html?preview=1&s=' + encodeURIComponent(p.id) + '" target="_blank" rel="noopener">Try ↗</a></li>';
+      }).join('') + '</ol>' : '<p class="td-empty">Practice to 100 is not built for this lesson yet.</p>') + '</div></details>';
+  }
+  routes.library = function (gsel) {
+    var G = libGrades(), tot = { built: 0, skills: 0, planned: 0 };
+    G.forEach(function (g) { tot.built += g.built; tot.skills += g.skills; tot.planned += g.planned; });
+    gsel = gsel || '';
+    var h = head('All grades', 'Everything, grade by grade', tot.built + ' lessons built, with ' + tot.skills + ' practice skills. ' + tot.planned + ' more concepts are planned (shown greyed out). Open a concept to preview its lesson or try any practice skill as a teacher.');
+    h += '<div class="td-toolbar lb-bar"><div class="lb-grades" role="group" aria-label="Grade">' + [['', 'All']].concat(G.map(function (g) { return [g.grade, 'G' + g.grade]; })).map(function (x) {
+      return '<a class="lb-g" href="#library' + (x[0] ? '/' + x[0] : '') + '" aria-current="' + (x[0] === gsel ? 'true' : 'false') + '">' + x[1] + '</a>'; }).join('') + '</div>' +
+      '<input class="td-input lb-q" id="lbq" type="search" placeholder="Search concepts, skills or standards" aria-label="Search concepts, skills or standards" value="' + esc(LIB.q) + '">' +
+      '<label class="lb-chk"><input type="checkbox" id="lbpl"' + (LIB.planned ? ' checked' : '') + '> Show planned</label>' +
+      '<button type="button" class="td-btn sm ghost" id="lbopen">Expand all</button><button type="button" class="td-btn sm ghost" id="lbclose">Collapse all</button></div>';
+    h += '<details class="td-panel lb-pending" id="lbpend"' + (gsel ? '' : ' open') + '><summary><h2>Pending work (from NEXT.md)</h2></summary><div id="lbnext"><p class="td-empty">Loading NEXT.md…</p></div></details>';
+    h += G.filter(function (g) { return !gsel || g.grade === gsel; }).map(function (g) {
+      return '<section class="td-panel lb-grade" data-grade="' + g.grade + '"><div class="td-panel-h"><h2>Grade ' + esc(g.grade) + (g.grade === '9' ? ' · Integrated Math I' : g.grade === '10' ? ' · Integrated Math II' : '') + '</h2>' +
+        '<span class="td-sub">' + plural(g.built, 'lesson') + ' built · ' + plural(g.skills, 'practice skill') + (g.planned ? ' · ' + g.planned + ' planned' : '') + '</span></div>' +
+        g.strands.map(function (s) { return '<div class="lb-strand"><h3>' + esc(s) + '</h3>' + g.byStrand[s].map(libConcept).join('') + '</div>'; }).join('') + '</section>';
+    }).join('');
+    h += '<p class="td-sub" id="lbnone" hidden>Nothing matches that search.</p>';
+    main.innerHTML = h;
+    function filter() {
+      var t = LIB.q.trim().toLowerCase(), any = false;
+      document.body.classList.toggle('lb-hide-planned', !LIB.planned);
+      $$('.lb-mod', main).forEach(function (m) {
+        var hit = (!t || m.dataset.find.indexOf(t) >= 0) && (LIB.planned || !m.classList.contains('planned'));
+        m.hidden = !hit; if (hit) any = true;
+        if (t && hit && m.tagName === 'DETAILS') m.open = $$('.lb-skills li', m).some(function (li) { return li.dataset.find.indexOf(t) >= 0; });
+      });
+      $$('.lb-strand', main).forEach(function (s) { s.hidden = !$$('.lb-mod', s).some(function (m) { return !m.hidden; }); });
+      $$('.lb-grade', main).forEach(function (s) { s.hidden = !$$('.lb-strand', s).some(function (m) { return !m.hidden; }); });
+      $('#lbnone').hidden = any;
+    }
+    $('#lbq').oninput = function () { LIB.q = this.value; filter(); };
+    $('#lbpl').onchange = function () { LIB.planned = this.checked; filter(); };
+    $('#lbopen').onclick = function () { $$('details.lb-mod', main).forEach(function (d) { if (!d.hidden) d.open = true; }); };
+    $('#lbclose').onclick = function () { $$('details.lb-mod', main).forEach(function (d) { d.open = false; }); };
+    $$('[data-assign]', main).forEach(function (b) { b.onclick = function () { toCurriculum({ module: b.dataset.assign }); }; });
+    filter();
+    fetch('NEXT.md', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (md) {
+      var box = $('#lbnext'); if (!box) return;
+      box.innerHTML = '<div class="lb-next"><div><h3>In progress</h3>' + (mdSection(md, 'in progress') || '<p class="td-empty">Nothing in progress.</p>') + '</div><div><h3>Backlog, in order</h3>' + (mdSection(md, 'backlog') || '<p class="td-empty">The backlog is empty.</p>') + '</div></div>' +
+        '<p class="td-sub">Edit <code>NEXT.md</code> in the repository to change this list. Planned concepts per grade are in <code>curriculum/k10/planned.js</code>.</p>';
+    }).catch(function () { var box = $('#lbnext'); if (box) box.innerHTML = '<p class="td-empty">NEXT.md could not be loaded here (open the dashboard from the website or a local server).</p>'; });
+  };
+
   routes.reports = function () {
     var h = head('Classes', 'All assignments', 'Every assignment in both demo classes, newest first.');
     S.classes().forEach(function (C) { var as = asgs(C.code); h += '<section class="td-panel"><div class="td-panel-h"><h2>' + esc(C.name) + '</h2></div>' + (as.length ? as.map(asgRow).join('') : '<p class="td-empty">Nothing assigned yet.</p>') + '</section>'; });
