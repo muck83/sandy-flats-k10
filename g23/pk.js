@@ -15,7 +15,7 @@
   // a number for display: true minus, commas from 10,000, at most 10 decimals
   function num(x, dp) {
     if (typeof x !== 'number') return String(x);
-    var s = dp != null ? Math.abs(x).toFixed(dp) : String(+Math.abs(x).toFixed(10)), p = s.split('.');
+    var s = dp != null ? Math.abs(x).toFixed(dp) : Math.abs(x).toFixed(Math.abs(x) >= 1e-6 || !x ? 10 : 14).replace(/\.?0+$/, ''), p = s.split('.');
     if (p[0].length > 4) p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     s = p.join('.'); return (x < 0 && /[1-9]/.test(s) ? '−' : '') + s;
   }
@@ -131,7 +131,7 @@
       };
       W.forEach(function (w) { var t = slug(w[1]); if (!tips[t]) tips[t] = w[2]; });
       q.detect = function (v) { var l = vals(v); if (l && same(l.map(function (x) { return x.v; })) && !notForm(l)) return null; if (l) { l = l.map(function (x) { return x.v; }); for (var i = 0; i < W.length; i++) if (same(l, [].concat(W[i][0]))) return slug(W[i][1]); } return 'slip'; };
-      q.show = function (v) { var l = [].concat(v), i = 0, sar = /SAR|riyal/i.test((raw.pre || '') + (raw.unit || '')); return (raw.pre ? raw.pre + ' ' : '') + q.tpl.replace(/_(?!\{)/g, function () { var x = l[i++]; return pretty(sar && /^[−-]?\d+\.\d$/.test(String(x)) ? x + '0' : x); }) + (raw.unit ? (/^[%°]/.test(raw.unit) ? '' : ' ') + raw.unit : ''); };
+      q.show = function (v) { var l = [].concat(v), i = 0, sar = /SAR|riyal/i.test((raw.pre || '') + (raw.unit || '')); return tidy((raw.pre ? raw.pre + ' ' : '') + q.tpl.replace(/\^ ?_(?!\{)/g, '^{\u0003}').replace(/[_\u0003](?!\{)/g, function () { var x = l[i++]; return pretty(sar && /^[−-]?\d+\.\d$/.test(String(x)) ? x + '0' : x); })) + (raw.unit ? (/^[%°]/.test(raw.unit) ? '' : ' ') + raw.unit : ''); };
       q.unit = raw.unit || ''; q.pre = raw.pre || '';
       if (raw.ansText) { var sh = q.show; q.show = function (v) { return v === q.ans ? raw.ansText : sh(v); }; }
       q.wrongs = W;
@@ -147,6 +147,7 @@
     return num(x);
   }
   // a typed string for display: 2 1/3 and 5/8 stacked, long numbers with commas
+  function tidy(t) { return t.replace(/\+ −/g, '− ').replace(/− −/g, '+ '); }
   function pretty(x) {
     var s = String(x).trim().replace(/-/g, '−'), m = /^(−?)(\d+) (\d+)\/(\d+)$/.exec(s); if (m) return m[1] + '{{frac:' + m[2] + '|' + m[3] + '|' + m[4] + '}}';
     m = /^(−?)(\d+)\/(\d+)$/.exec(s); if (m) return m[1] + '{{frac:' + m[2] + '|' + m[3] + '}}';
@@ -201,9 +202,10 @@
     if (q.pre) line.appendChild(el('span', { 'class': 'pk-pre', text: q.pre }));
     var parts = q.tpl.split(/_(?!\{)/);
     parts.forEach(function (p, i) {
+      var up = /\^ ?$/.test(p); if (up) p = p.replace(/\^ ?$/, '');
       if (p) line.appendChild(el('span', { text: p }));
       if (i < parts.length - 1) {
-        var b = el('input', { type: 'text', 'class': 'pk-in', inputmode: 'none', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': q.want.length > 1 ? 'Answer, box ' + (i + 1) + ' of ' + q.want.length : 'Your answer', maxlength: 14 });
+        var b = el('input', { type: 'text', 'class': 'pk-in' + (up ? ' up' : ''), inputmode: 'none', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': q.want.length > 1 ? 'Answer, box ' + (i + 1) + ' of ' + q.want.length : 'Your answer', maxlength: 14 });
         b.onfocus = function () { cur = i; }; b.oninput = function () { var at = b.selectionStart; b.value = b.value.replace(/-/g, '−'); try { b.setSelectionRange(at, at); } catch (e) { } };
         b.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); if (i < boxes.length - 1 && !boxes[i + 1].value) boxes[i + 1].focus(); else enter(); } };
         boxes.push(b); line.appendChild(b);

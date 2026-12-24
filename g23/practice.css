@@ -137,6 +137,7 @@
 .pk-line{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;font-size:24px;font-weight:800;color:var(--nav)}
 .pk-in{width:150px;height:52px;border:3px solid var(--nav);border-radius:12px;background:#fff;font:800 26px/1 "Nunito Sans",system-ui;text-align:center;color:var(--ink);padding:0 6px}
 .pk-line.many .pk-in{width:76px;height:48px;font-size:22px}
+.pk-line .pk-in.up{width:62px;height:38px;font-size:18px;transform:translateY(-14px);margin-left:-4px}
 .pk-in:focus{outline:3px solid var(--discovery);outline-offset:1px}
 .pk-pad{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;width:100%;max-width:360px}
 .pk-key{min-height:44px;min-width:0;border:2px solid var(--line);border-radius:10px;background:#F5F8FE;font-size:20px;font-weight:800;color:var(--nav);cursor:pointer;padding:0}.pk-key.wide{grid-column:span 2;font-size:15px}
@@ -157,7 +158,7 @@
   .pk .pr-choices.long .g23-choice{padding:6px 12px;min-height:46px;font-size:16.5px}.pk .pr-choices .g23-choice{min-height:50px;font-size:18px}
   .pk .pr-choices.pics .pk-svg{max-height:120px}
   .pk .pr-steps{font-size:16px;line-height:1.4}.pk .pr-why{gap:5px}
-  .pkb-board{max-height:calc(100vh - 362px);padding:8px}.pkb-board.with{grid-template-columns:1fr}.pkb-fig .pk-svg{max-height:150px}.pkb-l{font-size:16.5px}.pkb-l.ans{font-size:18px}
+  .pkb-board{max-height:calc(100vh - 384px);padding:8px}.pkb-board.with{grid-template-columns:1fr}.pkb-fig .pk-svg{max-height:150px}.pkb-l{font-size:16.5px}.pkb-l.ans{font-size:18px}
   .pk-type{gap:7px}.pk .pr-right{gap:6px}
 }
 /* the grade browser (g23-practice.html?grade=8) */

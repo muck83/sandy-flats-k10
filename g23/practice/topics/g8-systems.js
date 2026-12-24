@@ -6,6 +6,8 @@
   // the second way to get every answer: determinants for ax + by = c and dx + ey = f
   function cramer(a, b, c, d, e, f) { var D = a * e - b * d; return [k0((c * e - b * f) / D), k0((a * f - c * d) / D)]; }
   function k0(x) { x = Math.round(x * 1e6) / 1e6; return x === 0 ? 0 : x; }
+  // 'x = 9, so x = 9' becomes 'x = 9' when the coefficient is already 1
+  function tidy(st) { return st.map(function (s) { return s.replace(/(^|[^\wπ²])([a-z]) = (−?[\d.]*\d), so \2 = \3(?!\d)/g, '$1$2 = $3'); }); }
   function two(a, b) { return a + '<br>' + b; }
   function pt(k, x, y) { return '(' + k.n(x) + ', ' + k.n(y) + ')'; }
   function uniq(l) { return l.filter(function (w) { return [].concat(w[0]).every(function (v) { return isFinite(v); }); }); }
@@ -52,7 +54,7 @@
         else { do { x = k.nz(-7, 7); y = k.nz(-6, 6); m = k.nz(-5, 5, 1, -1); b = x + m * y; a = k.int(2, 5); c = k.nz(-5, 5); d = a * x + c * y; } while (!b || !d || c - a * m === 0 || c - a * m === 1 || Math.abs(d) > 40); E1 = std(k, 1, m, b); E2 = std(k, a, c, d); q = [1, m, b, a, c, d]; var r = k.n(b) + ' ' + (m > 0 ? '− ' : '+ ') + Math.abs(m) + 'y', y2 = (d - b) / (c - m), y3 = (d - a * b) / (c + a * m);
           w = [[[k0(b - m * y3), k0(y3)], 'sign slip when rearranging', 'From ' + E1 + ', x = ' + r + '. The y term changes sign.'], [[k0(b - m * y2), k0(y2)], 'multiplies only the first term', 'Use a bracket: every term of ' + r + ' is multiplied by ' + a + '.']]; w = uniq(w);
           st = ['Rearrange the first equation: x = ' + r + '.', 'Replace x in the second: ' + a + '(' + r + ') ' + (c < 0 ? '− ' : '+ ') + (Math.abs(c) === 1 ? '' : Math.abs(c)) + 'y = ' + k.n(d) + '.', 'Expand and collect: ' + k.n(a * b) + ' ' + (c - a * m < 0 ? '− ' : '+ ') + (c - a * m === -1 ? '' : Math.abs(c - a * m)) + 'y = ' + k.n(d) + ', so y = ' + k.n(y) + '.', 'Then x = ' + k.n(b) + ' ' + (m > 0 ? '− ' : '+ ') + Math.abs(m) + ' × ' + k.br(y) + ' = ' + k.n(x) + '.']; }
-        return { text: SOL, math: two(E1, E2), tpl: XY, ans: [x, y], chk: cramer.apply(null, q), wrong: uniq(w).concat([[[y, x], 'swaps x and y', 'Give x first, then y.']]), steps: st };
+        return { text: SOL, math: two(E1, E2), tpl: XY, ans: [x, y], chk: cramer.apply(null, q), wrong: uniq(w).concat([[[y, x], 'swaps x and y', 'Give x first, then y.']]), steps: tidy(st) };
       } },
       { id: 'eliminate', title: 'Elimination: add or subtract', blurb: 'Make one letter disappear', make: function (k, L) {
         var add = L < 2 ? true : L < 3 ? false : k.flip(), onY = L < 2 ? true : k.flip(), x, y, a, b, c, d, e, f, s, z = 0;
@@ -98,7 +100,7 @@
           w = [[[y, x], 'swaps the two amounts', 'Check which letter stands for which thing.'], [[T / 2, T / 2], 'shares equally', 'Check the total value. Half of each gives the wrong total.'], [[k0(M / (p + q)), k0(T - M / (p + q))], 'adds the two values', 'The two values belong to different letters, so they cannot be added.']]; st = ['Write two equations: x + y = ' + T + ' and ' + p + 'x + ' + q + 'y = ' + k.n(M) + '.', 'Replace y with ' + T + ' − x: ' + p + 'x + ' + q + '(' + T + ' − x) = ' + k.n(M) + '.', 'Collect terms: ' + k.poly([[p - q, 'x']]) + ' = ' + k.n(M - q * T) + ', so x = ' + x + ' and y = ' + y + '.']; }
         else { S = k.pick(BUY); var a, b, c, d; do { a = k.int(2, 4); b = k.int(2, 4); c = k.int(2, 6); d = k.int(2, 5); x = k.int(S[2], S[3]); y = k.int(S[2], S[3]); } while (a * d === b * c || x === y || (a === c && b === d) || Math.abs(d * a - b * c) < 2); T = a * x + b * y; M = c * x + d * y; var D = a * d - b * c, l = k.lcm(b, d), m = l / b, n = l / d; txt = a + ' ' + S[0] + ' and ' + b + ' ' + S[1] + ' cost SAR ' + T + '. ' + c + ' ' + S[0] + ' and ' + d + ' ' + S[1] + ' cost SAR ' + M + '. What is the price of one of each, in SAR?'; tpl = S[0] + ': _  ' + S[1] + ': _'; ch = cramer(a, b, T, c, d, M);
           w = [[[y, x], 'swaps the two amounts', 'Check which letter stands for which thing.'], [[k0(T / (a + b)), k0(T / (a + b))], 'shares equally', 'The two things have different prices. Use both facts.']]; var up = m * a > n * c; st = ['Write two equations: ' + std(k, a, b, T) + ' and ' + std(k, c, d, M) + '.', (m === 1 && n === 1 ? 'The y terms already match.' : 'Make the y terms match: ' + std(k, m * a, l, m * T) + ' and ' + std(k, n * c, l, n * M) + '.'), 'Subtract: ' + k.poly([[Math.abs(m * a - n * c), 'x']]) + ' = ' + k.n(Math.abs(m * T - n * M)) + ', so x = ' + x + '.', 'Put x = ' + x + ' back in: ' + a * x + ' + ' + b + 'y = ' + T + ', so y = ' + y + '.']; }
-        return { text: txt, tpl: tpl, ans: [x, y], chk: ch, wrong: w, steps: st };
+        return { text: txt, tpl: tpl, ans: [x, y], chk: ch, wrong: w, steps: tidy(st) };
       } },
       { id: 'meaning', title: 'What the crossing point means', blurb: 'Two plans on one graph', make: function (k, L) {
         var S = k.pick(PLANS), x = k.int(2, 8), r1 = k.int(1, 3), r2 = r1 + k.int(1, 3), u = k.pick([5, 10]), s2 = k.int(0, 3), s1 = s2 + (r2 - r1) * x, y = s1 + r1 * x, g = 0; while (g++ < 200 && y > 22) { x = k.int(2, 7); r1 = k.int(1, 2); r2 = r1 + k.int(1, 2); s2 = k.int(0, 3); s1 = s2 + (r2 - r1) * x; y = s1 + r1 * x; }

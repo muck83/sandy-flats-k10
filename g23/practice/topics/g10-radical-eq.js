@@ -17,7 +17,7 @@
     { t: 'A square garden with area A square metres has a diagonal of d metres.', f: 'd = √{2A}', o: 'd', i: 'A', a: 1, b: 2, out: [4, 6, 8, 10, 12, 14, 16, 20], ou: 'm', iu: 'm²', on: 'diagonal', in_: 'area' },
     { t: 'A pendulum L metres long takes T seconds to swing there and back.', f: 'T = 2√{L}', o: 'T', i: 'L', a: 2, b: 1, out: [1, 2, 3, 4, 5, 6], ou: 's', iu: 'm', on: 'time', in_: 'length' },
     { t: 'From a tower h metres high you can see d kilometres out to sea.', f: 'd = 3.6√{h}', o: 'd', i: 'h', a: 3.6, b: 1, out: [7.2, 10.8, 14.4, 18, 21.6, 25.2, 28.8, 36], ou: 'km', iu: 'm', on: 'distance', in_: 'height' },
-    { t: 'A car that skids d metres on a wet road was going about s km/h.', f: 's = 10√{d}', o: 's', i: 'd', a: 10, b: 1, out: [20, 30, 40, 50, 60, 70, 80], ou: 'km/h', iu: 'm', on: 'speed', in_: 'skid' }
+    { t: 'A car that skids d metres on a wet road was going about s km/h.', f: 's = 10√{d}', o: 's', i: 'd', a: 10, b: 1, out: [20, 30, 40, 50, 60, 70, 80], ou: 'km/h', iu: 'm', on: 'speed', in_: 'skid length' }
   ];
 
   G23Topic({

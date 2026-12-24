@@ -12,7 +12,7 @@
     function Y(i, l) { return 36 + (H - 48) * (i + 0.5) / l.length; }
     b += F.text(75, 12, 'Input', { size: 14 }) + F.text(245, 12, 'Output', { size: 14 });
     [75, 245].forEach(function (x) { b += '<ellipse cx="' + x + '" cy="' + (36 + (H - 48) / 2) + '" rx="46" ry="' + ((H - 40) / 2) + '" fill="' + C.fill + '" stroke="' + C.blue + '" stroke-width="2.5"/>'; });
-    pairs.forEach(function (p) { var y1 = Y(ins.indexOf(p[0]), ins), y2 = Y(outs.indexOf(p[1]), outs), a = Math.atan2(y2 - y1, 128); b += F.line(96, y1, 218, y2, C.line, 2.2) + F.arrow(224, y2, a, C.line); });
+    pairs.forEach(function (p) { var y1 = Y(ins.indexOf(p[0]), ins), y2 = Y(outs.indexOf(p[1]), outs), xs = Math.max(96, 82 + String(p[0]).length * 4.8), a = Math.atan2(y2 - y1, 224 - xs); b += F.line(xs, y1, 218, y2, C.line, 2.2) + F.arrow(224, y2, a, C.line); });
     ins.forEach(function (t, i) { late += F.text(76, Y(i, ins), typeof t === 'number' ? k.n(t) : t, { size: 16, halo: false }); }); outs.forEach(function (t, i) { late += F.text(248, Y(i, outs), typeof t === 'number' ? k.n(t) : t, { size: 16, halo: false }); });
     return F.svg(320, H, b + late, label);
   }
@@ -90,7 +90,7 @@
         return { text: back ? 'Which input x gives the output ' + k.n(y) + '?' : 'What is the output y when the input x is ' + k.n(x) + '?', fig: k.fig.graph(opt), ans: back ? x : y, chk: L < 3 ? (back ? (y - b) / m : f(x)) : ys[xs.indexOf(x)], wrong: [[L < 3 ? (back ? m * y + b : (x - b) / m) : -y, L < 3 ? 'swaps input and output' : 'sign of y', L < 3 ? 'The input x is read across. The output y is read up or down.' : 'Below the x-axis y is negative. Above it y is positive.'], [back ? y : x, 'repeats the number given', 'Start at that number on one axis, go to the graph, then read the other axis.'], [back ? -x : -y, back ? 'sign of x' : 'sign of y', 'Check which side of the axis the point is on.']].filter(function (w) { return Math.abs(w[0]) < 50; }),
           steps: [back ? 'Start at y = ' + k.n(y) + ' on the upright axis. Go across to the graph.' : 'Start at x = ' + k.n(x) + ' on the level axis. Go up or down to the graph.', 'You meet the graph at ' + pt(k, x, y) + '.', back ? 'The input is ' + k.n(x) + '.' : 'The output is ' + k.n(y) + '.'] };
       } },
-      { id: 'rule', title: 'Find the rule from a table', blurb: 'y = _x + _', make: function (k, L) {
+      { id: 'rule', title: 'Find the rule from a table', blurb: 'How does y change when x goes up by 1?', make: function (k, L) {
         var m = L < 2 ? k.int(2, 6) : L < 3 ? k.int(2, 9) : k.nz(-7, 7, 1, -1), b = L < 2 ? k.int(1, 9) : k.nz(-9, 9), s = L < 2 ? 1 : L < 3 ? 1 : k.int(2, 3), x0 = L < 2 ? 0 : L < 3 ? k.int(1, 3) : k.int(-4, 2), xs = [0, 1, 2, 3].map(function (i) { return x0 + i * s; }); if (L === 4) { var d = k.pick([2, 4]); m = k.pick([1, 3, 5, -1, -3, -5]) / d; b = k.nz(-6, 6); xs = k.pick([[-4, 4, 8, 16], [4, 8, 16, 20], [-8, 0, 4, 12]]).filter(function (x) { return x !== 0; }); }
         else if (L === 3) { xs = [x0, x0 + s, x0 + 3 * s, x0 + 4 * s].filter(function (x) { return x !== 0; }); }
         var ys = xs.map(function (x) { return m * x + b; }), dx = xs[1] - xs[0], dy = ys[1] - ys[0];

@@ -134,18 +134,6 @@
         else if (h === 1) { Q = 'What does ' + c + ' mean?'; right = 'the total amount spent'; W = [['the total number of things bought', 'mixes up cost and number', 'Each term on the left is a cost in SAR, so the sum is a cost too.'], ['the most expensive price', 'reads the total as a price', 'The prices are the numbers in front of x and y.'], ['the cost of the ' + g[0], 'reads the total as one part', 'The cost of the ' + g[0] + ' is ' + A + 'x.']]; st = [A + 'x is the cost of the ' + g[0] + '.', B + 'y is the cost of the ' + g[1] + '.', 'Added together they give ' + right + '.']; }
         else { var isX = h === 2, v = isX ? c / A : c / B, a1 = isX ? g[0] : g[1], a2 = isX ? g[1] : g[0], P = isX ? '(' + v + ', 0)' : '(0, ' + v + ')'; Q = 'What does the point ' + P + ' on its graph mean?'; right = v + ' ' + a1 + ' and no ' + a2; W = [[v + ' ' + a2 + ' and no ' + a1, 'swaps x and y', 'x counts the ' + g[0] + ' and y counts the ' + g[1] + '.'], ['each of the ' + a1 + ' costs SAR ' + v, 'reads a number as a price', 'A point on the graph tells you how many of each, not the prices.'], ['they buy nothing', 'reads 0 as nothing bought', 'Only one of the two numbers is 0.']]; st = ['x is the number of ' + g[0] + ' and y is the number of ' + g[1] + '.', 'At ' + P + ', ' + (isX ? 'x = ' + v + ' and y = 0.' : 'x = 0 and y = ' + v + '.'), 'So it means ' + right + '.']; }
         return { text: T + ' ' + Q, math: math, choices: ch(right, W), chk: right, steps: st };
-      } },
-      { id: 'mistake', title: 'Find the mistake', blurb: 'Which line of the working goes wrong first?', make: function (k, L) {
-        var who = k.name(), x1 = L < 2 ? k.int(1, 6) : k.nz(-6, 6), y1 = k.nz(L < 2 ? 1 : -9, 9), m = L < 3 ? k.int(2, 5) : -k.int(2, 6), e = k.int(0, 3), a = x1, c = y1, A, C, D;
-        if (L === 4) { m = m * k.pick([1, -1]); x1 = -Math.abs(x1); a = x1; }
-        A = -a; if (e === 0) A = a; // line 1: the sign in the bracket
-        var l1 = less(k, 'y', c) + ' = ' + k.n(m) + '(x ' + k.pm(A) + ')'; C = m * A; if (e === 1) C = k.pick([A, -m * A]); if (e === 1 && C === m * A) C = A;
-        var l2 = less(k, 'y', c) + ' = ' + k.poly([m, C]); D = C + c; if (e === 2) D = C - c;
-        var l3 = 'y = ' + k.poly([m, D]), F = [function (x) { return m * (x + A) + c; }, function (x) { return m * x + C + c; }, function (x) { return m * x + D; }], T = function (x) { return m * (x - x1) + y1; }, first = 3; [2, 1, 0].forEach(function (i) { if (Math.abs(F[i](7) - T(7)) > 1e-9) first = i; });
-        var O = ['Line 1', 'Line 2', 'Line 3', 'No mistake'], good = [less(k, 'y', y1) + ' = ' + k.n(m) + '(' + less(k, 'x', x1) + ')', less(k, 'y', y1) + ' = ' + k.poly([m, -m * x1]), 'y = ' + k.poly([m, y1 - m * x1])];
-        return { text: who + ' finds the line through ' + pt(k, x1, y1) + ' with slope ' + k.n(m) + '. Which line has the first mistake?', fig: k.fig.table({ side: true, rows: [['Line 1', l1], ['Line 2', l2], ['Line 3', l3]], label: 'Three lines of working' }), keep: true, ans: e, chk: O[first],
-          choices: [[O[0], 'blames the first line', 'Check line 1 against y − y₁ = m(x − x₁).'], [O[1], 'blames the bracket step', 'Multiply out the bracket yourself and compare.'], [O[2], 'blames the last step', 'Check how the number moves to the other side.'], [O[3], 'misses the mistake', 'Put the given point into the last line. Does it work?']],
-          steps: ['The first line should be ' + good[0] + '.', 'Multiplying out gives ' + good[1] + '.', 'Then ' + good[2] + '.', e === 3 ? 'Every line matches, so there is no mistake.' : 'The first line that does not follow is line ' + (e + 1) + '.'] };
       } }
     ]
   });
