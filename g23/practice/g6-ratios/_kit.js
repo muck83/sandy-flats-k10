@@ -21,7 +21,7 @@
   function places(n) { n = Math.abs(n); return n >= 1000 ? ['th', 'h', 't', 'o'] : n >= 100 ? ['h', 't', 'o'] : ['t', 'o']; }
   function R_(x, y) { return x + ' : ' + y; }
   function sp(t) { return String(t).replace(/(\d+(?:\.\d+)?) : (\d+(?:\.\d+)?|\?)/g, '$1 to $2').replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/(\d)%/g, '$1 percent').replace(/(\d+)\/(\d+)/g, '$1 over $2').replace(/\?/g, 'what'); }
-  function fresh(gen, R, recent) { for (var g = 0; g < 80; g++) { var p = gen(R); if (p && recent.indexOf(p.key) < 0) return p; } return gen(R); }
+  function fresh(gen, R, recent) { for (var g = 0; g < 600; g++) { var p = gen(R); if (p && recent.indexOf(p.key) < 0) return p; } return gen(R); }
   var F = function (name, o) { var G = (typeof window !== 'undefined' && window.G23Fig) || {}; return G[name] ? G[name](o) : ''; };
   function two(a, b) { return a || b ? '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">' + a + b + '</div>' : ''; }
   function box(html) { var d = document.createElement('div'); d.className = 'pr-ratiofig'; d.innerHTML = html; return d; }

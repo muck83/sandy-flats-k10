@@ -25,7 +25,7 @@
   };
   // words for a result: grade passed, or below the first grade there is
   C.levelText = function (r) { return r.grade == null ? 'Below Grade ' + r.first : 'Grade ' + r.grade + (r.top ? ' or above' : ''); };
-  C.rand = function (seed) { seed = (seed >>> 0) || 1; return function () { seed = (Math.imul(seed, 1103515245) + 12345) & 2147483647; return seed / 2147483648; }; };
+  C.rand = function (seed) { seed = seed | 0; return function () { seed = (seed + 0x6D2B79F5) | 0; var t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
   C.SCORE = { 1: 15, 2: 55, 3: 78, 4: 94 };
 
   /* ---------- browser ---------- */

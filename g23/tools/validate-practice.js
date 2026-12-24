@@ -26,7 +26,7 @@ for (const meta of list) {
   if (!fs.existsSync(f)) { fail(meta.id, 'missing file ' + f); continue; }
   vm.runInContext(fs.readFileSync(f, 'utf8'), ctx); }
   const K = P.skills[meta.id]; if (!K) { fail(meta.id, 'did not register'); continue; }
-  let seed = 11; const R = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  let seed = 11; const R = function () { seed = (seed + 0x6D2B79F5) | 0; var t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const kinds = {}; let n0 = 0;
   for (const score of [0, 20, 39, 40, 55, 69, 70, 85, 89, 90, 95, 99]) {
     const recent = [];

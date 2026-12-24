@@ -156,7 +156,7 @@
   /* ---------- registering a topic ---------- */
   function level(score) { return score < 40 ? 1 : score < 70 ? 2 : score < 90 ? 3 : 4; }
   PK.level = level;
-  function fresh(sk, L, R, recent) { var q, g = 0; do { q = PK.build(sk.make(PK.kit(R), L), sk, L, R); } while (g++ < 60 && (recent || []).indexOf(q.key) >= 0); return q; }
+  function fresh(sk, L, R, recent) { var q, g = 0; do { q = PK.build(sk.make(PK.kit(R), L), sk, L, R); } while (g++ < 400 && (recent || []).indexOf(q.key) >= 0); return q; }
   function example(sk, q, R) {
     var e = fresh(sk, q.level, R, [q.key]), lines = [{ say: e.text, h: e.text, m: e.eq ? e.eq[0] : null, first: true }];
     e.explain.steps.forEach(function (s) { lines.push({ say: s, h: s }); });

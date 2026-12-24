@@ -20,7 +20,7 @@
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function short(d) { return d.s || d.t; }
   function grid(k, o) { o.x = o.y = [-6, 6]; return k.fig.graph(o); }
-  function one(k, p, what) { return grid(k, { points: [{ x: p[0], y: p[1], label: what || 'P' }], label: 'Point ' + (what || 'P') + ' at ' + pt(k, p) + ' on a grid from −6 to 6' }); }
+  function one(k, p, what) { return grid(k, { points: [{ x: p[0], y: p[1], label: what || 'P', at: (p[1] < 0 ? 's' : 'n') + (p[0] < 0 ? 'w' : 'e') }], label: 'Point ' + (what || 'P') + ' at ' + pt(k, p) + ' on a grid from −6 to 6' }); }
   function move(k, v) { var a = []; if (v[0]) a.push(Math.abs(v[0]) + (v[0] > 0 ? ' right' : ' left')); if (v[1]) a.push(Math.abs(v[1]) + (v[1] > 0 ? ' up' : ' down')); return a.join(' and '); }
   function tr(v) { return function (p) { return [p[0] + v[0], p[1] + v[1]]; }; }
   function lineRef(ax, h) { return ax === 'x' ? function (p) { return [2 * h - p[0], p[1]]; } : function (p) { return [p[0], 2 * h - p[1]]; }; }
@@ -28,7 +28,7 @@
   function pair(k, make) {
     for (var g = 0; g < 400; g++) {
       var p = k.pick([[2, 3], [3, 2], [2, 4], [4, 2], [3, 1], [1, 3]]), sx = k.pick([1, -1]), sy = k.pick([1, -1]), a = [k.int(-5, 5), k.int(-5, 5)], S = [a, [a[0] + sx * p[0], a[1]], [a[0], a[1] + sy * p[1]]], m = make(), I = S.map(m.f), all = S.concat(I);
-      if (all.some(function (q) { return Math.abs(q[0]) > 5 || Math.abs(q[1]) > 5; })) continue;
+      if (all.some(function (q) { return Math.abs(q[0]) > 5 || Math.abs(q[1]) > 5 || !q[0] || !q[1]; })) continue;
       var b = function (P, i) { var l = P.map(function (q) { return q[i]; }); return [Math.min.apply(0, l), Math.max.apply(0, l)]; }, gap = [0, 1].some(function (i) { var u = b(S, i), v = b(I, i); return u[1] < v[0] || v[1] < u[0]; });
       if (gap) return { S: S, I: I, m: m };
     }
@@ -80,7 +80,7 @@
         if (L < 3) { var q = pair(k, function () { var w = [k.nz(-8, 8), k.nz(-8, 8)]; if (L === 1 && k.flip(0.3)) w[k.int(0, 1)] = 0; return { f: tr(w), v: w }; }); S = q.S; I = q.I; v = [I[0][0] - S[0][0], I[0][1] - S[0][1]]; fig = pairFig(k, q); }
         else { v = [k.nz(-14, 14), k.nz(-14, 14, 0)]; S = [[k.nz(-9, 9), k.nz(-9, 9)]]; I = [tr(v)(S[0])]; }
         var back = L === 2 && k.flip(), a = v; if (L === 4) back = true; n = back ? [-v[0] + 0, -v[1] + 0] : a;
-        var text = L < 3 ? (back ? 'Which vector translates triangle A′B′C′ back to triangle ABC?' : 'Which vector translates triangle ABC to triangle A′B′C′?') : L === 3 ? 'A translation maps P' + pt(k, S[0]) + ' to P′' + pt(k, I[0]) + '. What is the vector?' : 'A drone flies from ' + pt(k, S[0]) + ' by a first vector to ' + pt(k, I[0]) + '. Which vector takes it straight back?';
+        var text = L < 3 ? (back ? 'Which vector translates triangle A′B′C′ back to triangle ABC?' : 'Which vector translates triangle ABC to triangle A′B′C′?') : L === 3 ? 'A translation maps P' + pt(k, S[0]) + ' to P′' + pt(k, I[0]) + '. What is the vector?' : 'A drone flies from ' + pt(k, S[0]) + ' in a straight line to ' + pt(k, I[0]) + '. Which vector takes it straight back?';
         return { text: text, fig: fig, tpl: '⟨ _ , _ ⟩', ans: n, chk: back ? [S[0][0] - I[0][0], S[0][1] - I[0][1]] : [I[0][0] - S[0][0], I[0][1] - S[0][1]],
           wrong: [[[-n[0], -n[1]], 'goes the wrong way', 'Subtract the start from the end: end minus start.'], [[n[1], n[0]], 'swaps the parts of the vector', 'The first part is the change in x and the second is the change in y.'], [[S[0][0] + I[0][0], S[0][1] + I[0][1]], 'adds the coordinates', 'A change is a difference. Subtract the start from the end.']],
           steps: ['Choose one point and its partner: ' + (back ? 'start ' + pt(k, I[0]) + ', end ' + pt(k, S[0]) : 'start ' + pt(k, S[0]) + ', end ' + pt(k, I[0])) + '.', 'Change in x: ' + (back ? k.n(S[0][0]) + ' − ' + k.br(I[0][0]) : k.n(I[0][0]) + ' − ' + k.br(S[0][0])) + ' = ' + k.n(n[0]), 'Change in y: ' + (back ? k.n(S[0][1]) + ' − ' + k.br(I[0][1]) : k.n(I[0][1]) + ' − ' + k.br(S[0][1])) + ' = ' + k.n(n[1])] };
@@ -178,7 +178,7 @@
           var v0 = [q.I[0][0] - q.S[0][0], q.I[0][1] - q.S[0][1]]; if (m.kind !== 't' && L < 3 && (v0[0] || v0[1])) bad.push({ f: tr(v0), t: 'Translate ' + move(k, v0) });
           bad = bad.concat(k.shuffle(L < 2 ? ['rx', 'ry', 'r2'] : L < 3 ? ['rx', 'ry', 'r1', 'r2', 'r3'] : ['yx', 'yn', 'r1', 'r2', 'r3']).map(G)); }
         bad = bad.filter(function (b) { return !agrees(q.S, q.I, b.f); });
-        return { text: 'Which transformation maps triangle ABC onto triangle A′B′C′?', fig: pairFig(k, q), choices: ch(m.t, bad.map(function (b) { return [b.t, 'does not check a vertex', 'Test it: apply it to A and see if you land on A′. Then test B.']; })), chk: agrees(q.S, q.I, m.f) && bad.every(function (b) { return !agrees(q.S, q.I, b.f); }),
+        return { text: 'Which ' + (L > 3 ? 'pair of moves' : 'transformation') + ' maps triangle ABC onto triangle A′B′C′?' + (L > 3 ? ' Rotations are about the origin.' : ''), fig: pairFig(k, q), choices: ch(m.t, bad.map(function (b) { return [b.t, 'does not check a vertex', 'Test it: apply it to A and see if you land on A′. Then test B.']; })), chk: agrees(q.S, q.I, m.f) && bad.every(function (b) { return !agrees(q.S, q.I, b.f); }),
           steps: ['Pick a vertex and its image: A' + pt(k, q.S[0]) + ' → A′' + pt(k, q.I[0]) + '.', 'Pick another: B' + pt(k, q.S[1]) + ' → B′' + pt(k, q.I[1]) + '.', m.kind === 'two' ? 'After the first step, A is at ' + pt(k, D[m.id].f(q.S[0])) + '. The translation finishes the job.' : 'Look for one rule that works for both.', 'It is: ' + m.t.charAt(0).toLowerCase() + m.t.slice(1) + '.'] };
       } },
       { id: 'rigid', title: 'Rigid or not?', blurb: 'Which moves keep lengths and angles?', make: function (k, L) {
@@ -187,9 +187,9 @@
         var easy = [r(X(a), Y(b)), r('−x', 'y'), r('x', '−y'), r(X(a), 'y'), r('x', Y(b))], hard = [r('y', 'x'), r('−y', 'x'), r('y', '−x'), r('−x', '−y'), r('−x', Y(b)), r(X(a), '−y'), r('−y', X(a)), r('y ' + k.pm(b), 'x')];
         var not = [[r(c + 'x', c + 'y'), 'An enlargement multiplies every length by ' + c + '. Lengths change.'], [r(c + 'x', 'y'), 'This stretches the figure sideways, so lengths change.'], [r('x', c + 'y'), 'This stretches the figure upwards, so lengths change.'], [r('x + y', 'y'), 'This slants the figure, so angles change.'], [r(c + 'x', Y(b)), 'This stretches the figure sideways before it moves.'], [r(X(a), c + 'y'), 'This stretches the figure upwards before it moves.'], [r('−' + c + 'x', '−' + c + 'y'), 'This turns the figure and makes it ' + c + ' times as big.']];
         if (L < 3) { var good = k.pick(L < 2 ? easy : hard), n = k.shuffle(not); if (L < 2) n.sort(function (p, q) { return (q[0].indexOf(c + 'x, ') >= 0) - (p[0].indexOf(c + 'x, ') >= 0); });
-          return { text: 'Each rule tells you where (x, y) goes. Which rule keeps every length the same?', choices: ch(good, n.map(function (w) { return [w[0], 'picks a rule that stretches', w[1]]; })), chk: !/\dx|\dy|x \+ y/.test(good), steps: ['A rigid motion may add or subtract a number, change a sign or swap x and y.', 'Multiplying a coordinate by a number such as ' + c + ' stretches the figure.', 'Only ' + good + ' has no stretching.'] }; }
+          return { text: 'Each rule tells you where (x, y) goes. Which rule keeps every length the same?', choices: ch(good, n.map(function (w) { return [w[0], 'picks a rule that stretches', w[1]]; })), chk: !/\dx|\dy|x \+ y/.test(good), steps: ['A rigid motion may add or subtract a number, change a sign or swap x and y.', 'Multiplying a coordinate by a number such as ' + c + ' stretches the figure.', 'Only ' + good + ' has no stretching or slanting.'] }; }
         var N = k.pick(not), H = k.shuffle(hard.concat(easy.slice(0, 1)));
-        return { text: 'Each rule tells you where (x, y) goes. Which rule is <b>not</b> a rigid motion?', choices: ch(N[0], H.map(function (w) { return [w, 'picks a rigid motion', 'Sign changes, swaps and adding a number keep every length. Look for a rule that stretches or slants.']; })), chk: /\dx|\dy|x \+ y/.test(N[0]), steps: ['Rules that add a number, change a sign or swap x and y keep every length.', 'Look for a rule that multiplies a coordinate or mixes x and y in one place.', N[1]] };
+        return { text: 'Each rule tells you where (x, y) goes. Which rule does not keep every length the same?', choices: ch(N[0], H.map(function (w) { return [w, 'picks a rigid motion', 'Sign changes, swaps and adding a number keep every length. Look for a rule that stretches or slants.']; })), chk: /\dx|\dy|x \+ y/.test(N[0]), steps: ['Rules that add a number, change a sign or swap x and y keep every length.', 'Look for a rule that multiplies a coordinate or mixes x and y in one place.', N[1]] };
       } }
     ]
   });
