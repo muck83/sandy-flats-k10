@@ -1,0 +1,1352 @@
+[
+ {
+  "id": "g4-compare-times",
+  "grade": "4",
+  "strand": "Operations and algebraic thinking",
+  "standard": "4.OA.2",
+  "also": [
+   "4.OA.1"
+  ],
+  "title": "Times as many",
+  "plan": "p:4:4.OA.2",
+  "cover": "comparison statements from an equation, bar models, find the larger, the smaller, or the multiplier, additive vs multiplicative comparison, stories"
+ },
+ {
+  "id": "g4-multistep",
+  "grade": "4",
+  "strand": "Operations and algebraic thinking",
+  "standard": "4.OA.3",
+  "also": [],
+  "title": "Multi-step problems and remainders",
+  "plan": "p:4:4.OA.3",
+  "cover": "two- and three-step stories, equations with a letter, what a remainder means (round up, drop, use it), estimating to check, multiplying and dividing stories"
+ },
+ {
+  "id": "g4-factors",
+  "grade": "4",
+  "strand": "Operations and algebraic thinking",
+  "standard": "4.OA.4",
+  "also": [],
+  "title": "Factors, multiples, primes",
+  "plan": "p:4:4.OA.4",
+  "cover": "factor pairs with arrays, list all factors, is it a multiple or factor, multiples of a number, prime or composite, divisibility clues, stories"
+ },
+ {
+  "id": "g4-patterns",
+  "grade": "4",
+  "strand": "Operations and algebraic thinking",
+  "standard": "4.OA.5",
+  "also": [],
+  "title": "Number and shape patterns",
+  "plan": "p:4:4.OA.5",
+  "cover": "next term, find the rule, generate from a rule, shape patterns and the nth figure, repeating patterns, features such as odd/even that follow"
+ },
+ {
+  "id": "g4-addsub",
+  "grade": "4",
+  "strand": "Number and operations in base ten",
+  "standard": "4.NBT.4",
+  "also": [
+   "4.NBT.3"
+  ],
+  "title": "Adding and subtracting large numbers",
+  "plan": "p:4:4.NBT.4",
+  "cover": "standard algorithm to 1,000,000 with and without regrouping, subtract across zeros, missing digits, missing addend, estimate by rounding first, stories, find the mistake"
+ },
+ {
+  "id": "g4-frac-times",
+  "grade": "4",
+  "strand": "Fractions",
+  "standard": "4.NF.4",
+  "also": [],
+  "title": "Fraction times a whole number",
+  "plan": "p:4:4.NF.4",
+  "cover": "a/b as a × 1/b, repeated addition, number line jumps, multiply n × a/b, answers as mixed numbers, between which whole numbers, stories"
+ },
+ {
+  "id": "g4-decimals",
+  "grade": "4",
+  "strand": "Fractions",
+  "standard": "4.NF.6",
+  "also": [
+   "4.NF.5",
+   "4.NF.7"
+  ],
+  "title": "Tenths and hundredths",
+  "plan": "p:4:4.NF.6",
+  "cover": "tenths as hundredths, add tenths and hundredths, fraction to decimal and back, shaded grids, decimals on a number line, money, compare decimals"
+ },
+ {
+  "id": "g4-convert",
+  "grade": "4",
+  "strand": "Measurement and geometry",
+  "standard": "4.MD.1",
+  "also": [
+   "4.MD.2"
+  ],
+  "title": "Converting units",
+  "plan": "p:4:4.MD.1",
+  "cover": "metric length, mass, capacity larger to smaller, time units, conversion tables, compare amounts in different units, multi-step stories with money, time, distance"
+ },
+ {
+  "id": "g4-area-perim",
+  "grade": "4",
+  "strand": "Measurement and geometry",
+  "standard": "4.MD.3",
+  "also": [],
+  "title": "Area and perimeter formulas",
+  "plan": "p:4:4.MD.3",
+  "cover": "area and perimeter of rectangles, missing side from area or perimeter, area or perimeter?, compound shapes, stories"
+ },
+ {
+  "id": "g4-lineplots",
+  "grade": "4",
+  "strand": "Measurement and geometry",
+  "standard": "4.MD.4",
+  "also": [],
+  "title": "Line plots with fractions",
+  "plan": "p:4:4.MD.4",
+  "cover": "read a line plot in halves, quarters, eighths, how many at least, difference between longest and shortest, totals, choose the line plot that matches data"
+ },
+ {
+  "id": "g4-add-angles",
+  "grade": "4",
+  "strand": "Measurement and geometry",
+  "standard": "4.MD.7",
+  "also": [
+   "4.MD.5"
+  ],
+  "title": "Adding angles",
+  "plan": "p:4:4.MD.7",
+  "cover": "angles as fractions of a turn, add adjacent angles, missing part of a right angle, straight line, full turn, equation with an unknown, clock hands turning"
+ },
+ {
+  "id": "g4-classify",
+  "grade": "4",
+  "strand": "Measurement and geometry",
+  "standard": "4.G.2",
+  "also": [
+   "4.G.1"
+  ],
+  "title": "Lines, angles and classifying shapes",
+  "plan": "p:4:4.G.2",
+  "cover": "points, lines, rays, segments, parallel or perpendicular, acute right obtuse, triangles by angle and by side, quadrilaterals, always sometimes never"
+ },
+ {
+  "id": "g4-symmetry",
+  "grade": "4",
+  "strand": "Measurement and geometry",
+  "standard": "4.G.3",
+  "also": [],
+  "title": "Lines of symmetry",
+  "plan": "p:4:4.G.3",
+  "cover": "is this line a line of symmetry, count lines of symmetry in shapes and letters, complete the half figure on a grid, regular polygons"
+ },
+ {
+  "id": "g5-expressions",
+  "grade": "5",
+  "strand": "Operations and algebraic thinking",
+  "standard": "5.OA.1",
+  "also": [
+   "5.OA.2"
+  ],
+  "title": "Order of operations and expressions",
+  "plan": "p:5:5.OA.1",
+  "cover": "brackets first, order of operations, nested brackets, place brackets to make it true, words to expression, compare expressions without working out, stories"
+ },
+ {
+  "id": "g5-patterns",
+  "grade": "5",
+  "strand": "Operations and algebraic thinking",
+  "standard": "5.OA.3",
+  "also": [],
+  "title": "Two patterns and their graph",
+  "plan": "p:5:5.OA.3",
+  "cover": "generate two patterns, relationship between matching terms, ordered pairs, graph of a pattern, missing values, describe a rule"
+ },
+ {
+  "id": "g5-powers10",
+  "grade": "5",
+  "strand": "Number and operations in base ten",
+  "standard": "5.NBT.2",
+  "also": [
+   "5.NBT.1"
+  ],
+  "title": "Powers of ten",
+  "plan": "p:5:5.NBT.2",
+  "cover": "ten times or a tenth of a place, exponents of ten, multiply and divide whole numbers and decimals by powers of ten, missing exponent, patterns"
+ },
+ {
+  "id": "g5-mult-alg",
+  "grade": "5",
+  "strand": "Number and operations in base ten",
+  "standard": "5.NBT.5",
+  "also": [],
+  "title": "Multiplying multi-digit numbers",
+  "plan": "p:5:5.NBT.5",
+  "cover": "by one digit, by two digits, partial products, three by two digits, estimate, missing digits, find the mistake, stories"
+ },
+ {
+  "id": "g5-div2",
+  "grade": "5",
+  "strand": "Number and operations in base ten",
+  "standard": "5.NBT.6",
+  "also": [],
+  "title": "Dividing by two-digit numbers",
+  "plan": "p:5:5.NBT.6",
+  "cover": "divide by tens, estimate a quotient, area model, quotients with and without remainders, check by multiplying, stories with remainders"
+ },
+ {
+  "id": "g5-scaling",
+  "grade": "5",
+  "strand": "Fractions",
+  "standard": "5.NF.5",
+  "also": [],
+  "title": "Multiplication as scaling",
+  "plan": "p:5:5.NF.5",
+  "cover": "greater, less or equal without working out, scale factors of 1 and more or less than 1, order products, stretch and shrink stories, missing factor size"
+ },
+ {
+  "id": "g5-frac-stories",
+  "grade": "5",
+  "strand": "Fractions",
+  "standard": "5.NF.6",
+  "also": [
+   "5.NF.2"
+  ],
+  "title": "Fraction stories",
+  "plan": "p:5:5.NF.6",
+  "cover": "add, subtract, multiply fraction stories, which operation, mixed numbers, two steps, estimate to check, fraction of an amount"
+ },
+ {
+  "id": "g5-classify",
+  "grade": "5",
+  "strand": "Geometry",
+  "standard": "5.G.4",
+  "also": [
+   "5.G.3"
+  ],
+  "title": "Classifying two-dimensional figures",
+  "plan": "p:5:5.G.4",
+  "cover": "quadrilateral family, properties, always sometimes never, triangles by sides and angles, name the most specific shape, polygons, shapes on the coordinate plane"
+ },
+ {
+  "id": "g6-unit-rates",
+  "grade": "6",
+  "strand": "Ratios and proportional relationships",
+  "standard": "6.RP.2",
+  "also": [
+   "6.RP.1",
+   "6.RP.3"
+  ],
+  "title": "Unit rates",
+  "plan": "p:6:6.RP.2",
+  "cover": "ratio language, unit rate from a ratio, unit price, better buy, speed distance time, ratio tables, stories"
+ },
+ {
+  "id": "g6-percent",
+  "grade": "6",
+  "strand": "Ratios and proportional relationships",
+  "standard": "6.RP.3c",
+  "also": [],
+  "title": "Percents",
+  "plan": "p:6:6.RP.3c",
+  "cover": "percent of a grid, percent as a fraction and decimal, percent of an amount, find the whole, find the percent, double number line, estimate, stories"
+ },
+ {
+  "id": "g6-long-div",
+  "grade": "6",
+  "strand": "The number system",
+  "standard": "6.NS.2",
+  "also": [],
+  "title": "Dividing multi-digit numbers",
+  "plan": "",
+  "cover": "standard division algorithm with 1 and 2 digit divisors, zeros in the quotient, remainders, decimals in the quotient, estimate, stories"
+ },
+ {
+  "id": "g6-decimal-ops",
+  "grade": "6",
+  "strand": "The number system",
+  "standard": "6.NS.3",
+  "also": [],
+  "title": "Operations with decimals",
+  "plan": "p:6:6.NS.3",
+  "cover": "add, subtract, multiply, divide decimals, divide by a decimal, estimate to place the point, multi-step stories, find the mistake"
+ },
+ {
+  "id": "g6-gcf-lcm",
+  "grade": "6",
+  "strand": "The number system",
+  "standard": "6.NS.4",
+  "also": [],
+  "title": "Greatest common factor and least common multiple",
+  "plan": "p:6:6.NS.4",
+  "cover": "factors in common, GCF, LCM, prime factorisation, distributive property with a common factor, which one does the story need, stories"
+ },
+ {
+  "id": "g6-negatives",
+  "grade": "6",
+  "strand": "The number system",
+  "standard": "6.NS.7",
+  "also": [
+   "6.NS.5",
+   "6.NS.6"
+  ],
+  "title": "Negative numbers and absolute value",
+  "plan": "p:6:6.NS.7",
+  "cover": "meaning in context, opposites, place on a number line including fractions, compare, order, absolute value, inequality statements in context"
+ },
+ {
+  "id": "g6-coordinate",
+  "grade": "6",
+  "strand": "The number system",
+  "standard": "6.NS.8",
+  "also": [
+   "6.NS.6",
+   "6.G.3"
+  ],
+  "title": "The four-quadrant plane",
+  "plan": "p:6:6.NS.8",
+  "cover": "name points, quadrants, plot by choosing the point, reflections across axes, distance on a horizontal or vertical line, polygons and side lengths, maps"
+ },
+ {
+  "id": "g6-exponents",
+  "grade": "6",
+  "strand": "Expressions and equations",
+  "standard": "6.EE.1",
+  "also": [],
+  "title": "Whole-number exponents",
+  "plan": "p:6:6.EE.1",
+  "cover": "what an exponent means, evaluate powers, powers of fractions and decimals, order of operations with exponents, compare powers, write as a power, find the exponent"
+ },
+ {
+  "id": "g6-expressions",
+  "grade": "6",
+  "strand": "Expressions and equations",
+  "standard": "6.EE.3",
+  "also": [
+   "6.EE.2",
+   "6.EE.4"
+  ],
+  "title": "Writing and evaluating expressions",
+  "plan": "p:6:6.EE.3",
+  "cover": "words to expression, parts of an expression, evaluate by substitution, use a formula, distributive property, combine like terms, are they equivalent, factor out"
+ },
+ {
+  "id": "g6-one-step",
+  "grade": "6",
+  "strand": "Expressions and equations",
+  "standard": "6.EE.7",
+  "also": [
+   "6.EE.5",
+   "6.EE.6"
+  ],
+  "title": "One-step equations",
+  "plan": "p:6:6.EE.7",
+  "cover": "is it a solution, solve x + p = q, px = q, with fractions and decimals, x − p and x/p, balance picture, write an equation from a story, stories"
+ },
+ {
+  "id": "g6-inequalities",
+  "grade": "6",
+  "strand": "Expressions and equations",
+  "standard": "6.EE.8",
+  "also": [
+   "6.EE.5"
+  ],
+  "title": "Inequalities on the number line",
+  "plan": "p:6:6.EE.8",
+  "cover": "read a graph, choose the graph, open or closed, is it a solution, write from words, at least and at most stories"
+ },
+ {
+  "id": "g6-variables",
+  "grade": "6",
+  "strand": "Expressions and equations",
+  "standard": "6.EE.9",
+  "also": [],
+  "title": "Dependent and independent variables",
+  "plan": "p:6:6.EE.9",
+  "cover": "which variable depends, complete a table, equation from a table, from a story, from a graph, use the equation, function machines"
+ },
+ {
+  "id": "g6-area",
+  "grade": "6",
+  "strand": "Geometry",
+  "standard": "6.G.1",
+  "also": [],
+  "title": "Area of triangles and polygons",
+  "plan": "p:6:6.G.1",
+  "cover": "parallelogram, triangle, trapezium, choose the right height, compound figures, missing base or height, area on a grid, stories"
+ },
+ {
+  "id": "g6-volume",
+  "grade": "6",
+  "strand": "Geometry",
+  "standard": "6.G.2",
+  "also": [],
+  "title": "Volume with fractional edges",
+  "plan": "p:6:6.G.2",
+  "cover": "unit cubes with fractional edges, V = lwh and V = Bh with fractions and decimals, missing edge, how many small cubes fit, stories"
+ },
+ {
+  "id": "g6-surface",
+  "grade": "6",
+  "strand": "Geometry",
+  "standard": "6.G.4",
+  "also": [],
+  "title": "Nets and surface area",
+  "plan": "p:6:6.G.4",
+  "cover": "match net and solid, faces edges vertices, surface area of boxes, triangular prisms, square pyramids, from a net, wrapping stories"
+ },
+ {
+  "id": "g6-data-displays",
+  "grade": "6",
+  "strand": "Statistics and probability",
+  "standard": "6.SP.4",
+  "also": [
+   "6.SP.1"
+  ],
+  "title": "Dot plots, histograms and box plots",
+  "plan": "p:6:6.SP.4",
+  "cover": "statistical question or not, read dot plots, histograms, build a five-number summary, read box plots, choose the matching display, which display is best"
+ },
+ {
+  "id": "g6-centre-spread",
+  "grade": "6",
+  "strand": "Statistics and probability",
+  "standard": "6.SP.5",
+  "also": [
+   "6.SP.2",
+   "6.SP.3"
+  ],
+  "title": "Mean, median and spread",
+  "plan": "p:6:6.SP.5",
+  "cover": "mean as fair share, median, mode and range, interquartile range, mean absolute deviation, missing value for a mean, effect of an outlier, which measure to use"
+ },
+ {
+  "id": "g7-rates",
+  "grade": "7",
+  "strand": "Ratios and proportional relationships",
+  "standard": "7.RP.1",
+  "also": [],
+  "title": "Unit rates with fractions",
+  "plan": "",
+  "cover": "complex fractions as unit rates, speeds with fractional hours, recipes, compare rates, area per time, stories"
+ },
+ {
+  "id": "g7-proportional",
+  "grade": "7",
+  "strand": "Ratios and proportional relationships",
+  "standard": "7.RP.2",
+  "also": [],
+  "title": "Proportional relationships",
+  "plan": "p:7:7.RP.2",
+  "cover": "proportional table or not, constant from table, graph, equation, write y = kx, solve proportions, meaning of (0,0) and (1,r), stories"
+ },
+ {
+  "id": "g7-percent",
+  "grade": "7",
+  "strand": "Ratios and proportional relationships",
+  "standard": "7.RP.3",
+  "also": [],
+  "title": "Percent problems",
+  "plan": "p:7:7.RP.3",
+  "cover": "percent change up and down, discount, tax, tip, markup, simple interest, commission, percent error, original amount, successive changes"
+ },
+ {
+  "id": "g7-int-mult",
+  "grade": "7",
+  "strand": "The number system",
+  "standard": "7.NS.2",
+  "also": [],
+  "title": "Multiplying and dividing integers",
+  "plan": "p:7:7.NS.2",
+  "cover": "sign rules, patterns that explain them, products, quotients, three or more factors, order of operations with negatives, powers of negatives, contexts, evaluate expressions"
+ },
+ {
+  "id": "g7-rationals",
+  "grade": "7",
+  "strand": "The number system",
+  "standard": "7.NS.2d",
+  "also": [],
+  "title": "Rational numbers as decimals",
+  "plan": "p:7:7.NS.2d",
+  "cover": "fraction to terminating decimal, recurring decimals notation, terminating or recurring, compare and order rationals, place on a number line, convert mixed numbers"
+ },
+ {
+  "id": "g7-rational-problems",
+  "grade": "7",
+  "strand": "The number system",
+  "standard": "7.NS.3",
+  "also": [
+   "7.EE.3"
+  ],
+  "title": "Operating with rational numbers",
+  "plan": "p:7:7.NS.3",
+  "cover": "add, subtract, multiply, divide signed fractions and decimals, order of operations, temperature, elevation and money stories, estimate, multi-step"
+ },
+ {
+  "id": "g7-expressions",
+  "grade": "7",
+  "strand": "Expressions and equations",
+  "standard": "7.EE.1",
+  "also": [
+   "7.EE.2"
+  ],
+  "title": "Equivalent expressions",
+  "plan": "p:7:7.EE.1",
+  "cover": "combine like terms with negatives and fractions, expand, factor, add and subtract linear expressions, equivalent or not, rewrite 1.05a, perimeter expressions"
+ },
+ {
+  "id": "g7-two-step",
+  "grade": "7",
+  "strand": "Expressions and equations",
+  "standard": "7.EE.4a",
+  "also": [
+   "7.EE.3"
+  ],
+  "title": "Two-step equations",
+  "plan": "p:7:7.EE.4a",
+  "cover": "px + q = r, p(x + q) = r, negatives, fractions and decimals, which first step, write an equation from a story, stories, find the mistake"
+ },
+ {
+  "id": "g7-inequalities",
+  "grade": "7",
+  "strand": "Expressions and equations",
+  "standard": "7.EE.4b",
+  "also": [],
+  "title": "Two-step inequalities",
+  "plan": "p:7:7.EE.4b",
+  "cover": "one-step, flip when multiplying by a negative, two-step, choose the graph, write from a story, interpret whole-number answers, find the mistake"
+ },
+ {
+  "id": "g7-scale",
+  "grade": "7",
+  "strand": "Geometry",
+  "standard": "7.G.1",
+  "also": [],
+  "title": "Scale drawings",
+  "plan": "p:7:7.G.1",
+  "cover": "scale factor from pictures, actual lengths, drawing lengths, map scales, change of scale, areas and scale factor squared, floor plans"
+ },
+ {
+  "id": "g7-triangles",
+  "grade": "7",
+  "strand": "Geometry",
+  "standard": "7.G.2",
+  "also": [
+   "7.G.3"
+  ],
+  "title": "Drawing triangles and slicing solids",
+  "plan": "",
+  "cover": "can three sides make a triangle, one, none or many triangles, range for a third side, name the cross-section of prisms, pyramids, cylinders, cones"
+ },
+ {
+  "id": "g7-circles",
+  "grade": "7",
+  "strand": "Geometry",
+  "standard": "7.G.4",
+  "also": [],
+  "title": "Circles: circumference and area",
+  "plan": "p:7:7.G.4",
+  "cover": "radius and diameter, circumference, area, in terms of pi and rounded, work back to the radius, half and quarter circles, shaded regions, stories"
+ },
+ {
+  "id": "g7-angles",
+  "grade": "7",
+  "strand": "Geometry",
+  "standard": "7.G.5",
+  "also": [],
+  "title": "Angle relationships",
+  "plan": "p:7:7.G.5",
+  "cover": "complementary, supplementary, vertical, adjacent, name the pair, find the angle, equations with x, several angles at a point"
+ },
+ {
+  "id": "g7-solids",
+  "grade": "7",
+  "strand": "Geometry",
+  "standard": "7.G.6",
+  "also": [],
+  "title": "Area, surface area and volume problems",
+  "plan": "p:7:7.G.6",
+  "cover": "compound area, volume of prisms, surface area of prisms, missing dimension, pyramids, compound solids, cost and capacity stories"
+ },
+ {
+  "id": "g7-samples",
+  "grade": "7",
+  "strand": "Statistics and probability",
+  "standard": "7.SP.1",
+  "also": [
+   "7.SP.2"
+  ],
+  "title": "Samples and populations",
+  "plan": "p:7:7.SP.1",
+  "cover": "population or sample, random or biased, choose a fair method, predict from a sample, scale up, variation between samples"
+ },
+ {
+  "id": "g7-compare-pop",
+  "grade": "7",
+  "strand": "Statistics and probability",
+  "standard": "7.SP.4",
+  "also": [
+   "7.SP.3"
+  ],
+  "title": "Comparing two populations",
+  "plan": "p:7:7.SP.3",
+  "cover": "compare centres on dot plots and box plots, overlap, difference as a multiple of the MAD, which claim is supported, mean and MAD of two groups"
+ },
+ {
+  "id": "g7-probability",
+  "grade": "7",
+  "strand": "Statistics and probability",
+  "standard": "7.SP.7",
+  "also": [
+   "7.SP.5",
+   "7.SP.6"
+  ],
+  "title": "Probability",
+  "plan": "p:7:7.SP.7",
+  "cover": "likelihood words and 0 to 1, theoretical probability from bags, spinners, dice, complement, experimental probability, expected number, uniform or not, compare model and data"
+ },
+ {
+  "id": "g7-compound",
+  "grade": "7",
+  "strand": "Statistics and probability",
+  "standard": "7.SP.8",
+  "also": [],
+  "title": "Compound events",
+  "plan": "",
+  "cover": "list outcomes, tables and trees, counting principle, independent events with and without replacement, two dice, simulations"
+ },
+ {
+  "id": "g8-irrational",
+  "grade": "8",
+  "strand": "The number system",
+  "standard": "8.NS.1",
+  "also": [
+   "8.NS.2"
+  ],
+  "title": "Rational and irrational numbers",
+  "plan": "p:8:8.NS.1",
+  "cover": "classify numbers, recurring decimal to fraction, estimate square roots between integers, to 1 decimal place, place on a number line, compare and order"
+ },
+ {
+  "id": "g8-exponents",
+  "grade": "8",
+  "strand": "Expressions and equations",
+  "standard": "8.EE.1",
+  "also": [],
+  "title": "Integer exponents",
+  "plan": "p:8:8.EE.1",
+  "cover": "product, quotient, power rules, zero and negative exponents, several rules together, evaluate, find the missing exponent, find the mistake"
+ },
+ {
+  "id": "g8-roots",
+  "grade": "8",
+  "strand": "Expressions and equations",
+  "standard": "8.EE.2",
+  "also": [],
+  "title": "Square roots and cube roots",
+  "plan": "p:8:8.EE.2",
+  "cover": "perfect squares, cubes, solve x² = p and x³ = p, two solutions, side of a square, edge of a cube, roots of fractions and decimals"
+ },
+ {
+  "id": "g8-scientific",
+  "grade": "8",
+  "strand": "Expressions and equations",
+  "standard": "8.EE.4",
+  "also": [
+   "8.EE.3"
+  ],
+  "title": "Scientific notation",
+  "plan": "p:8:8.EE.4",
+  "cover": "write in scientific notation, back to ordinary form, compare, times as many, multiply and divide, add and subtract, choose units, real quantities"
+ },
+ {
+  "id": "g8-equations",
+  "grade": "8",
+  "strand": "Expressions and equations",
+  "standard": "8.EE.7",
+  "also": [],
+  "title": "Equations with variables on both sides",
+  "plan": "p:8:8.EE.7",
+  "cover": "variables on both sides, brackets, fraction coefficients, one, none or infinitely many, stories, find the mistake"
+ },
+ {
+  "id": "g8-systems",
+  "grade": "8",
+  "strand": "Expressions and equations",
+  "standard": "8.EE.8",
+  "also": [],
+  "title": "Systems of linear equations",
+  "plan": "p:8:8.EE.8",
+  "cover": "solution from a graph, is it a solution, substitution, elimination, number of solutions, stories"
+ },
+ {
+  "id": "g8-functions",
+  "grade": "8",
+  "strand": "Functions",
+  "standard": "8.F.1",
+  "also": [
+   "8.F.3"
+  ],
+  "title": "What a function is",
+  "plan": "p:8:8.F.1",
+  "cover": "function or not from pairs, tables, mappings, graphs, input and output, rule from a table, linear or not linear, evaluate a rule"
+ },
+ {
+  "id": "g8-linear-models",
+  "grade": "8",
+  "strand": "Functions",
+  "standard": "8.F.4",
+  "also": [],
+  "title": "Modelling with linear functions",
+  "plan": "p:8:8.F.4",
+  "cover": "rate of change and initial value from tables, graphs, two points, words, write the equation, use it to predict, interpret in context"
+ },
+ {
+  "id": "g8-graph-stories",
+  "grade": "8",
+  "strand": "Functions",
+  "standard": "8.F.5",
+  "also": [
+   "8.F.2"
+  ],
+  "title": "Comparing functions and graph stories",
+  "plan": "",
+  "cover": "increasing, decreasing, constant, linear or not, match a graph to a story, compare rates of change of functions given in different ways"
+ },
+ {
+  "id": "g8-transform",
+  "grade": "8",
+  "strand": "Geometry",
+  "standard": "8.G.3",
+  "also": [
+   "8.G.1",
+   "8.G.2",
+   "8.G.4"
+  ],
+  "title": "Transformations on the plane",
+  "plan": "p:8:8.G.3",
+  "cover": "translate, reflect, rotate, dilate a point and a figure, coordinate rules, name the transformation, sequences, congruent or similar, what stays the same"
+ },
+ {
+  "id": "g8-angles",
+  "grade": "8",
+  "strand": "Geometry",
+  "standard": "8.G.5",
+  "also": [],
+  "title": "Angles: parallel lines and triangles",
+  "plan": "p:8:8.G.5",
+  "cover": "corresponding, alternate interior and exterior, co-interior angles, angle sum of a triangle, exterior angle, equations with x, similar triangles by angles"
+ },
+ {
+  "id": "g8-pythagoras",
+  "grade": "8",
+  "strand": "Geometry",
+  "standard": "8.G.7",
+  "also": [
+   "8.G.6",
+   "8.G.8"
+  ],
+  "title": "The Pythagorean theorem",
+  "plan": "p:8:8.G.7",
+  "cover": "the four skills in the file, plus: areas of squares on the sides, choose leg or hypotenuse, stories (ladders, shortcuts), in three dimensions"
+ },
+ {
+  "id": "g8-volume",
+  "grade": "8",
+  "strand": "Geometry",
+  "standard": "8.G.9",
+  "also": [],
+  "title": "Cylinders, cones and spheres",
+  "plan": "p:8:8.G.9",
+  "cover": "volume of each, in terms of pi and rounded, diameter given, missing height or radius, compare a cone and cylinder, hemispheres and compound solids, stories"
+ },
+ {
+  "id": "g8-scatter",
+  "grade": "8",
+  "strand": "Statistics and probability",
+  "standard": "8.SP.2",
+  "also": [
+   "8.SP.1",
+   "8.SP.3"
+  ],
+  "title": "Scatter plots and lines of fit",
+  "plan": "p:8:8.SP.2",
+  "cover": "positive, negative, none, clusters and outliers, best line of fit, predict with a line, interpret slope and intercept"
+ },
+ {
+  "id": "g8-two-way",
+  "grade": "8",
+  "strand": "Statistics and probability",
+  "standard": "8.SP.4",
+  "also": [],
+  "title": "Two-way tables",
+  "plan": "p:8:8.SP.4",
+  "cover": "complete a table, read counts, relative frequency of a row, column, whole, is there an association"
+ },
+ {
+  "id": "g9-units",
+  "grade": "9",
+  "strand": "Number and quantity",
+  "standard": "N-Q.1",
+  "also": [
+   "N-Q.2",
+   "N-Q.3"
+  ],
+  "title": "Units and accuracy",
+  "plan": "",
+  "cover": "convert with unit factors, rates in other units, units of a formula, choose sensible units, precision and rounding, significant accuracy of a result"
+ },
+ {
+  "id": "g9-expressions",
+  "grade": "9",
+  "strand": "Algebra",
+  "standard": "A-SSE.1",
+  "also": [],
+  "title": "Reading and writing expressions",
+  "plan": "",
+  "cover": "terms, coefficients, factors, meaning of parts in context, evaluate, write from words, equivalent forms, percent change as a single factor"
+ },
+ {
+  "id": "g9-rearrange",
+  "grade": "9",
+  "strand": "Algebra",
+  "standard": "A-CED.4",
+  "also": [],
+  "title": "Rearranging formulas",
+  "plan": "p:9:A-CED.4",
+  "cover": "one step, two steps, letters on both sides or in brackets, common formulas, use the rearranged formula, find the mistake"
+ },
+ {
+  "id": "g9-inequalities",
+  "grade": "9",
+  "strand": "Algebra",
+  "standard": "A-REI.3",
+  "also": [
+   "A-CED.1"
+  ],
+  "title": "Linear inequalities",
+  "plan": "p:9:A-REI.3",
+  "cover": "solve one-step to multi-step, flip the sign, choose the graph, compound inequalities, absolute value equations and inequalities, stories"
+ },
+ {
+  "id": "g9-linear-equations",
+  "grade": "9",
+  "strand": "Algebra",
+  "standard": "A-CED.2",
+  "also": [
+   "A-REI.10",
+   "A-CED.3"
+  ],
+  "title": "Equations of lines",
+  "plan": "",
+  "cover": "slope-intercept, point-slope, standard form, intercepts, is a point on the line, horizontal and vertical lines, graph to equation, stories"
+ },
+ {
+  "id": "g9-systems",
+  "grade": "9",
+  "strand": "Algebra",
+  "standard": "A-REI.6",
+  "also": [
+   "A-REI.5",
+   "A-REI.11"
+  ],
+  "title": "Systems of equations",
+  "plan": "p:9:A-REI.6",
+  "cover": "graphing, substitution, elimination, multiply first, number of solutions, stories, where f(x) = g(x)"
+ },
+ {
+  "id": "g9-system-ineq",
+  "grade": "9",
+  "strand": "Algebra",
+  "standard": "A-REI.12",
+  "also": [
+   "A-CED.3"
+  ],
+  "title": "Graphing linear inequalities",
+  "plan": "p:9:A-REI.12",
+  "cover": "test a point, solid or dashed, which side, inequality from a graph, systems and the overlap, constraints in stories"
+ },
+ {
+  "id": "g9-functions",
+  "grade": "9",
+  "strand": "Functions",
+  "standard": "F-IF.2",
+  "also": [
+   "F-IF.1",
+   "F-IF.5"
+  ],
+  "title": "Function notation",
+  "plan": "p:9:F-IF.2",
+  "cover": "is it a function, evaluate f(a), solve f(x) = c, from a graph, domain and range, notation in context, combine two functions"
+ },
+ {
+  "id": "g9-key-features",
+  "grade": "9",
+  "strand": "Functions",
+  "standard": "F-IF.6",
+  "also": [
+   "F-IF.4"
+  ],
+  "title": "Key features and rate of change",
+  "plan": "p:9:F-IF.6",
+  "cover": "intercepts, increasing and decreasing intervals, maximum and minimum, average rate of change from a graph, table, rule, match a graph to a story"
+ },
+ {
+  "id": "g9-sequences",
+  "grade": "9",
+  "strand": "Functions",
+  "standard": "F-BF.2",
+  "also": [
+   "F-IF.3"
+  ],
+  "title": "Sequences",
+  "plan": "p:9:F-BF.2",
+  "cover": "arithmetic or geometric, next terms, explicit rule, recursive rule, nth term, common difference and ratio, which term, stories"
+ },
+ {
+  "id": "g9-exponential",
+  "grade": "9",
+  "strand": "Functions",
+  "standard": "F-LE.2",
+  "also": [
+   "F-IF.7e",
+   "F-IF.8b",
+   "F-LE.5"
+  ],
+  "title": "Exponential functions",
+  "plan": "",
+  "cover": "evaluate, growth or decay, rate from the base, graph features, write from a table or story, compound interest, half-life"
+ },
+ {
+  "id": "g9-linear-exp",
+  "grade": "9",
+  "strand": "Functions",
+  "standard": "F-LE.1",
+  "also": [
+   "F-LE.3"
+  ],
+  "title": "Linear or exponential?",
+  "plan": "p:9:F-LE.1",
+  "cover": "equal differences or equal ratios, from tables, stories, graphs, choose the model, which grows faster, write both rules"
+ },
+ {
+  "id": "g9-lines-angles",
+  "grade": "9",
+  "strand": "Geometry",
+  "standard": "G-CO.9",
+  "also": [
+   "G-CO.1",
+   "G-CO.12"
+  ],
+  "title": "Lines, angles and constructions",
+  "plan": "",
+  "cover": "definitions, segment and angle addition, midpoint and bisector equations, parallel line angle facts with algebra, reasons in a proof, which construction is shown, perpendicular bisector facts"
+ },
+ {
+  "id": "g9-rigid",
+  "grade": "9",
+  "strand": "Geometry",
+  "standard": "G-CO.5",
+  "also": [
+   "G-CO.2",
+   "G-CO.3",
+   "G-CO.4"
+  ],
+  "title": "Rigid transformations",
+  "plan": "p:9:G-CO.5",
+  "cover": "translations by a vector, reflections in x, y, y = x and other lines, rotations, compose two, symmetry of figures, find the transformation"
+ },
+ {
+  "id": "g9-congruence",
+  "grade": "9",
+  "strand": "Geometry",
+  "standard": "G-CO.7",
+  "also": [
+   "G-CO.6",
+   "G-CO.8",
+   "G-SRT.5"
+  ],
+  "title": "Congruent triangles",
+  "plan": "p:9:G-CO.7",
+  "cover": "matching parts, SSS SAS ASA AAS HL or not enough, congruence statements, missing sides and angles with algebra, what else is needed, next line of a proof"
+ },
+ {
+  "id": "g9-polygons",
+  "grade": "9",
+  "strand": "Geometry",
+  "standard": "G-CO.11",
+  "also": [
+   "G-CO.10"
+  ],
+  "title": "Triangles and quadrilaterals",
+  "plan": "",
+  "cover": "interior and exterior angle sums, isosceles triangles, midsegments, parallelogram, rectangle, rhombus, square properties with algebra, enough to prove it"
+ },
+ {
+  "id": "g9-coord-geo",
+  "grade": "9",
+  "strand": "Geometry",
+  "standard": "G-GPE.5",
+  "also": [
+   "G-GPE.4",
+   "G-GPE.6",
+   "G-GPE.7"
+  ],
+  "title": "Coordinate geometry",
+  "plan": "p:9:G-GPE.5",
+  "cover": "slopes of parallel and perpendicular lines, line through a point, distance, midpoint, partition a segment, perimeter and area, classify a figure"
+ },
+ {
+  "id": "g9-distributions",
+  "grade": "9",
+  "strand": "Statistics",
+  "standard": "S-ID.2",
+  "also": [
+   "S-ID.1",
+   "S-ID.3"
+  ],
+  "title": "Comparing distributions",
+  "plan": "p:9:S-ID.2",
+  "cover": "shape and skew, mean and median, IQR and standard deviation by sense, outliers and the 1.5 IQR rule, compare two groups, effect of adding a value"
+ },
+ {
+  "id": "g9-scatter",
+  "grade": "9",
+  "strand": "Statistics",
+  "standard": "S-ID.6",
+  "also": [
+   "S-ID.7",
+   "S-ID.8",
+   "S-ID.9"
+  ],
+  "title": "Scatter plots and correlation",
+  "plan": "p:9:S-ID.6",
+  "cover": "line of fit, predict, residuals, residual plots, estimate r, interpret slope and intercept, correlation or causation"
+ },
+ {
+  "id": "g9-two-way",
+  "grade": "9",
+  "strand": "Statistics",
+  "standard": "S-ID.5",
+  "also": [],
+  "title": "Two-way frequency tables",
+  "plan": "",
+  "cover": "joint, marginal, conditional relative frequencies, complete a table, association, compare groups"
+ },
+ {
+  "id": "g10-rational-exp",
+  "grade": "10",
+  "strand": "Number and quantity",
+  "standard": "N-RN.2",
+  "also": [
+   "N-RN.1",
+   "N-RN.3"
+  ],
+  "title": "Rational exponents and radicals",
+  "plan": "p:10:N-RN.2",
+  "cover": "radical and exponent form, evaluate, exponent rules with fractions, simplify radicals, add, multiply, rationalise, sum or product rational or irrational"
+ },
+ {
+  "id": "g10-radical-eq",
+  "grade": "10",
+  "strand": "Algebra",
+  "standard": "A-REI.2 (radical)",
+  "also": [],
+  "title": "Radical equations",
+  "plan": "",
+  "cover": "isolate and square, extraneous solutions, roots on both sides, cube roots, check, formulas with roots"
+ },
+ {
+  "id": "g10-polynomials",
+  "grade": "10",
+  "strand": "Algebra",
+  "standard": "A-APR.1",
+  "also": [],
+  "title": "Operations with polynomials",
+  "plan": "p:10:A-APR.1",
+  "cover": "degree and standard form, add, subtract, multiply by a monomial, two binomials, squares and difference of squares, areas, find the mistake"
+ },
+ {
+  "id": "g10-factoring",
+  "grade": "10",
+  "strand": "Algebra",
+  "standard": "A-SSE.2",
+  "also": [
+   "A-SSE.3"
+  ],
+  "title": "Factoring",
+  "plan": "p:10:A-SSE.2",
+  "cover": "greatest common factor, x² + bx + c, ax² + bx + c, difference of squares, perfect square trinomials, grouping, factor completely, which method"
+ },
+ {
+  "id": "g10-poly-graphs",
+  "grade": "10",
+  "strand": "Algebra",
+  "standard": "A-APR.3",
+  "also": [
+   "A-APR.2",
+   "F-IF.7c"
+  ],
+  "title": "Zeros and graphs of polynomials",
+  "plan": "",
+  "cover": "zeros from factors, remainder theorem, is it a factor, end behaviour, match graph and equation, multiplicity, write from zeros"
+ },
+ {
+  "id": "g10-quadratic-eq",
+  "grade": "10",
+  "strand": "Algebra",
+  "standard": "A-REI.4",
+  "also": [],
+  "title": "Solving quadratic equations",
+  "plan": "p:10:A-REI.4",
+  "cover": "square roots, factoring, completing the square, quadratic formula, discriminant and number of solutions, which method, stories"
+ },
+ {
+  "id": "g10-complex",
+  "grade": "10",
+  "strand": "Number and quantity",
+  "standard": "N-CN.7",
+  "also": [
+   "N-CN.1",
+   "N-CN.2"
+  ],
+  "title": "Complex numbers",
+  "plan": "p:10:N-CN.7",
+  "cover": "powers of i, roots of negative numbers, add and subtract, multiply, complex solutions of quadratics, discriminant, sums and products of conjugates"
+ },
+ {
+  "id": "g10-nonlinear-systems",
+  "grade": "10",
+  "strand": "Algebra",
+  "standard": "A-REI.7",
+  "also": [],
+  "title": "Lines meeting curves",
+  "plan": "",
+  "cover": "solutions from a graph, solve a line and a parabola, line and circle, number of intersections, stories"
+ },
+ {
+  "id": "g10-parabolas",
+  "grade": "10",
+  "strand": "Functions",
+  "standard": "F-IF.7a",
+  "also": [
+   "F-IF.4"
+  ],
+  "title": "Graphs of quadratic functions",
+  "plan": "p:10:F-IF.7a",
+  "cover": "opens up or down, vertex, axis of symmetry, intercepts, maximum or minimum, match graph and equation, domain and range, factored form"
+ },
+ {
+  "id": "g10-vertex-form",
+  "grade": "10",
+  "strand": "Functions",
+  "standard": "F-IF.8a",
+  "also": [
+   "A-SSE.3b"
+  ],
+  "title": "Vertex form and completing the square",
+  "plan": "p:10:F-IF.8a",
+  "cover": "read the vertex, complete the square, convert forms, write from a vertex and a point, maximum and minimum stories"
+ },
+ {
+  "id": "g10-quad-models",
+  "grade": "10",
+  "strand": "Functions",
+  "standard": "F-BF.1",
+  "also": [
+   "A-CED.1",
+   "F-LE.3"
+  ],
+  "title": "Modelling with quadratics",
+  "plan": "",
+  "cover": "projectile height, area problems, revenue, choose linear, quadratic or exponential, second differences, write and use a model"
+ },
+ {
+  "id": "g10-transformations",
+  "grade": "10",
+  "strand": "Functions",
+  "standard": "F-BF.3",
+  "also": [],
+  "title": "Transformations of functions",
+  "plan": "p:10:F-BF.3",
+  "cover": "shifts, reflections, stretches, from an equation, from a graph, of a point, combine two, even or odd"
+ },
+ {
+  "id": "g10-piecewise",
+  "grade": "10",
+  "strand": "Functions",
+  "standard": "F-IF.7b",
+  "also": [],
+  "title": "Absolute value, piecewise and step functions",
+  "plan": "p:10:F-IF.7b",
+  "cover": "evaluate a piecewise rule, match a graph, absolute value vertex and slopes, step functions such as parking fees, write a piece, square root and cube root graphs"
+ },
+ {
+  "id": "g10-inverse",
+  "grade": "10",
+  "strand": "Functions",
+  "standard": "F-BF.4",
+  "also": [
+   "F-BF.1c"
+  ],
+  "title": "Composition and inverse functions",
+  "plan": "",
+  "cover": "evaluate f(g(x)), write a composition, inverse of a linear rule, from a table or graph, check with composition, inverse of simple power and root functions"
+ },
+ {
+  "id": "g10-logs",
+  "grade": "10",
+  "strand": "Functions",
+  "standard": "F-LE.4",
+  "also": [
+   "F-BF.5"
+  ],
+  "title": "Logarithms",
+  "plan": "",
+  "cover": "log form and exponential form, evaluate, log rules, solve exponential equations, estimate between integers, growth stories"
+ },
+ {
+  "id": "g10-similarity",
+  "grade": "10",
+  "strand": "Geometry",
+  "standard": "G-SRT.2",
+  "also": [
+   "G-SRT.1",
+   "G-SRT.3",
+   "G-SRT.4",
+   "G-SRT.5"
+  ],
+  "title": "Similarity and dilations",
+  "plan": "p:10:G-SRT.2",
+  "cover": "dilate from a centre, scale factor, similar or not (AA, SAS, SSS), missing sides, parallel line in a triangle, indirect measurement, ratios of perimeters, areas, volumes"
+ },
+ {
+  "id": "g10-triangle-proofs",
+  "grade": "10",
+  "strand": "Geometry",
+  "standard": "G-CO.10",
+  "also": [],
+  "title": "Proving facts about triangles",
+  "plan": "p:10:G-CO.10",
+  "cover": "reason for a step, order the steps, isosceles, midsegment, medians and centroid 2:1, exterior angle, missing statement, valid or not"
+ },
+ {
+  "id": "g10-special-right",
+  "grade": "10",
+  "strand": "Geometry",
+  "standard": "G-SRT.6",
+  "also": [
+   "G-SRT.7",
+   "G-SRT.11"
+  ],
+  "title": "Special right triangles and trig rules",
+  "plan": "",
+  "cover": "45-45-90, 30-60-90, exact sine cosine tangent, sine and cosine of complementary angles, law of sines, law of cosines, area with sine"
+ },
+ {
+  "id": "g10-unit-circle",
+  "grade": "10",
+  "strand": "Functions",
+  "standard": "F-TF.2",
+  "also": [
+   "F-TF.1",
+   "F-TF.8"
+  ],
+  "title": "Radians and the unit circle",
+  "plan": "",
+  "cover": "degrees and radians, reference angles, sign by quadrant, exact values, Pythagorean identity, coordinates on the unit circle"
+ },
+ {
+  "id": "g10-circles",
+  "grade": "10",
+  "strand": "Geometry",
+  "standard": "G-C.2",
+  "also": [
+   "G-C.3"
+  ],
+  "title": "Circles: arcs, angles and chords",
+  "plan": "p:10:G-C.2",
+  "cover": "central and inscribed angles, semicircle, chords and distance from the centre, tangents, cyclic quadrilaterals, two chords or secants, algebra"
+ },
+ {
+  "id": "g10-arcs-sectors",
+  "grade": "10",
+  "strand": "Geometry",
+  "standard": "G-C.5",
+  "also": [],
+  "title": "Arc length and sector area",
+  "plan": "",
+  "cover": "arc length, sector area, in terms of pi and rounded, radian measure, find the angle or radius, segments, stories"
+ },
+ {
+  "id": "g10-circle-eq",
+  "grade": "10",
+  "strand": "Geometry",
+  "standard": "G-GPE.1",
+  "also": [
+   "G-GPE.2"
+  ],
+  "title": "Equations of circles",
+  "plan": "",
+  "cover": "centre and radius, write the equation, is the point inside, complete the square, from a graph, from a diameter"
+ },
+ {
+  "id": "g10-volume",
+  "grade": "10",
+  "strand": "Geometry",
+  "standard": "G-GMD.3",
+  "also": [
+   "G-GMD.1",
+   "G-GMD.4",
+   "G-MG.1",
+   "G-MG.2"
+  ],
+  "title": "Volume and density",
+  "plan": "p:10:G-GMD.3",
+  "cover": "cylinders, pyramids, cones, spheres, missing dimension, compound solids, scale factor cubed, cross-sections and solids of revolution, density stories"
+ },
+ {
+  "id": "g10-cond-prob",
+  "grade": "10",
+  "strand": "Statistics and probability",
+  "standard": "S-CP.4",
+  "also": [
+   "S-CP.3",
+   "S-CP.5",
+   "S-CP.6"
+  ],
+  "title": "Conditional probability",
+  "plan": "p:10:S-CP.4",
+  "cover": "from two-way tables, Venn diagrams, P(A given B), independent or not, tree diagrams, everyday language"
+ },
+ {
+  "id": "g10-prob-rules",
+  "grade": "10",
+  "strand": "Statistics and probability",
+  "standard": "S-CP.7",
+  "also": [
+   "S-CP.1",
+   "S-CP.2",
+   "S-CP.8",
+   "S-CP.9"
+  ],
+  "title": "Probability rules and counting",
+  "plan": "",
+  "cover": "unions, intersections, complements, addition rule, multiplication rule, permutations, combinations, probability with counting"
+ },
+ {
+  "id": "g10-normal",
+  "grade": "10",
+  "strand": "Statistics and probability",
+  "standard": "S-ID.4",
+  "also": [
+   "S-IC.1",
+   "S-IC.3"
+  ],
+  "title": "Normal distributions and studies",
+  "plan": "",
+  "cover": "68-95-99.7 rule, z-scores, compare scores, percent between values, survey, experiment or observational study, random sampling and assignment"
+ }
+]

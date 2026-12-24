@@ -10,14 +10,21 @@ const want = process.argv[2] || '', N = +(process.argv[3] || 1500), root = path.
 const ctx = { window: {}, Math, URLSearchParams, console, Set }; ctx.window.G23Store = {}; ctx.window.G23Practice = {}; vm.createContext(ctx);
 vm.runInContext('var G23Practice = window.G23Practice;', ctx);
 vm.runInContext(fs.readFileSync(path.join(root, 'catalog.js'), 'utf8'), ctx);
+if (fs.existsSync(path.join(root, 'topics.js'))) vm.runInContext(fs.readFileSync(path.join(root, 'topics.js'), 'utf8'), ctx);
 vm.runInContext(fs.readFileSync(path.join(root, 'practice.js'), 'utf8'), ctx);
+// practice topics: one file each, checked straight from the file, so a new topic needs no catalog build first
+ctx.window.G23Frac && (ctx.G23Frac = ctx.window.G23Frac); ['pkfig.js', 'pk.js'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx)); ctx.G23Topic = ctx.window.G23Topic;
+const topicFile = path.join(root, 'practice/topics', want.split('.')[0] + '.js'), loaded = {};
+const loadTopic = (id) => { if (loaded[id]) return; loaded[id] = 1; vm.runInContext(fs.readFileSync(path.join(root, 'practice/topics', id + '.js'), 'utf8'), ctx); const t = ctx.window.G23PK.topics[id]; ctx.window.G23_PRACTICE = ctx.window.G23_PRACTICE.filter((x) => x.module !== id).concat(t.skills.map((k) => ({ id: id + '.' + k.id, module: id, topic: true, grade: t.grade })), [{ id: id, module: id, topic: true, grade: t.grade }]); };
+if (want && fs.existsSync(topicFile)) loadTopic(want.split('.')[0]);
 const P = ctx.window.G23Practice, list = ctx.window.G23_PRACTICE.filter((x) => !want || x.id === want || x.module === want);
-const kits = {}; let bad = 0, total = 0, boards = 0; const fail = (id, m) => { if (bad++ < 40) console.log('FAIL', id + ':', m); };
+const kits = {}; let bad = 0, total = 0, boards = 0; const fail = (id, m) => { if (bad++ < 25) console.log('FAIL', id + ':', m); };
 for (const meta of list) {
+  if (meta.topic) loadTopic(meta.module); else {
   if (!kits[meta.module]) { vm.runInContext(fs.readFileSync(path.join(root, 'practice', meta.module, '_kit.js'), 'utf8'), ctx); kits[meta.module] = 1; }
   const f = path.join(root, 'practice', meta.module, meta.file + '.js');
   if (!fs.existsSync(f)) { fail(meta.id, 'missing file ' + f); continue; }
-  vm.runInContext(fs.readFileSync(f, 'utf8'), ctx);
+  vm.runInContext(fs.readFileSync(f, 'utf8'), ctx); }
   const K = P.skills[meta.id]; if (!K) { fail(meta.id, 'did not register'); continue; }
   let seed = 11; const R = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
   const kinds = {}; let n0 = 0;
@@ -36,11 +43,16 @@ for (const meta of list) {
         if (!Array.isArray(q.choices) || q.choices.length < 2 || !(q.ans >= 0 && q.ans < q.choices.length)) fail(meta.id, 'bad choices ' + q.text);
         else { if (new Set(q.choices.map(String)).size !== q.choices.length) fail(meta.id, 'duplicate choices ' + q.choices.join(' | '));
           q.choices.forEach((c, j) => { if (j !== q.ans) { if (q.check(j)) fail(meta.id, 'two right choices ' + q.text); const t = q.detect(j); if (!t || !q.tip(t)) fail(meta.id, 'no tag/tip for choice ' + c); } }); }
+      } else if (q.input === 'type') {
+        const flat = [].concat(q.ans); if (q.hold(q.ans)) fail(meta.id, 'the right answer is held back: ' + q.text + ' ' + q.ans);
+        [1, -1, 10].forEach((d) => { const w = flat.map((x) => x); w[0] = String(ctx.window.G23PK.parse(flat[0]).v + d); const v = q.multi ? w : w[0]; const same = q.raw.anyOrder; if (q.check(v) && !same) fail(meta.id, 'wrong answer accepted ' + v + ': ' + q.text); else if (!q.check(v)) { const t = q.detect(v); if (!t || !q.tip(t)) fail(meta.id, 'no tag/tip for ' + v + ': ' + q.text); } });
+        (q.wrongs || []).forEach((w) => { if (!w[1] || !w[2]) fail(meta.id, 'wrong answer without a name and a tip: ' + w[0] + ' in ' + q.text); });
       } else {
         const pl = (q.places || ['t', 'o']).length;
         if (!(Number.isInteger(q.ans) && (q.signed || q.ans >= 0) && String(Math.abs(q.ans)).length <= pl)) fail(meta.id, 'answer ' + q.ans + ' does not fit a ' + pl + '-digit dial' + (q.signed ? '' : ' (no sign wheel)') + ': ' + q.text);
         [q.ans + 1, q.ans - 1, q.ans + 10, q.ans + 7].concat(q.signed ? [-q.ans] : []).filter((v) => (q.signed || v >= 0) && v !== q.ans && String(Math.abs(v)).length <= pl).forEach((v) => { if (q.check(v)) fail(meta.id, 'wrong answer accepted ' + v + ': ' + q.text); const t = q.detect(v); if (!t || !q.tip(t)) fail(meta.id, 'no tag/tip for ' + v + ': ' + q.text); });
       }
+      if (q.raw && q.raw.choices && q.raw.choices.some((c, j) => (q.raw.keep ? j !== q.raw.ans : j > 0) && !(Array.isArray(c) && c[1] && c[2]))) fail(meta.id, 'a wrong choice without a slip name and a tip: ' + q.text);
       if (!q.explain || !q.explain.steps || !q.explain.steps.length) fail(meta.id, 'no worked steps');
       if (q.explain && q.explain.line && (q.explain.line.to < 0 || q.explain.line.to > (K.lineMax || 100))) fail(meta.id, 'explain line out of range');
       if (K.audit) { const m = K.audit(q); if (m) fail(meta.id, m + ' [' + q.text + ']'); }

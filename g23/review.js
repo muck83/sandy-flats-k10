@@ -19,7 +19,7 @@
     // skills this one builds on: earlier skills in its module (not the mixed review) and the skills of prerequisite modules
     prereqs: function (id) {
       var m = R.meta(id); if (!m) return [];
-      var mod = (root.G23_BUILT || []).filter(function (b) { return b.id === m.module; })[0] || {}, after = mod.after || [];
+      var mod = (root.G23_BUILT || []).concat(root.G23_TOPICS || []).filter(function (b) { return b.id === m.module; })[0] || {}, after = mod.after || [];
       return (root.G23_PRACTICE || []).filter(function (x) {
         if (x.id === id) return false;
         if (x.module === m.module) return x.id !== m.module && (x.order || 0) < (m.order || 0);

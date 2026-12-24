@@ -76,6 +76,40 @@
     return { has: has, html: html, text: text, plain: plain, say: say, put: put, tok: tok, parts: parts, esc: esc, auto: auto };
   })();
   var FR = window.G23Frac;
+  /* Maths markup for the practice topics (g23/pk.js), on top of {{frac:N|D}}: x^{2} (raised), a_{n} (lowered) and √{50} or
+     √[3]{8} (a root with its bar). They nest. Installed over G23Frac here, so strings without the markup are unchanged. */
+  (function () {
+    var HAS = /\^\{|_\{|√(\[[^\]]*\])?\{/, IN = /\{\{frac:([^{}]*)\}\}|\^\{([^{}]*)\}|_\{([^{}]*)\}|√(?:\[([^\]]*)\])?\{([^{}]*)\}/, PH = /\u0001(\d+)\u0002/g;
+    var o = { has: FR.has, html: FR.html, text: FR.text, plain: FR.plain, say: FR.say };
+    var SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '−': '⁻', '-': '⁻', '+': '⁺', 'n': 'ⁿ', 'x': 'ˣ', '(': '⁽', ')': '⁾' };
+    function uni(t) { return String(t).split('').every(function (c) { return SUP[c]; }) ? String(t).split('').map(function (c) { return SUP[c]; }).join('') : '^(' + t + ')'; }
+    function run(s) {
+      var st = [], g = 0, m; s = String(s);
+      function ex(t, k) { return String(t).replace(PH, function (_, i) { return st[+i][k]; }); }
+      function add(h, w, p) { st.push({ h: h, s: w, p: p }); return '\u0001' + (st.length - 1) + '\u0002'; }
+      while ((m = IN.exec(s)) && g++ < 200) {
+        var r;
+        if (m[1] != null) {
+          var q = m[1].split('|'), w = q.length > 2 ? q[0].trim() : '', n = q.length > 2 ? q[1] : q[0], d = q.length > 2 ? q.slice(2).join('|') : (q[1] || '');
+          var words = o.say('{{frac:' + (w ? ex(w, 's') + '|' : '') + ex(n, 's') + '|' + ex(d, 's') + '}}');
+          var f = '<span class="g23-fr" aria-hidden="true"><span class="g23-fr-n">' + ex(n, 'h') + '</span><span class="g23-fr-d">' + ex(d, 'h') + '</span></span>', sr = '<span class="sr-only">' + words + '</span>';
+          var np = ex(n, 'p').trim(), dp = ex(d, 'p').trim(), wr = function (t) { return /[\s+]/.test(t) ? '(' + t + ')' : t; };
+          r = add(w ? '<span class="g23-mixed">' + sr + '<span aria-hidden="true">' + ex(w, 'h') + '</span>' + f + '</span>' : '<span class="g23-frw">' + sr + f + '</span>', words, (w ? ex(w, 'p') + ' ' : '') + wr(np) + '/' + wr(dp));
+        } else if (m[2] != null) {
+          var e = ex(m[2], 's'); r = add('<sup class="pk-sup">' + ex(m[2], 'h') + '</sup>', e === '2' ? ' squared' : e === '3' ? ' cubed' : ' to the power of ' + e, uni(ex(m[2], 'p')));
+        } else if (m[3] != null) r = add('<sub class="pk-sub">' + ex(m[3], 'h') + '</sub>', ' sub ' + ex(m[3], 's'), ex(m[3], 'p'));
+        else { var ix = m[4] || '', ip = ex(m[5], 'p'); r = add('<span class="pk-root">' + (ix ? '<sup class="pk-ix">' + ix + '</sup>' : '') + '<span class="pk-rs" aria-hidden="true">√</span><span class="sr-only">' + (ix === '3' ? 'cube root of ' : ix ? ix + 'th root of ' : 'square root of ') + '</span><span class="pk-rad">' + ex(m[5], 'h') + '</span></span>', (ix === '3' ? 'the cube root of ' : ix ? 'the ' + ix + 'th root of ' : 'the square root of ') + ex(m[5], 's'), (ix ? uni(ix) : '') + '√' + (/^[\w.]+$/.test(ip) && ip.length < 2 || /^\d+$/.test(ip) ? ip : '(' + ip + ')')); }
+        s = s.slice(0, m.index) + r + s.slice(m.index + m[0].length);
+      }
+      return { h: ex(s, 'h'), s: ex(s, 's'), p: ex(s, 'p') };
+    }
+    FR.has = function (s) { return o.has(s) || (s != null && HAS.test(String(s))); };
+    FR.html = function (s) { return s != null && HAS.test(String(s)) ? run(s).h : o.html(s); };
+    FR.text = function (s) { return s != null && HAS.test(String(s)) ? run(FR.esc(s)).h : o.text(s); };
+    FR.plain = function (s) { return s != null && HAS.test(String(s)) ? run(s).p : o.plain(s); };
+    FR.put = function (n, s) { if (FR.has(s)) n.innerHTML = FR.text(s); else n.textContent = s == null ? '' : s; return n; };
+    FR.say = function (s) { return s != null && HAS.test(String(s)) ? run(s).s : o.say(s); };
+  })();
   var S = window.G23Store, P = window.G23Practice = window.G23Practice || {};
   function el(tag, a, kids) {
     var n = document.createElement(tag); a = a || {};
@@ -92,6 +126,10 @@
   P.register = function (k) { var meta = (window.G23_PRACTICE || []).filter(function (x) { return x.id === k.id; })[0] || {}; P.skills[k.id] = Object.assign({}, meta, k); };
   P.list = function (mod) { return (window.G23_PRACTICE || []).filter(function (x) { return !mod || x.module === mod; }).sort(function (a, b) { return (a.order || 0) - (b.order || 0); }); };
   P.modules = function () { var seen = {}, out = []; (window.G23_PRACTICE || []).forEach(function (x) { if (!seen[x.module]) { seen[x.module] = 1; out.push(x.module); } }); return out; };
+  // a lesson module or a practice topic (g23/topics.js) by id
+  P.info = function (id) { return (window.G23_BUILT || []).concat(window.G23_TOPICS || []).filter(function (b) { return b.id === id; })[0] || null; };
+  // the scripts a skill needs: its module's kit and file, or the topic's single file
+  P.srcs = function (m) { return m.topic ? ['g23/practice/topics/' + m.module + '.js'] : ['g23/practice/' + m.module + '/_kit.js', 'g23/practice/' + m.module + '/' + m.file + '.js']; };
   // load scripts one after another (the module kit, then skill files)
   P.load = function (srcs, done) { var i = 0; (function nx() { if (i >= srcs.length) return done(); var sc = document.createElement('script'); sc.src = srcs[i++] + '?v=' + (window.G23_PV || '1'); sc.onload = nx; sc.onerror = nx; document.head.appendChild(sc); })(); };
 
@@ -126,9 +164,10 @@
     if (!me) { location.href = 'g23.html'; return; }
     if (q0.get('review')) return reviewPage(app, me);
     if (q0.get('mod') && !q0.get('s')) return listPage(app, q0.get('mod'), me);
+    if (!q0.get('s')) return gradePage(app, q0.get('grade') || String((S.cls(me.cls) || {}).grade || '2'), me);
     var id = q0.get('s') || 'sub-2d', meta = P.list().filter(function (x) { return x.id === id; })[0];
     if (!meta) { app.appendChild(el('p', { text: 'That practice skill is not ready yet.' })); return; }
-    P.load(['g23/practice/' + meta.module + '/_kit.js', 'g23/practice/' + meta.module + '/' + meta.file + '.js'], function () { runSkill(app, id, me); });
+    P.load(P.srcs(meta), function () { runSkill(app, id, me); });
   };
   // spaced review (g23/review.js): this student's practice skills for their grade, and the ones due today
   function myIds(me) { var c = S.cls(me.cls) || {}; return P.list().filter(function (x) { return !c.grade || !x.grade || x.grade === c.grade; }).map(function (x) { return x.id; }); }
@@ -142,14 +181,44 @@
     var due = P.dueToday(me);
     if (!due.length) { app.appendChild(el('section', { 'class': 'g23-card pr-done' }, [el('div', { 'class': 'pr-medal', text: '✅' }), el('h2', { text: 'Nothing to review today' }), el('p', { text: 'Skills you have learned come back for a quick check after 1, 3, 7, 14 and 30 days.' }), el('a', { 'class': 'g23-go', href: 'g23.html', text: 'Back to my work' })])); return; }
     var files = [], seen = {};
-    due.forEach(function (sid) { var m = P.list().filter(function (x) { return x.id === sid; })[0]; if (!m) return; var kit = 'g23/practice/' + m.module + '/_kit.js'; if (!seen[kit]) { seen[kit] = 1; files.push(kit); } files.push('g23/practice/' + m.module + '/' + m.file + '.js'); });
+    due.forEach(function (sid) { var m = P.list().filter(function (x) { return x.id === sid; })[0]; if (!m) return; P.srcs(m).forEach(function (f) { if (!seen[f]) { seen[f] = 1; files.push(f); } }); });
     P.load(files, function () { runSkill(app, due[0], me, { queue: due.slice() }); });
+  }
+  // every topic of a grade, by strand, with its skills and this student's scores: the way into Practice to 100
+  P.catalog = function (grade) {
+    var by = {}, order = [], G = P.list().filter(function (x) { return String(x.grade) === String(grade); });
+    G.forEach(function (x) { var i = P.info(x.module) || { title: x.module, strand: 'More practice', icon: '🎯' }, s = i.strand || 'More practice'; if (!by[s]) { by[s] = { strand: s, topics: [], seen: {} }; order.push(by[s]); } if (!by[s].seen[x.module]) { by[s].seen[x.module] = { id: x.module, info: i, skills: [] }; by[s].topics.push(by[s].seen[x.module]); } by[s].seen[x.module].skills.push(x); });
+    order.forEach(function (s) { s.topics.sort(function (a, b) { return String(a.info.standard).localeCompare(String(b.info.standard), undefined, { numeric: true }); }); s.topics.forEach(function (t) { t.skills.sort(function (a, b) { return (a.order || 0) - (b.order || 0); }); }); });
+    return order;
+  };
+  function gradePage(app, grade, me) {
+    var grades = []; P.list().forEach(function (x) { if (x.grade && grades.indexOf(String(x.grade)) < 0) grades.push(String(x.grade)); }); grades.sort(function (a, b) { return a - b; }); if (grades.indexOf(grade) < 0) grade = grades[0];
+    document.title = 'Grade ' + grade + ' practice'; if (+grade >= 6) document.body.classList.add('g23-older'); document.body.classList.add('pg');
+    var cat = P.catalog(grade), n = 0, gold = 0, pv = me.sid === 'preview' ? '&preview=1' : ''; cat.forEach(function (s) { s.topics.forEach(function (t) { t.skills.forEach(function (x) { n++; var r = S.practice(me.sid, x.id); if (r && (r.best >= 100 || r.score >= 100)) gold++; }); }); });
+    app.appendChild(el('header', { 'class': 'pr-head' }, [el('div', { 'class': 'pr-title' }, [el('a', { href: 'g23.html', 'class': 'g23-link', text: '← My work' }), el('h1', { text: 'Grade ' + grade + ' practice' }), el('span', { 'class': 'pr-kicker', text: me.pic + ' ' + me.name + ' · ' + n + ' skills · 🏅 ' + gold + ' at 100' })])]));
+    var rb = reviewBanner(me); if (rb) app.appendChild(rb);
+    var find = el('input', { type: 'search', 'class': 'pg-find', placeholder: 'Find a skill in Grade ' + grade, 'aria-label': 'Find a skill in Grade ' + grade });
+    app.appendChild(el('div', { 'class': 'pg-bar' }, [el('nav', { 'class': 'pg-grades', 'aria-label': 'Grade' }, grades.map(function (g) { return el('a', { href: 'g23-practice.html?grade=' + g + pv, 'aria-current': g === grade ? 'page' : null, 'aria-label': 'Grade ' + g, text: g }); })), find]));
+    var nav = el('nav', { 'class': 'pg-strands', 'aria-label': 'Strands' }), body = el('div', { 'class': 'pg-body' }), none = el('p', { 'class': 'pr-listhint', text: 'No skill matches that search in Grade ' + grade + '.', hidden: 'hidden' }), rows = [];
+    cat.forEach(function (s, si) {
+      nav.appendChild(el('a', { href: '#s' + si, text: s.strand }));
+      var sec = el('section', { 'class': 'pg-strand', id: 's' + si }, [el('h2', { text: s.strand })]), grid = el('div', { 'class': 'pg-topics' }); sec.appendChild(grid); body.appendChild(sec);
+      s.topics.forEach(function (t) {
+        var done = 0, going = false, ol = el('ol', {}, t.skills.map(function (x) {
+          var r = S.practice(me.sid, x.id), sc = r ? r.score : 0; if (sc >= 100) done++; if (r) going = true;
+          var li = el('li', {}, [el('a', { href: 'g23-practice.html?s=' + x.id + pv }, [el('span', { 'class': 'pg-t', text: x.title }), el('span', { 'class': 'pg-sc' + (sc >= 100 ? ' gold' : r ? ' on' : ''), text: sc >= 100 ? '🏅' : r ? String(sc) : '' })])]);
+          rows.push({ li: li, txt: (x.title + ' ' + (x.blurb || '') + ' ' + t.info.title + ' ' + t.info.standard).toLowerCase() }); return li; }));
+        grid.appendChild(el('article', { 'class': 'pg-topic' }, [el('header', {}, [el('span', { 'class': 'pg-ic', 'aria-hidden': 'true', text: t.info.icon || '🎯' }), el('h3', {}, [el('a', { href: 'g23-practice.html?mod=' + t.id + pv, text: t.info.title })]), el('small', { text: t.info.standard + (going ? ' · ' + done + ' of ' + t.skills.length + ' at 100' : '') })]), ol]));
+      });
+    });
+    find.oninput = function () { var q = find.value.trim().toLowerCase(), any = false; rows.forEach(function (r) { r.li.hidden = !!q && q.split(/\s+/).some(function (w) { return r.txt.indexOf(w) < 0; }); if (!r.li.hidden) any = true; }); [].forEach.call(body.querySelectorAll('.pg-topic,.pg-strand'), function (b) { b.hidden = !b.querySelector('li:not([hidden])'); }); none.hidden = any; };
+    app.appendChild(nav); app.appendChild(none); app.appendChild(body);
   }
   // the module's skills, with this student's score on each
   function listPage(app, mod, me) {
-    var items = P.list(mod), info = (window.G23_BUILT || []).filter(function (b) { return b.id === mod; })[0] || { title: mod, icon: '🎯' };
+    var items = P.list(mod), info = P.info(mod) || { title: mod, icon: '🎯' };
     document.title = 'Practice to 100: ' + info.title;
-    app.appendChild(el('header', { 'class': 'pr-head' }, [el('div', { 'class': 'pr-title' }, [el('a', { href: 'g23.html', 'class': 'g23-link', text: '← My work' }), el('h1', { text: info.icon + ' ' + info.title }), el('span', { 'class': 'pr-kicker', text: me.pic + ' ' + me.name + ' · Practice to 100' })])]));
+    app.appendChild(el('header', { 'class': 'pr-head' }, [el('div', { 'class': 'pr-title' }, [el('a', { href: 'g23-practice.html' + (info.grade ? '?grade=' + info.grade : ''), 'class': 'g23-link', text: '← All ' + (info.grade ? 'Grade ' + info.grade + ' ' : '') + 'practice' }), el('h1', { text: info.icon + ' ' + info.title }), el('span', { 'class': 'pr-kicker', text: me.pic + ' ' + me.name + ' · Practice to 100' })])]));
     var list = el('ol', { 'class': 'pr-list' });
     items.forEach(function (x, i) {
       var r = S.practice(me.sid, x.id), sc = r ? r.score : 0;
@@ -171,13 +240,14 @@
     var R = Math.random, cur = null, shownAt = 0, sessionStart = Date.now(), sessionQ = 0, screenId = 0;
     document.title = reviewing ? 'Quick review' : 'Practice: ' + K.title;
     if (+K.grade >= 6) document.body.classList.add('g23-older');
+    if (K.topic) document.body.classList.add('pk');
 
     // header
     var scoreNum = el('b', { 'class': 'pr-num' }), fill = el('i', { 'class': 'pr-fill' }), stats = el('small', { 'class': 'pr-stats' });
     var sndBtn = el('button', { type: 'button', 'class': 'g23-tool', 'aria-label': 'Sound on or off', text: muted ? '🔇' : '🔊', onclick: function () { muted = !muted; try { localStorage.setItem('g23.mute', muted ? '1' : '0'); } catch (e) { } this.textContent = muted ? '🔇' : '🔊'; if (muted && window.speechSynthesis) speechSynthesis.cancel(); } });
     app.appendChild(el('header', { 'class': 'pr-head' }, [
       reviewing ? el('div', { 'class': 'pr-title' }, [el('a', { href: 'g23.html', 'class': 'g23-link', text: '← My work' }), el('h1', { text: '🔁 Quick review' }), el('span', { 'class': 'pr-kicker', text: me.pic + ' ' + me.name + ' · skills you learned earlier' })])
-      : el('div', { 'class': 'pr-title' }, [el('a', { href: 'g23-practice.html?mod=' + K.module, 'class': 'g23-link', text: '← All ' + ((window.G23_BUILT || []).filter(function (b) { return b.id === K.module; })[0] || { title: 'skills' }).title.toLowerCase() + ' skills' }), el('h1', { text: (K.icon || '🎯') + ' ' + K.title }), el('span', { 'class': 'pr-kicker', text: me.pic + ' ' + me.name + ' · Practice to 100' })]),
+      : el('div', { 'class': 'pr-title' }, [el('a', { href: 'g23-practice.html?mod=' + K.module, 'class': 'g23-link', text: '← All ' + (P.info(K.module) || { title: 'skills' }).title.toLowerCase() + ' skills' }), el('h1', { text: (K.icon || '🎯') + ' ' + K.title }), el('span', { 'class': 'pr-kicker', text: me.pic + ' ' + me.name + ' · Practice to 100' })]),
       sndBtn]));
     var meter = el('section', { 'class': 'pr-meter', 'aria-label': 'Practice score' }, [
       el('div', { 'class': 'pr-scorebox' }, [el('span', { text: 'Score' }), scoreNum]),
@@ -259,7 +329,7 @@
       if (cur.autoFrac || B.autoFrac) { var aq = { autoFrac: B.autoFrac || cur.autoFrac }; B.title = AF(aq, B.title); B.steps.forEach(function (s) { s.say = AF(aq, s.say); (s.ink || []).forEach(function (k) { if (k.t === 'text') k.txt = AF(aq, k.txt); }); }); }
       card.innerHTML = ''; card.classList.remove('has-tool', 'no-left', 'has-fig');
       if (auto) card.appendChild(el('p', { 'class': 'wb-intro', text: 'Those were tricky. Let’s watch one together first.' }));
-      var W = G23Board({ title: B.title, steps: B.steps, speak: speak, onDone: render });
+      var W = (B.lines ? G23PK.board : G23Board)({ title: B.title, steps: B.steps, lines: B.lines, fig: B.fig, el: el, speak: speak, onDone: render });
       card.appendChild(W.node);
       card.appendChild(el('div', { 'class': 'wb-skip' }, [el('button', { type: 'button', 'class': 'g23-link', text: 'Skip to my question', onclick: render })]));
       W.start();
@@ -286,14 +356,16 @@
       // the answer: a dial for numbers, or choices (tap one, then Check)
       var d, picked = null, done = false, chk = el('button', { type: 'button', 'class': 'g23-check', text: '✓ Check' }), fb = el('div', { 'class': 'g23-fb', role: 'status' });
       if (cur.input === 'choice') {
-        var ch = el('div', { 'class': 'g23-choices pr-choices' + (cur.choices.some(function (c) { return String(FR.plain(c)).length > 14; }) ? ' long' : ''), role: 'group', 'aria-label': 'Choices' });
+        var ch = el('div', { 'class': 'g23-choices pr-choices' + (!cur.pics && cur.choices.some(function (c) { return String(FR.plain(c)).length > 14; }) ? ' long' : '') + (cur.pics ? ' pics' : ''), role: 'group', 'aria-label': 'Choices' });
         var btns = cur.choices.map(function (c, i) { var b = el('button', { type: 'button', 'class': 'g23-choice', 'aria-pressed': 'false', text: cur.choicesHtml ? null : AF(cur, String(c)), html: cur.choicesHtml ? AFH(cur, cur.choicesHtml[i]) : null, 'aria-label': cur.choicesHtml ? String(c) : null, onclick: function () { if (done) return; picked = i; btns.forEach(function (x, j) { x.setAttribute('aria-pressed', j === i ? 'true' : 'false'); x.classList.toggle('picked', j === i); }); chk.disabled = false; } }); ch.appendChild(b); return b; });
         d = { node: ch, get: function () { return picked; }, lock: function () { done = true; btns.forEach(function (b) { b.disabled = true; }); } };
         chk.disabled = true;
-      } else d = G23Dial({ places: cur.places || ['t', 'o'], signed: !!cur.signed, labels: cur.dialLabels });
+      } else if (cur.input === 'type') d = G23PK.field(cur, el, function () { chk.click(); });
+      else d = G23Dial({ places: cur.places || ['t', 'o'], signed: !!cur.signed, labels: cur.dialLabels });
       right.appendChild(d.node); right.appendChild(el('div', { 'class': 'g23-checkrow' }, [chk])); right.appendChild(fb);
       chk.onclick = function () {
         var v = d.get(); if (v === null) return;
+        if (cur.input === 'type') { var hold = cur.hold && cur.hold(v); if (hold) { fb.className = 'g23-fb'; fb.textContent = hold; return; } }
         var ok = cur.check(v), tag = ok ? null : cur.detect(v), before = rec.score, now = Date.now();
         chk.disabled = true; d.lock(); if (wbBtn) wbBtn.disabled = true; if (bt) bt.lock && bt.lock(); if (line) line.lock();
         if (reviewing) { // review answers move the review schedule only, never the score
