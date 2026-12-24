@@ -109,7 +109,7 @@
         var a, b, c, x, y, bad = k.int(0, L < 2 ? 2 : 3), ln, who = k.name(), S, y2, x2, why, t = k.flip(), g = 0; if (bad === 0) bad = 1;
         do {
           c = k.nz(-6, 6, 1, -1); 
-          if (t) { b = L < 3 ? k.nz(-9, 9) : not10(k, -65, 65) / 10; a = L < 3 ? k.nz(-20, 20) / (L < 2 ? 1 : 2) : not10(k, -90, 90) / 10; x = k.round(b * c, 4); y = k.round(a - x, 4); S = k.n(a) + ' − ' + k.br(b) + ' × ' + k.br(c); x2 = -x; y2 = k.round(a + (bad === 1 ? -x : x), 4); }
+          if (t) { b = L < 3 ? k.nz(-9, 9, 1, -1) : not10(k, -65, 65) / 10; a = L < 3 ? k.nz(-20, 20) / (L < 2 ? 1 : 2) : not10(k, -90, 90) / 10; x = k.round(b * c, 4); y = k.round(a - x, 4); S = k.n(a) + ' − ' + k.br(b) + ' × ' + k.br(c); x2 = -x; y2 = k.round(a + (bad === 1 ? -x : x), 4); }
           else { y = L < 3 ? k.nz(-9, 9) : not10(k, -45, 45) / 10; x = k.round(y * c, 4); b = L < 3 ? k.nz(-12, 12) : not10(k, -60, 60) / 10; a = k.round(x - b, 4); S = '(' + k.n(a) + ' + ' + k.br(b) + ') ÷ ' + k.br(c); x2 = k.round(a - b, 4); y2 = -y; }
         } while ((!a || !x || !y || x2 === x || y2 === y || !x2 || Math.abs(x2 / c * 1000 % 1) > 1e-9) && g++ < 300);
         var X = bad === 1 ? x2 : x, l1, l2, Y;

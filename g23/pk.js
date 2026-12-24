@@ -59,7 +59,7 @@
       shuffle: function (l) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(R() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; },
       some: function (l, n) { return k.shuffle(l).slice(0, n); },
       // display: k.n(-1234.5) '−1,234.5'; k.f(3, 4) a stacked 3/4 (as given); k.fr(6, 8) in lowest terms (whole numbers stay whole); k.mix(11, 4) 2 3/4
-      n: num, f: function (n, d, w) { return '{{frac:' + (w != null ? num(w) + '|' : '') + (typeof n === 'number' ? num(n) : n) + '|' + (typeof d === 'number' ? num(d) : d) + '}}'; },
+      n: function (x, dp) { return num(x, arguments.length === 2 ? dp : undefined); }, f: function (n, d, w) { return '{{frac:' + (w != null ? num(w) + '|' : '') + (typeof n === 'number' ? num(n) : n) + '|' + (typeof d === 'number' ? num(d) : d) + '}}'; },
       fr: function (n, d) { if (d < 0) { n = -n; d = -d; } var g = gcd(n, d) || 1; n /= g; d /= g; return d === 1 ? num(n) : (n < 0 ? '−' : '') + k.f(Math.abs(n), d); },
       mix: function (n, d) { var s = n < 0 !== d < 0 ? '−' : ''; n = Math.abs(n); d = Math.abs(d); var g = gcd(n, d); n /= g; d /= g; var w = Math.floor(n / d), r = n % d; return d === 1 ? s + num(n) : s + (w ? k.f(r, d, w) : k.f(r, d)); },
       sup: function (b, e) { return b + '^{' + (typeof e === 'number' ? num(e) : e) + '}'; }, root: function (x, ix) { return '√' + (ix ? '[' + ix + ']' : '') + '{' + (typeof x === 'number' ? num(x) : x) + '}'; },

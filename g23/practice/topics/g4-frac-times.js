@@ -10,7 +10,7 @@
     return k.fig.numline({ min: 0, max: top, step: 1 / b, every: b, labels: lb, hops: h, label: (o || {}).label || n + ' equal jumps from 0, on a line cut into parts of 1 over ' + b });
   }
   var ST = [
-    ['A smoothie needs {f} of a cup of yoghurt.', 'How much yoghurt do {n} smoothies need?', 'cups', 'cup'], ['One lap of the park is {f} of a kilometre.', 'How far is {n} laps?', 'km', 'kilometre'],
+    ['A smoothie needs {f} of a cup of yoghurt.', 'How much yoghurt do {n} smoothies need?', 'cups', 'cup'], ['One lap of the park is {f} of a kilometre.', 'How far are {n} laps?', 'km', 'kilometre'],
     ['One flag uses {f} of a metre of cloth.', 'How much cloth do {n} flags use?', 'm', 'metre'], ['A cat eats {f} of a tin of food each day.', 'How much does it eat in {n} days?', 'tins', 'tin'],
     ['A tap drips {f} of a litre each hour.', 'How much water drips in {n} hours?', 'litres', 'litre'], ['{who} reads for {f} of an hour each evening.', 'How long is that in {n} evenings?', 'hours', 'hour'],
     ['A bag of nuts has a mass of {f} of a kilogram.', 'What is the mass of {n} bags?', 'kg', 'kilogram'], ['Each child eats {f} of a flatbread.', 'How much flatbread do {n} children eat?', 'flatbreads', 'flatbread']

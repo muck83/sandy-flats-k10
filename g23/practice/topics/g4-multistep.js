@@ -85,7 +85,7 @@
           steps: [divSteps(v, k), 'The ' + v.r + ' left over ' + (v.r === 1 ? 'is' : 'are') + ' not enough for one more, because each needs ' + v.d + '.', 'So ' + v.q + ' ' + s[2] + ' can be made.'] };
       } },
       { id: 'use-it', title: 'Remainder: it is the answer', blurb: 'How many are left over?', make: function (k, L) {
-        var v = div(k, L), s = k.pick(LEFT), twist = L === 4 && k.flip(), short = v.d - v.r;
+        var v, g = 0; do v = div(k, L); while ((v.r < 2 || v.d - v.r < 2) && g++ < 99); var s = k.pick(LEFT), twist = L === 4 && k.flip(), short = v.d - v.r;
         if (twist) return { text: k.n(v.t) + ' ' + s[0] + ' ' + v.d + '. How many more ' + s[2] + ' would make the last group full?', ans: short, unit: s[2], chk: (v.q + 1) * v.d - v.t, wrong: [[v.r, 'gives the remainder', 'That is how many are in the last group. How many more would make ' + v.d + '?'], [v.q, 'gives the number of groups', 'Look at the last group. It has ' + v.r + '.']], steps: [divSteps(v, k), 'The last group has ' + v.r + '. A full group has ' + v.d + '.', v.d + ' − ' + v.r + ' = ' + short] };
         return { text: story(s, v, k), figAfter: L < 3 ? dots(k, v, v.q + ' full groups of ' + v.d + ' and ' + v.r + ' left over') : undefined, ans: v.r, unit: s[2], chk: v.t % v.d,
           wrong: [[v.q, 'gives the number of groups', 'That is how many full groups there are. How many are not in a full group?'], [v.d - v.r, 'finds how many are missing', 'That is how many more would fill a group. Count the ones left over.'], [v.d, 'gives the group size', 'Take away as many full groups as you can. What is left?']],
