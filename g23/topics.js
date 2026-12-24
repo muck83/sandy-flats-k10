@@ -116,7 +116,8 @@ window.G23_TOPICS = [
   {"id":"g10-circle-eq","title":"Equations of circles","strand":"Geometry","grade":"10","standard":"G-GPE.1","also":["G-GPE.2"],"icon":"🔵","after":["g10-circles","g8-pythagoras"],"topic":true,"plan":""},
   {"id":"g10-volume","title":"Volume and density","strand":"Geometry","grade":"10","standard":"G-GMD.3","also":["G-GMD.1","G-GMD.4","G-MG.1","G-MG.2"],"icon":"🧊","after":["g8-volume","g10-similarity"],"topic":true,"plan":"p:10:G-GMD.3"},
   {"id":"g10-cond-prob","title":"Conditional probability","strand":"Statistics and probability","grade":"10","standard":"S-CP.4","also":["S-CP.3","S-CP.5","S-CP.6"],"icon":"🎲","after":["g9-two-way","g7-compound"],"topic":true,"plan":"p:10:S-CP.4"},
-  {"id":"g10-prob-rules","title":"Probability rules and counting","strand":"Statistics and probability","grade":"10","standard":"S-CP.7","also":["S-CP.1","S-CP.2","S-CP.8","S-CP.9"],"icon":"🃏","after":["g10-cond-prob","g7-compound"],"topic":true,"plan":""}
+  {"id":"g10-prob-rules","title":"Probability rules and counting","strand":"Statistics and probability","grade":"10","standard":"S-CP.7","also":["S-CP.1","S-CP.2","S-CP.8","S-CP.9"],"icon":"🃏","after":["g10-cond-prob","g7-compound"],"topic":true,"plan":""},
+  {"id":"g10-normal","title":"Normal distributions and studies","strand":"Statistics and probability","grade":"10","standard":"S-ID.4","also":["S-IC.1","S-IC.3"],"icon":"🔔","after":["g9-distributions","g7-samples"],"topic":true,"plan":""}
 ];
 window.G23_PRACTICE = (window.G23_PRACTICE || []).concat([
   {"id":"g4-compare-times.say-it","module":"g4-compare-times","order":1,"title":"Say a fact as a comparison","blurb":"12 = 3 × 4: 12 is 3 times as many as 4","grade":"4","icon":"🧮","topic":true,"std":""},
@@ -1321,5 +1322,15 @@ window.G23_PRACTICE = (window.G23_PRACTICE || []).concat([
   {"id":"g10-prob-rules.comb","module":"g10-prob-rules","order":7,"title":"Combinations","blurb":"Order does not matter","grade":"10","icon":"🃏","topic":true,"std":""},
   {"id":"g10-prob-rules.which","module":"g10-prob-rules","order":8,"title":"Does order matter?","blurb":"Permutation or combination","grade":"10","icon":"🃏","topic":true,"std":""},
   {"id":"g10-prob-rules.count-prob","module":"g10-prob-rules","order":9,"title":"Probability by counting","blurb":"Ways you want out of all the ways","grade":"10","icon":"🃏","topic":true,"std":""},
-  {"id":"g10-prob-rules","module":"g10-prob-rules","order":10,"title":"Mixed review","blurb":"Everything together, getting harder","grade":"10","icon":"🎯","topic":true,"std":""}
+  {"id":"g10-prob-rules","module":"g10-prob-rules","order":10,"title":"Mixed review","blurb":"Everything together, getting harder","grade":"10","icon":"🎯","topic":true,"std":""},
+  {"id":"g10-normal.spread","module":"g10-normal","order":1,"title":"Steps from the mean","blurb":"Count in standard deviations","grade":"10","icon":"🔔","topic":true,"std":""},
+  {"id":"g10-normal.rule","module":"g10-normal","order":2,"title":"The 68, 95, 99.7 rule","blurb":"How much lies near the mean","grade":"10","icon":"🔔","topic":true,"std":""},
+  {"id":"g10-normal.between","module":"g10-normal","order":3,"title":"Between two values","blurb":"Add or subtract the bands","grade":"10","icon":"🔔","topic":true,"std":""},
+  {"id":"g10-normal.zscore","module":"g10-normal","order":4,"title":"Z-scores","blurb":"(value − mean) ÷ standard deviation","grade":"10","icon":"🔔","topic":true,"std":""},
+  {"id":"g10-normal.from-z","module":"g10-normal","order":5,"title":"From a z-score to a value","blurb":"mean + z × standard deviation","grade":"10","icon":"🔔","topic":true,"std":""},
+  {"id":"g10-normal.compare","module":"g10-normal","order":6,"title":"Compare two results","blurb":"The larger z-score stands out more","grade":"10","icon":"🔔","topic":true,"std":""},
+  {"id":"g10-normal.sense","module":"g10-normal","order":7,"title":"Is it unusual?","blurb":"What the curve does and does not tell you","grade":"10","icon":"🔔","topic":true,"std":""},
+  {"id":"g10-normal.study","module":"g10-normal","order":8,"title":"Survey, experiment or study?","blurb":"Does someone set the conditions?","grade":"10","icon":"🔔","topic":true,"std":""},
+  {"id":"g10-normal.sampling","module":"g10-normal","order":9,"title":"Sampling and assigning","blurb":"What random choice lets you say","grade":"10","icon":"🔔","topic":true,"std":""},
+  {"id":"g10-normal","module":"g10-normal","order":10,"title":"Mixed review","blurb":"Everything together, getting harder","grade":"10","icon":"🎯","topic":true,"std":""}
 ]);
