@@ -116,7 +116,7 @@
       function eq1(a, b) { return a.length === b.length && a.every(function (x, i) { return near(x, b[i], tol); }); }
       function same(l, w) { w = w || q.want; if (eq1(l, w)) return true; if (!raw.anyOrder) return false; var rest = w.slice(); return l.every(function (x) { var j = -1; rest.some(function (y, i) { if (near(x, y, tol)) { j = i; return true; } }); if (j < 0) return false; rest.splice(j, 1); return true; }); }
       q.ans = q.multi ? raw.ans.map(typed) : typed(raw.ans);
-      function typed(x) { return q.form === 'frac' || q.form === 'simplest' || q.form === 'mixed' ? fracText(x) : num(x).replace(/,/g, ''); }
+      function typed(x) { return q.form === 'frac' || q.form === 'simplest' || q.form === 'mixed' ? fracText(x, q.form !== 'mixed' && /_ ?[a-z]/.test(q.tpl)) : num(x).replace(/,/g, ''); }
       q.check = function (v) { var l = vals(v); return !!l && same(l.map(function (x) { return x.v; })) && !notForm(l); };
       function notForm(l) {
         if (q.form === 'simplest') return l.some(function (x) { return (x.kind === 'frac' && (gcd(x.n, x.d) !== 1 || Math.abs(x.d) === 1)) || (x.kind === 'mixed' && (gcd(x.n, x.d) !== 1 || x.n >= x.d)); });
@@ -142,8 +142,8 @@
     return q;
   };
   function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h.toString(36); }
-  function fracText(x) { // a decimal value as the simplest n/d text
-    for (var d = 1; d <= 5000; d++) { var n = Math.round(x * d); if (Math.abs(n / d - x) < 1e-9) return d === 1 ? num(n).replace(/,/g, '') : (n < 0 ? '−' : '') + (Math.abs(n) > d ? Math.floor(Math.abs(n) / d) + ' ' + (Math.abs(n) % d) + '/' + d : Math.abs(n) + '/' + d); }
+  function fracText(x, top) { // a decimal value as the simplest n/d text
+    for (var d = 1; d <= 5000; d++) { var n = Math.round(x * d); if (Math.abs(n / d - x) < 1e-9) return d === 1 ? num(n).replace(/,/g, '') : (n < 0 ? '−' : '') + (Math.abs(n) > d && !top ? Math.floor(Math.abs(n) / d) + ' ' + (Math.abs(n) % d) + '/' + d : Math.abs(n) + '/' + d); }
     return num(x);
   }
   // a typed string for display: 2 1/3 and 5/8 stacked, long numbers with commas
@@ -178,7 +178,7 @@
   // the checks every question must pass (used by the validators); null when it is fine
   PK.audit = function (q) {
     var raw = q.raw, bad = /undefined|NaN|Infinity|\[object/, all = [raw.text, raw.math, q.fig && q.fig.html, q.fig2, q.answerText].concat(raw.steps || [], q.choices || [], (raw.wrong || []).map(function (w) { return w[2]; })).join(' ');
-    if (bad.test(all)) return 'undefined or NaN in the question';
+    if (bad.test(all.replace(/\b(is|are|slope) undefined\b/g, ''))) return 'undefined or NaN in the question';
     if (/(^|[^\w])[1-9]?-\d/.test(FR().plain(String(raw.text + ' ' + (raw.math || '') + ' ' + (raw.steps || []).join(' '))).replace(/<[^>]*>/g, ''))) return 'a hyphen used as a minus sign (use −, or k.n)';
     if (/—/.test(all)) return 'an em dash';
     if (/\+ −|− −|(^|[^\d.])1[a-z](?![a-z])/.test(String(raw.math || ''))) return 'untidy algebra: ' + raw.math;
