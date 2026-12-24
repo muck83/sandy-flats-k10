@@ -9,7 +9,7 @@
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function r(x) { return +x.toFixed(2); }
   function nm(x) { return (x < 0 ? '−' : '') + String(+Math.abs(x).toFixed(6)); }
-  function svg(w, h, body, label, o) { return '<svg class="pk-svg" viewBox="0 0 ' + r(w) + ' ' + r(h) + '" role="img" aria-label="' + esc(label || 'Figure') + '"' + (o && o.max ? ' style="max-width:' + o.max + 'px"' : ' style="max-width:' + r(w * 1.25) + 'px"') + '>' + body + '</svg>'; }
+  function svg(w, h, body, label, o) { return '<svg class="pk-svg" viewBox="0 0 ' + r(w) + ' ' + r(h) + '" role="img" aria-label="' + esc(root.G23Frac ? root.G23Frac.plain(label || 'Figure') : label || 'Figure') + '"' + (o && o.max ? ' style="max-width:' + o.max + 'px"' : ' style="max-width:' + r(w * 1.25) + 'px"') + '>' + body + '</svg>'; }
   function ln(x1, y1, x2, y2, c, w, x) { return '<line x1="' + r(x1) + '" y1="' + r(y1) + '" x2="' + r(x2) + '" y2="' + r(y2) + '" stroke="' + (c || C.ink) + '" stroke-width="' + (w || 2) + '"' + (x || '') + '/>'; }
   // text; o: size, c, a (start|middle|end), b (bold), halo. '3/4' is stacked when o.frac
   function tx(x, y, s, o) {
@@ -177,7 +177,7 @@
   /* scatter: like graph, with data: [[x, y], ...] and an optional line { m, b } */
   F.scatter = function (o) { var q = {}; Object.keys(o).forEach(function (k) { q[k] = o[k]; }); q.points = (o.data || []).map(function (p) { return { x: p[0], y: p[1], c: C.blue, r: 4 }; }).concat(o.points || []); if (o.line) q.lines = [{ m: o.line.m, b: o.line.b, c: C.ask }]; return F.graph(q); };
   /* a table: { head: ['x', 'y'], rows: [[1, 3], ...], side: true (first column is a heading), cap }. Cells may hold markup tokens; '?' is drawn in brass */
-  F.table = function (o) { function cell(c, t) { return '<' + t + (c === '?' ? ' class="ask"' : '') + '>' + (typeof c === 'number' ? (root.G23PK ? root.G23PK.num(c) : nm(c)) : c) + '</' + t + '>'; } return '<table class="pk-table" aria-label="' + esc(o.label || 'Table') + '">' + (o.cap ? '<caption>' + o.cap + '</caption>' : '') + (o.head ? '<thead><tr>' + o.head.map(function (c) { return cell(c, 'th'); }).join('') + '</tr></thead>' : '') + '<tbody>' + o.rows.map(function (w) { return '<tr>' + w.map(function (c, i) { return cell(c, o.side && !i ? 'th' : 'td'); }).join('') + '</tr>'; }).join('') + '</tbody></table>'; };
+  F.table = function (o) { function cell(c, t) { return '<' + t + (c === '?' ? ' class="ask"' : '') + '>' + (typeof c === 'number' ? (root.G23PK ? root.G23PK.num(c) : nm(c)) : c) + '</' + t + '>'; } return '<table class="pk-table" aria-label="' + esc(root.G23Frac ? root.G23Frac.plain(o.label || 'Table') : o.label || 'Table') + '">' + (o.cap ? '<caption>' + o.cap + '</caption>' : '') + (o.head ? '<thead><tr>' + o.head.map(function (c) { return cell(c, 'th'); }).join('') + '</tr></thead>' : '') + '<tbody>' + o.rows.map(function (w) { return '<tr>' + w.map(function (c, i) { return cell(c, o.side && !i ? 'th' : 'td'); }).join('') + '</tr>'; }).join('') + '</tbody></table>'; };
 
   /* ---------- number models ---------- */
   /* bar model: { rows: [{ name, parts: [{ w (relative length), label, c: 0-3, ask, dash }], total: 'label over the row' }] } */
