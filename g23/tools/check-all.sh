@@ -16,7 +16,7 @@ for f in g23/modules/*.js; do
   grep -q "VALIDATION OK" /tmp/g23-check.txt || { echo "LESSON FAIL: $m"; tail -3 /tmp/g23-check.txt; fail=1; }
 done
 echo "lessons checked: $n"
-lim 3000 node g23/tools/validate-practice.js "" 200 > /tmp/g23-practice.txt 2>&1; tail -1 /tmp/g23-practice.txt; grep -q "PRACTICE CHECK OK" /tmp/g23-practice.txt || { grep FAIL /tmp/g23-practice.txt | head -20; fail=1; }
+lim 3000 sh g23/tools/validate-all.sh 200 > /tmp/g23-practice.txt 2>&1; tail -1 /tmp/g23-practice.txt; grep -q "PRACTICE CHECK OK" /tmp/g23-practice.txt || { grep FAIL /tmp/g23-practice.txt | head -20; fail=1; }
 lim 60 node g23/tools/coverage.js | tee /tmp/g23-cov.txt; grep -q "COVERAGE OK" /tmp/g23-cov.txt || fail=1
 lim 600 node g23/tools/scan-steps.js | tail -5 | tee /tmp/g23-steps.txt; grep -q 'STEP SCAN OK' /tmp/g23-steps.txt || fail=1
 for c in check desk; do lim 60 node g23/tools/validate-$c.js > /tmp/g23-$c.txt 2>&1 || fail=1; tail -3 /tmp/g23-$c.txt; done

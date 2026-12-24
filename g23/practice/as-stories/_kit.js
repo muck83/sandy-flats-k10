@@ -653,6 +653,8 @@
         q.fig = figFor(lv, { bar: barOf(type, s.x, s.y, s.names), names: s.names });
       }
       q.say = sayOf(q.text);
+      // equal numbers can make two choices the same: take another story
+      if (opts.some(function (o, i) { return opts.some(function (z, k) { return k < i && z.t === o.t; }); })) return fam.twoways.make(lv, R);
       opts = shuffle(opts, R); q.opts = opts;
       q.choices = opts.map(function (o) { return o.t; }); q.ans = opts.map(function (o) { return !!o.ok; }).indexOf(true);
       q.check = function (i) { return i === q.ans; };
