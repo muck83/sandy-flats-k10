@@ -3,6 +3,8 @@
 **Last updated:** 8 December 2026.
 
 ## Done
+- **Practice for every standard, Grades 2 to 10 (24 December 2026):** 117 new practice topics (over 1,000 skills) for Grades 4 to 10, on top of the Grade 2-3 and flagship practice. Each has typed or choice answers, figures, worked steps, a worked example and a mixed review. Their lessons are still to build. `node g23/tools/coverage.js` checks 290 standards. Students choose skills on a page for each grade (`g23-practice.html?grade=8`).
+- **Practice Desk (24 December 2026):** `g23-desk.html`, the teacher's page for practice, organised by job, with a "Find your way" page for teachers used to another practice site. Also new: quizzes, a level check in five areas, skill codes and links, saved skill sets, a question log with students' answers, awards and a printable certificate.
 - **Practice-only assignments (8 December 2026):** a teacher can assign one or more practice skills with no lesson, with a target score from 70 to 100 (default 80, remembered). Assign from the Curriculum list ("Assign practice"), from a gear's panel, or per skill. Students see a "Practice goal" card on their home page with each skill's score against the target; in Practice to 100 the bar shows the target line, and reaching it is marked once (`S.goalMark`) so a later drop doesn't undo it. The class page shows an "Assigned practice" table (✓ reached, current score, ⚠ stuck) with Remove. Storage: `pasg` and `pgoal.*` in `g23/store.js`.
 - **New theme "drafting workshop" (8 December 2026):** blueprint blue (`--nav #1B3A8C`, sidebar `#10245C` with a faint drafting grid), brass (`--brass #C8962E`) and teal mastery (`#13806B`) on white; cool neutrals replace the beige ones. Space Grotesk for page titles, Inter for the teacher pages; lesson screens keep Nunito Sans so layouts don't move. Brand renamed "Sandy Flats Maths" (Grades 2–10) with a ⚙ logo. Manipulative colours (VISUALS meaning colours) are unchanged.
 - **Grades 2–3:** all 46 lesson modules on the curriculum map, and Practice to 100 with whiteboards for every one of them (46 modules, about 600 skills in all; batches A–F of the ten-hour run below).
@@ -50,6 +52,10 @@
 - **Checks:** `g23/tools/check-all.sh` (with time limits per step). All 71 lessons and about 700 practice skills pass.
 
 ## In progress
+- **Shared storage is now the main limit.** Practice, quizzes, level checks and "Now" live in one browser, so a teacher sees only students who used the same device. A class pilot needs accounts and a server.
+- The level check is an estimate and has not been compared with any other test.
+- The new topics are checked by script and by eye on contact sheets, not yet by a second teacher.
+- There is no Kindergarten or Grade 1.
 - The research sections written in this run (Grade 4 place value, multiplication, division; Grade 5 decimals, volume, multiplying fractions) cite sources from general knowledge; confirm the citations before quoting them. The Arabic terms on the new notes screens need a native speaker's check (g5-frac-div adds المقسوم, المقسوم عليه, ناتج القسمة).
 - Draft pull request: https://github.com/muck83/sandy-flats-arcade/pull/52 (mark it ready after the label checker finishes and a final `check-all.sh walk` passes; merge only with the teacher's OK).
 

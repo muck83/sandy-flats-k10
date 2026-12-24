@@ -19,6 +19,7 @@ Static site, no build step. Plain HTML, CSS and ES5-style JavaScript, served by 
 | `g23.html` | student sign-in, home page and lesson runner (`?m=<module>&mode=adaptive\|introduce\|practice\|assess`) |
 | `g23-practice.html` | Practice to 100 (`?mod=<module>` lists the skills, `?s=<skill>` runs one) |
 | `g23-teach.html` | teacher dashboard: Today, Classes (understanding grid and practice grid), Curriculum, Live, Evidence, Assessments, Studio |
+| `g23-desk.html` | Practice Desk: the teacher's page for Practice to 100 (now, scores, sticking points, students, time, assign, quizzes, level check). Logic in `g23/desk.js`, style in `g23/desk.css` |
 | `g23-report.html`, `g23-warmup.html` | assignment report; projector warm-ups |
 | `g23/engine.js` | the lesson engine: parts, screen kinds, adaptive routing, the misconception detective, evidence, the no-scroll layout, the double-click guard |
 | `g23/catalog.js` | `G23_BUILT` (every lesson module) and `G23_PRACTICE` (every practice skill). This is the source of truth for what exists. |
@@ -29,6 +30,11 @@ Static site, no build step. Plain HTML, CSS and ES5-style JavaScript, served by 
 | `g23/gear.js` + `.css` | concept gears (Mastery Engine): real meshing gears for the Curriculum gear map; plan in `curriculum/k10/MASTERY-ENGINE.md`, links in `curriculum/k10/progressions.js` |
 | `g23/practice.js`, `g23/whiteboard.js` | Practice to 100 runner (scoring, question contract, the whiteboard opening after two misses); whiteboard player |
 | `g23/practice/<module>/` | `_kit.js` (generators, tags, tips, whiteboards) plus one file per skill |
+| `g23/practice/topics/<id>.js` | practice topics: one file each, Practice to 100 with no lesson yet. Written to `curriculum/k10/TOPIC-BRIEF.md`; list in `curriculum/k10/topic-plan.json` |
+| `g23/pk.js`, `g23/pkfig.js` | the topic toolkit: question builder, typed answers, step board, maths markup (`x^{2}`, `√{50}`); figure library |
+| `g23/topics.js` | GENERATED topic catalog: run `node g23/tools/build-topics.js` after changing a topic's skills or titles |
+| `g23/check.js` | quizzes and the level check (student side) |
+| `g23/seed-desk.js` | GENERATED demo practice for DEMO8: `node g23/tools/build-demo.js` |
 | `g23/tools/` | checks and helpers (below) |
 | `curriculum/grade2-3/` | Grade 2–3 curriculum map, IXL crosswalk (codes only), demo guide, teacher guide, lesson↔practice proposal |
 | `curriculum/k10/` | research brief, flagship build brief, build-out plan, overview |
@@ -43,6 +49,11 @@ node g23/tools/validate.js <module>                      # one lesson
 node g23/tools/validate-practice.js <module|skill> 1500  # one practice module or skill
 node g23/tools/serve.js 8766 node g23/tools/walk.js <module> <mode> <out-dir> <student-id>
 G23_VP=390x844 …    # phone size     G23_TAG=<misconception> …   # miss on purpose with that tag
+```
+```
+node g23/tools/coverage.js [--list]                      # every Grade 2-10 standard has practice
+node g23/tools/serve.js 8791 node g23/tools/topic-sheet.js <topic> out.png   # look at every skill at 4 levels
+sh g23/tools/smoke-topics.sh '^g8-'                      # browser test of topics, laptop and phone
 ```
 - `serve.js` serves this folder only while the command runs. Background `python3 -m http.server` is sometimes blocked by the permission check.
 - Each student id belongs to a class in `g23/store.js`: `d01`… (DEMO2), `e01`… (DEMO3), `g401`… (DEMO4), up to `g1001`… (DEMO10).
@@ -131,6 +142,9 @@ curl -LO https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main
   They report the exact change they need, and the lead makes it.
 - The lead reviews every report: runs both validators and walks, reads screenshots, then commits. Snapshot commits of unfinished work are fine.
 - Screenshots go in the session scratch folder, never in the repo.
+
+## Practice content is our own
+Skills come from the public standards. Skill names, questions, wording and page design are original: don't copy them from IXL or any other product, textbook or test.
 
 ## Known gaps
 See `NEXT.md` and `curriculum/k10/README.md`. In short:
