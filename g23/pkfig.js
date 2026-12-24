@@ -27,7 +27,7 @@
   /* number line: { min, max, step, label(v)|labels: [[v, 'text']], every: 1 (label every nth tick), points: [{ x, open, label, c }], rays: [{ x, dir: 1|-1, open }],
      segs: [{ a, b, openA, openB }], hops: [{ a, b, label }], label }. Labels such as '3/4' are stacked. */
   F.numline = function (o) {
-    var W = 440, L = 26, up = o.hops ? 62 : 34, y = up, span = o.max - o.min, X = function (v) { return L + (v - o.min) / span * (W - 2 * L); }, b = '', n = Math.round(span / o.step), ev = o.every || 1;
+    var W = 440, L = 26, up = o.hops ? 74 : 34, y = up, span = o.max - o.min, X = function (v) { return L + (v - o.min) / span * (W - 2 * L); }, b = '', n = Math.round(span / o.step), ev = o.every || 1;
     b += ln(8, y, W - 8, y, C.line, 2.5) + arrow(W - 4, y, 0, C.line) + arrow(4, y, Math.PI, C.line);
     for (var i = 0; i <= n; i++) { var v = o.min + i * o.step, big = i % ev === 0; b += ln(X(v), y - (big ? 8 : 5), X(v), y + (big ? 8 : 5), C.line, 2); if (big && !o.labels) b += tx(X(v), y + 22, o.fmt ? o.fmt(v) : nm(v), { size: 15, b: false, frac: true }); }
     (o.labels || []).forEach(function (l) { b += tx(X(l[0]), y + 24, l[1], { size: 15, b: false, frac: true }); });
@@ -43,7 +43,7 @@
      shade: [{ f(x) -> y edge, above: true, dash, fill }], xl, yl (axis names), axes: 'q1' for first-quadrant contexts, w } */
   F.graph = function (o) {
     var x0 = o.x[0], x1 = o.x[1], y0 = o.y[0], y1 = o.y[1], xs = o.xstep || o.step || 1, ys = o.ystep || o.step || 1, W = o.w || 320, ctx = !!(o.xl && o.xl.length > 2) || !!(o.yl && o.yl.length > 2), ml = ctx ? 52 : x0 >= 0 ? 30 : 16, mb = ctx ? 44 : y0 >= 0 ? 28 : 16, mt = ctx ? 26 : 16, mr = 18, pw = W - ml - mr, sq = !ctx && xs === ys, ph = o.h || (sq ? pw * (y1 - y0) / (x1 - x0) : pw * 0.72), H = ph + mt + mb;
-    var X = function (v) { return ml + (v - x0) / (x1 - x0) * pw; }, Y = function (v) { return mt + (y1 - v) / (y1 - y0) * ph; }, b = '', v, id = 'c' + Math.abs(Math.round(x0 * 7 + y1 * 13 + W + y0 * 3));
+    var X = function (v) { return ml + (v - x0) / (x1 - x0) * pw; }, Y = function (v) { return mt + (y1 - v) / (y1 - y0) * ph; }, b = '', v, id = 'CLIPID';
     b += '<clipPath id="' + id + '"><rect x="' + r(ml) + '" y="' + r(mt) + '" width="' + r(pw) + '" height="' + r(ph) + '"/></clipPath>';
     for (v = Math.ceil(x0 / xs) * xs; v <= x1 + 1e-9; v += xs) b += ln(X(v), Y(y0), X(v), Y(y1), C.grid, 1.2);
     for (v = Math.ceil(y0 / ys) * ys; v <= y1 + 1e-9; v += ys) b += ln(X(x0), Y(v), X(x1), Y(v), C.grid, 1.2);
@@ -69,6 +69,8 @@
     var AT = { ne: [9, -11, 'start'], nw: [-9, -11, 'end'], se: [9, 13, 'start'], sw: [-9, 13, 'end'], n: [0, -16, 'middle'], s: [0, 17, 'middle'], e: [11, 0, 'start'], w: [-11, 0, 'end'] };
     (o.polys || []).forEach(function (p, i) { if (!p.label) return; var cx = 0, cy = 0; p.pts.forEach(function (q) { cx += X(q[0]) / p.pts.length; cy += Y(q[1]) / p.pts.length; }); p.pts.forEach(function (q, j) { var dx = X(q[0]) - cx, dy = Y(q[1]) - cy, d = Math.hypot(dx, dy) || 1; if (p.label[j]) b += tx(X(q[0]) + dx / d * 14, Y(q[1]) + dy / d * 14, p.label[j], { size: 15, c: p.c || PAL[i % 4] }); }); });
     (o.points || []).forEach(function (p) { var a = AT[p.at || 'ne']; b += dot(X(p.x), Y(p.y), p.c || C.ask, p.open, p.r || 5); if (p.label) b += tx(X(p.x) + a[0], Y(p.y) + a[1], p.label, { size: 15, a: a[2], c: p.c || C.ask }); });
+    // the clip id comes from the drawing itself, so two different graphs on a page never share one
+    var hs = 0; for (i = 0; i < b.length; i++) hs = (hs * 31 + b.charCodeAt(i)) | 0; b = b.replace(/CLIPID/g, 'c' + (hs >>> 0).toString(36));
     return svg(W, H, b, o.label);
   };
 

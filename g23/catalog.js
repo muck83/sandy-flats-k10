@@ -849,4 +849,4 @@ window.G23_PRACTICE = [
   { id: 'g10-rat-eq', module: 'g10-rat-eq', file: 'mixed', order: 11, title: 'Mixed review: rational equations', blurb: 'Everything together, getting harder', grade: '10', icon: '🎯', ixl: '', claims: ['solution', 'excluded', 'lcd', 'extraneous', 'proportion', 'graph', 'rates', 'apply'], tags: [] },
   /* practice: g10-rat-eq (keep this line; add this module's skills directly above it) */
 ];
-window.G23_PV = '20261205h';
+window.G23_PV = '20261224b';

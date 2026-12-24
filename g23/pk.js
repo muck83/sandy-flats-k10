@@ -88,6 +88,7 @@
   function figOf(f) { return f == null ? null : { html: typeof f === 'function' ? f() : f }; }
   function node(html) { return { html: html, node: function () { var d = document.createElement('div'); d.className = 'pk-fig'; d.innerHTML = FR().html(html); return d; } }; }
   PK.build = function (raw, sk, L, R) {
+    if (raw.steps) raw.steps = raw.steps.map(function (x) { return String(x).replace(/(SAR [\d,]+\.\d)(?![\d.])/g, '$10'); });
     var q = { level: L, kind: sk.id, raw: raw, text: raw.text, say: raw.say || (words(raw.text) + (raw.math && raw.sayMath !== false ? ' ' + words(raw.math) : '')), autoFrac: false, slipOf: {} };
     if (raw.math != null) { q.eq = [String(raw.math)]; q.showEq = true; }
     var fg = figOf(raw.fig), fa = figOf(raw.figAfter); if (fg) q.fig = node(fg.html); if (fa) q.fig2 = fa.html;
