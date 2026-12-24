@@ -156,6 +156,13 @@
   function grp(n) { var s = String(n); return /^\d{5,}$/.test(s) ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : s; }
   function speak(t) { if (muted || !window.speechSynthesis) return; try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(sayable(t)); u.rate = 0.92; u.lang = 'en-GB'; speechSynthesis.speak(u); } catch (e) { } }
 
+  // topics: when a screen is taller than the window, figures and the board shrink a step at a time (to 45%), then the text tightens
+  P.fit = function (card) {
+    var root = document.documentElement, busy = false;
+    function over() { return root.scrollHeight - innerHeight > 0; }
+    function run() { busy = false; var f = 1; card.classList.remove('tight'); root.style.setProperty('--fit', 1); while (over() && f > 0.45) { f = Math.round((f - 0.07) * 100) / 100; root.style.setProperty('--fit', f); } if (over()) card.classList.add('tight'); obs.takeRecords(); }
+    var obs = new MutationObserver(function () { if (!busy) { busy = true; requestAnimationFrame(run); } }); obs.observe(card, { childList: true, subtree: true }); window.addEventListener('resize', run);
+  };
     P.figLine = function (f, K) {
       var L = G23Line({ start: f.start, max: f.max || K.lineMax || 100, jumps: K.jumps || [10, 1], zoom: true, hideValue: !!f.hideEnd, noMerge: !!f.hideEnd }), hops = f.hops;
       if (!hops) { var diff = f.to - f.start, sg = diff < 0 ? -1 : 1, n = Math.abs(diff), big = (f.max || K.lineMax || 100) > 200; hops = []; if (big) { for (var hh = Math.floor(n / 100); hh > 0; hh--) hops.push(100 * sg); n %= 100; } for (var t = Math.floor(n / 10); t > 0; t--) hops.push(10 * sg); for (var o = n % 10; o > 0; o--) hops.push(sg); }
@@ -276,7 +283,7 @@
     var goal = reviewing ? null : (S.practiceAssignments ? S.practiceAssignments().filter(function (g) { return g.id === q0goal && g.skills.indexOf(id) >= 0; })[0] : null), goalBar = null;
     if (goal) { goalBar = el('span', { 'class': 'pr-target', style: 'left:' + goal.target + '%', title: 'Your goal: ' + goal.target }); meter.querySelector('.pr-bar').appendChild(goalBar); meter.classList.add('pr-goalmeter'); }
     app.appendChild(meter);
-    var card = el('section', { 'class': 'g23-card pr-card' }); app.appendChild(card);
+    var card = el('section', { 'class': 'g23-card pr-card' }); app.appendChild(card); if (K.topic) P.fit(card);
     // a double-click on "Got it" or Check must not answer the next question: the second click of a double-click (e.detail > 1) on a new screen is ignored
     var drawnAt = 0;
     ['click', 'pointerup', 'dblclick'].forEach(function (ev) { card.addEventListener(ev, function (e) { if (Date.now() - drawnAt < 700 && (e.type === 'dblclick' || e.detail > 1)) { e.stopPropagation(); e.preventDefault(); } }, true); });

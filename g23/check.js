@@ -57,7 +57,7 @@
   };
   function quiz(app, me, Q) {
     if (!Q) { app.appendChild(el('p', { text: 'This quiz is not here any more. Ask your teacher.' })); return; }
-    var bar = head(app, me, Q.title, 'Quiz'), card = el('section', { 'class': 'g23-card pr-card' }), R = S.quizResult(Q.id, me.sid) || { at: Date.now(), ans: [], done: 0 }; app.appendChild(card);
+    var bar = head(app, me, Q.title, 'Quiz'), card = el('section', { 'class': 'g23-card pr-card' }), R = S.quizResult(Q.id, me.sid) || { at: Date.now(), ans: [], done: 0 }; app.appendChild(card); P.fit(card);
     function next() {
       var i = R.ans.length; bar(i / Q.items.length, i < Q.items.length ? 'Question ' + (i + 1) + ' of ' + Q.items.length : 'Finished');
       if (i >= Q.items.length) { if (!R.done) { R.done = Date.now(); if (me.sid !== 'preview') S.saveQuizResult(Q.id, me.sid, R); } return results(); }
@@ -73,7 +73,7 @@
     next();
   }
   function level(app, me, grade) {
-    var pool = C.pool(), bar = head(app, me, 'Level check', 'finds where to start'), card = el('section', { 'class': 'g23-card pr-card' }); app.appendChild(card);
+    var pool = C.pool(), bar = head(app, me, 'Level check', 'finds where to start'), card = el('section', { 'class': 'g23-card pr-card' }); app.appendChild(card); P.fit(card);
     var L = S.levelNow(me.sid); if (!L) { L = { at: Date.now(), seen: {}, missed: [], d: {} }; C.DOMAINS.forEach(function (n) { L.d[n] = C.stair(Object.keys(pool[n]).sort(function (a, b) { return a - b; }), grade); }); }
     function begin() {
       card.appendChild(el('div', { 'class': 'pr-done' }, [el('h2', { text: 'Find your starting point' }), el('p', { text: 'You will get questions from five areas of maths. Some will feel easy and some will be new to you. That is how it works, so just try your best.' }), el('p', { text: 'It takes about 20 to 30 minutes. You can stop and come back later. Your practice scores do not change.' }), el('div', { 'class': 'g23-nextrow' }, [el('button', { type: 'button', 'class': 'g23-go', text: 'Start ➜', onclick: next })])]));
