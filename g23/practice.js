@@ -156,6 +156,15 @@
   function grp(n) { var s = String(n); return /^\d{5,}$/.test(s) ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : s; }
   function speak(t) { if (muted || !window.speechSynthesis) return; try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(sayable(t)); u.rate = 0.92; u.lang = 'en-GB'; speechSynthesis.speak(u); } catch (e) { } }
 
+    P.figLine = function (f, K) {
+      var L = G23Line({ start: f.start, max: f.max || K.lineMax || 100, jumps: K.jumps || [10, 1], zoom: true, hideValue: !!f.hideEnd, noMerge: !!f.hideEnd }), hops = f.hops;
+      if (!hops) { var diff = f.to - f.start, sg = diff < 0 ? -1 : 1, n = Math.abs(diff), big = (f.max || K.lineMax || 100) > 200; hops = []; if (big) { for (var hh = Math.floor(n / 100); hh > 0; hh--) hops.push(100 * sg); n %= 100; } for (var t = Math.floor(n / 10); t > 0; t--) hops.push(10 * sg); for (var o = n % 10; o > 0; o--) hops.push(sg); }
+      L.show(hops); L.lock(); L.node.classList.add('pr-static'); if (f.hideEnd) L.node.classList.add('pr-hideend');
+      return L.node;
+    };
+  // how a question and an answer read in the teacher's views
+  P.shown = function (q, v) { return q.show ? String(FR.plain(q.show(v))) : q.input === 'choice' ? String(FR.plain(q.choices[v])) : v < 0 ? '−' + grp(-v) : grp(v); };
+  P.qtext = function (q) { var m = q.raw && q.raw.math != null ? String(q.raw.math) : q.eq && q.showEq !== false && !/story|compare/.test(q.kind || '') ? q.eq.join(' ') : ''; return (FR.plain(q.text) + (m && String(q.text).indexOf(m) < 0 ? '  ' + FR.plain(m.replace(/<[^>]*>/g, ' ')) : '')).replace(/\s+/g, ' ').trim().slice(0, 220); };
   P.run = function (app) {
     var q0 = new URLSearchParams(location.search), me = S.me();
     q0goal = q0.get('goal') || '';
@@ -163,6 +172,8 @@
     if (!me && q0.get('preview')) me = { sid: 'preview', name: 'Teacher preview', pic: '👩‍🏫', cls: '' };
     if (!me) { location.href = 'g23.html'; return; }
     if (q0.get('review')) return reviewPage(app, me);
+    if (q0.get('awards')) return awardsPage(app, me);
+    if (q0.get('quiz') || q0.get('level')) return G23Check.run(app, me, q0, el);
     if (q0.get('mod') && !q0.get('s')) return listPage(app, q0.get('mod'), me);
     if (!q0.get('s')) return gradePage(app, q0.get('grade') || String((S.cls(me.cls) || {}).grade || '2'), me);
     var id = q0.get('s') || 'sub-2d', meta = P.list().filter(function (x) { return x.id === id; })[0];
@@ -191,6 +202,15 @@
     order.forEach(function (s) { s.topics.sort(function (a, b) { return String(a.info.standard).localeCompare(String(b.info.standard), undefined, { numeric: true }); }); s.topics.forEach(function (t) { t.skills.sort(function (a, b) { return (a.order || 0) - (b.order || 0); }); }); });
     return order;
   };
+  // every skill this student has taken to 100, with a certificate to print
+  function awardsPage(app, me) {
+    document.title = 'My awards'; document.body.classList.add('aw'); var won = P.list().map(function (x) { return { x: x, r: S.practice(me.sid, x.id) }; }).filter(function (o) { return o.r && (o.r.best >= 100 || o.r.score >= 100); }).sort(function (a, b) { return (b.r.last || 0) - (a.r.last || 0); }), n = won.length, next = [1, 5, 10, 25, 50, 100, 200, 400].filter(function (k) { return k > n; })[0];
+    var fmt = function (t) { return new Date(t || Date.now()).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); };
+    app.appendChild(el('header', { 'class': 'pr-head' }, [el('div', { 'class': 'pr-title' }, [el('a', { href: 'g23.html', 'class': 'g23-link', text: '← My work' }), el('h1', { text: 'My awards' }), el('span', { 'class': 'pr-kicker', text: me.pic + ' ' + me.name })])]));
+    app.appendChild(el('section', { 'class': 'g23-card aw-top' }, [el('p', { 'class': 'aw-n', text: String(n) }), el('p', { text: n === 1 ? 'skill at 100' : 'skills at 100' }), next ? el('p', { 'class': 'pr-listhint', text: (next - n) + ' more to reach ' + next + '.' }) : null, n ? el('button', { type: 'button', 'class': 'g23-go', text: 'Print my certificate', onclick: function () { print(); } }) : el('a', { 'class': 'g23-go', href: 'g23-practice.html', text: 'Choose a skill ➜' })]));
+    if (n) app.appendChild(el('section', { 'class': 'aw-list' }, [el('ul', {}, won.map(function (o) { return el('li', {}, [el('span', { text: '🏅 ' + (o.x.id === o.x.module ? (P.info(o.x.module) || {}).title + ': mixed review' : o.x.title) }), el('small', { text: 'Grade ' + o.x.grade + ' · ' + fmt(o.r.last) })]); }))]));
+    if (n) app.appendChild(el('section', { 'class': 'aw-cert' }, [el('p', { text: 'Sandy Flats Maths' }), el('h2', { text: 'Certificate of practice' }), el('p', { text: 'This certificate is for' }), el('b', { text: me.name }), el('p', { text: 'who practised with care and took ' + n + (n === 1 ? ' skill' : ' skills') + ' to 100.' }), el('p', { 'class': 'aw-s', text: won.slice(0, 8).map(function (o) { return o.x.id === o.x.module ? (P.info(o.x.module) || {}).title : o.x.title; }).join(' · ') + (n > 8 ? ' and ' + (n - 8) + ' more' : '') }), el('p', { 'class': 'aw-d', text: fmt() })]));
+  }
   function gradePage(app, grade, me) {
     var grades = []; P.list().forEach(function (x) { if (x.grade && grades.indexOf(String(x.grade)) < 0) grades.push(String(x.grade)); }); grades.sort(function (a, b) { return a - b; }); if (grades.indexOf(grade) < 0) grade = grades[0];
     document.title = 'Grade ' + grade + ' practice'; if (+grade >= 6) document.body.classList.add('g23-older'); document.body.classList.add('pg');
@@ -284,12 +304,7 @@
     }
     function save() { S.savePractice(me.sid, id, rec); }
     // a locked number line showing jumps: { start, to } (tens then ones) or { start, hops: [...] }
-    function figLine(f) {
-      var L = G23Line({ start: f.start, max: f.max || K.lineMax || 100, jumps: K.jumps || [10, 1], zoom: true, hideValue: !!f.hideEnd, noMerge: !!f.hideEnd }), hops = f.hops;
-      if (!hops) { var diff = f.to - f.start, sg = diff < 0 ? -1 : 1, n = Math.abs(diff), big = (f.max || K.lineMax || 100) > 200; hops = []; if (big) { for (var hh = Math.floor(n / 100); hh > 0; hh--) hops.push(100 * sg); n %= 100; } for (var t = Math.floor(n / 10); t > 0; t--) hops.push(10 * sg); for (var o = n % 10; o > 0; o--) hops.push(sg); }
-      L.show(hops); L.lock(); L.node.classList.add('pr-static'); if (f.hideEnd) L.node.classList.add('pr-hideend');
-      return L.node;
-    }
+    function figLine(f) { return P.figLine(f, K); }
 
     // two wrong answers in a row: the whiteboard opens by itself before the next question (once per run of misses)
     function next() {
@@ -381,7 +396,10 @@
         if (tag) rec.tags[tag] = (rec.tags[tag] || 0) + 1;
         if (ok) { rec.wrongRun = 0; rec.boardedRun = false; } else rec.wrongRun = (rec.wrongRun || 0) + 1;
         rec.recent.unshift({ key: cur.key, kind: cur.kind, level: cur.level, v: v, ans: cur.ans, ok: ok, tag: tag, tools: used.slice(), board: !!cur.boarded, ms: ms, at: Date.now(), from: before, to: rec.score });
-        rec.recent = rec.recent.slice(0, 40); rec.last = Date.now();
+        // the words of the question and both answers, kept for the teacher (all recent misses; the last 6 right ones)
+        rec.recent[0].t = P.qtext(cur); rec.recent[0].sv = P.shown(cur, v); rec.recent[0].sa = P.shown(cur, cur.ans); if (cur.fig) rec.recent[0].pic = 1;
+        rec.recent = rec.recent.slice(0, 40); rec.recent.forEach(function (r, i) { if (r.ok && i > 5) { delete r.t; delete r.sv; delete r.sa; } }); rec.last = Date.now();
+        if (S.logPractice) S.logPractice(me.sid, id, ok, Math.min(ms, 180000)); if (S.setLive) S.setLive(me.sid, { skill: id, score: rec.score, ok: ok, run: rec.wrongRun || 0, last: rec.recent.slice(0, 5).map(function (r) { return r.ok ? 1 : 0; }) });
         if (window.G23Review) { var rv = G23Review.afterAnswer(rec, id, ok, now, function (sid) { return S.practice(me.sid, sid); }, function (sid, r) { S.savePractice(me.sid, sid, r); }); if (rv.stuck && rv.stuck.offer) pendingStuck = rv.stuck.offer; }
         save(); paintMeter(ok ? 'up' : 'down');
         if (ok) {
@@ -389,6 +407,7 @@
           speak('Yes!'); var token = ++screenId; setTimeout(function () { if (token === screenId) next(); }, 1100);
         } else explain(v, tag, before);
       };
+      if (!reviewing && S.setLive) S.setLive(me.sid, { skill: id, score: rec.score, q: P.qtext(cur), last: (rec.recent || []).slice(0, 5).map(function (r) { return r.ok ? 1 : 0; }) });
       paintMeter(); speak(cur.say);
     }
 

@@ -176,3 +176,12 @@
 .pg-sc{flex:none;min-width:34px;text-align:right;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}.pg-sc.on{color:var(--mastery)}
 @media (max-width:820px){.pg-topic li a{min-height:44px}}
 [hidden]{display:none!important}
+/* quizzes and the level check (g23/check.js) */
+.qz-meter{padding:10px 16px}.qz .qz-meter .pr-bar{height:12px}
+.qz-h{font-family:var(--display);color:var(--nav);margin:4px 0 8px}
+.qz-list,.qz-next{padding-left:26px;margin:0 0 16px}.qz-list li{padding:7px 0;border-bottom:1px solid var(--line);font-size:17px}.qz-list b{display:block;color:var(--mastery)}.qz-list .no b{color:var(--red)}
+.qz-next{list-style:none;padding:0;display:grid;gap:4px}.qz-next a{display:inline-block;min-height:44px;line-height:44px;font-weight:800;color:var(--nav)}
+.qz .g23-go{display:inline-flex;align-items:center;text-decoration:none}
+/* awards and the printed certificate */
+.aw-top{text-align:center}.aw-n{font:700 76px/1 var(--display);color:var(--brass-d);margin:0}.aw-top p{margin:0 0 8px}.aw-list ul{list-style:none;padding:0;columns:2 300px;column-gap:30px}.aw-list li{break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--line);font-weight:700}.aw-list small{display:block;color:var(--muted);font-weight:400}.aw .g23-go{display:inline-flex;align-items:center;text-decoration:none}.aw-cert{display:none}
+@media print{@page{size:A4 landscape;margin:14mm}.aw{background:#fff}.aw .pr-head,.aw-top,.aw-list{display:none!important}.aw-cert{display:grid;place-content:center;justify-items:center;text-align:center;height:176mm;border:3mm double #1B3A8C;padding:10mm;gap:3mm}.aw-cert h2{font:700 40pt/1.1 var(--display);color:#1B3A8C;margin:0}.aw-cert b{font:700 46pt/1.1 var(--display);color:#8E6A1E;border-bottom:1mm solid #C8962E;padding:0 12mm 2mm}.aw-cert p{margin:0;font-size:16pt}.aw-cert .aw-s{font-size:12pt;max-width:210mm}.aw-cert .aw-d{font-size:12pt;margin-top:6mm}}

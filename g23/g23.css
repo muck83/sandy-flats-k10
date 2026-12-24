@@ -638,3 +638,4 @@ html,body,button,a,.g23-choice,.dl-num,.dl-btn{touch-action:manipulation}
 .g23-goal .g23-kicker{color:var(--brass-d)}
 .g23-today.g23-practice-card{background:#fff;border-color:var(--line)}
 .g23-today.g23-practice-card .g23-kicker{color:var(--mastery)}
+.g23-code{flex-basis:100%;display:flex;gap:10px;align-items:end;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;font-size:16px}.g23-code label{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--muted)}.g23-code input{width:120px;height:44px;border:2px solid var(--line);border-radius:10px;font:800 18px/1 inherit;text-transform:uppercase;text-align:center}.g23-code small{color:var(--red);font-weight:700;align-self:center}.g23-code .g23-link{margin-left:auto;align-self:center}

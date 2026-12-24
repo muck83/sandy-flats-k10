@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   var S = G23Store, main = document.getElementById('view'), lib = document.getElementById('lib');
-  var BUILT = window.G23_BUILT || [], NOW = function () { return Date.now(); };
+  var BUILT = window.G23_BUILT || [], TOPICS = window.G23_TOPICS || [], NOW = function () { return Date.now(); };
   var MODEN = { adaptive: 'Adaptive', introduce: 'Introduce', practice: 'Practice', assess: 'Assess' };
   var CELL = { secure: ['✓', 'Secure'], dev: ['◐', 'Developing'], support: ['!', 'Support'], na: ['–', 'Not assessed'] };
   var ACT = { working: ['●', 'Working'], idle: ['◌', 'Idle'], finished: ['✓', 'Finished'], notstarted: ['○', 'Not started'] };
@@ -29,7 +29,9 @@
   function when(t) { return new Date(t).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
   function cap(s) { return G23.caption ? G23.caption(s) : String(s || '').split('¦')[0].replace(/\s*~+\s*/g, ' ').trim(); }
   function mod(id) { return G23.mods[id]; }
-  function binfo(id) { return BUILT.filter(function (b) { return b.id === id; })[0] || { id: id, title: id, icon: '' }; }
+  function binfo(id) { return BUILT.concat(TOPICS).filter(function (b) { return b.id === id; })[0] || { id: id, title: id, icon: '' }; }
+  // practice topics (g23/topics.js): Practice to 100 skills whose lesson is not built yet; `plan` is the planned line they belong to
+  function planKey(t) { return t.plan || 'p:' + t.grade + ':' + t.standard; }
   function mods() { return BUILT.filter(function (b) { return mod(b.id); }); }
   function asgs(code) { return S.assignments(code).slice().sort(function (a, b) { return b.at - a.at; }); }
   function studsOf(a) { var C = S.cls(a.cls); return C ? C.students.filter(function (st) { return !a.sids || a.sids.indexOf(st.sid) >= 0; }) : []; }
@@ -298,7 +300,8 @@
   function practicePanel(C) {
     var all = (window.G23_PRACTICE || []).filter(function (p) { return !p.grade || p.grade === C.grade; }), mods = [];
     all.forEach(function (p) { if (mods.indexOf(p.module) < 0) mods.push(p.module); });
-    return mods.map(function (m) {
+    var idle = 0, html = mods.map(function (m) {
+      if (!all.some(function (p) { return p.module === m && C.students.some(function (st) { return S.practice && S.practice(st.sid, p.id); }); })) { idle++; return ''; }
       var MOD = mod(m), info = binfo(m), skills = all.filter(function (p) { return p.module === m; }).sort(function (x, y) { return (x.order || 0) - (y.order || 0); });
       var any = false;
       var body = C.students.map(function (st) {
@@ -318,6 +321,7 @@
         '<div class="td-matrix-wrap"><table class="td-prgrid"><thead><tr><th scope="col">Student</th>' + skills.map(function (p, i) { return '<th scope="col" title="' + esc(p.title + (p.blurb ? ': ' + p.blurb : '')) + '"><span class="td-prsk">' + (i + 1) + '</span><small>' + esc(p.title) + '</small></th>'; }).join('') + '<th scope="col" title="Whiteboard examples watched">📋</th><th scope="col">Most frequent slip</th></tr></thead><tbody>' + body + '</tbody></table></div>' +
         '<p class="td-sub td-prkey"><span class="td-prc lo">0–39</span> <span class="td-prc mid">40–69</span> <span class="td-prc hi">70–99</span> <span class="td-prc gold">🏅 100</span> · ⚠ stuck (8 answers without a new high; an earlier skill was offered) · 🔁 review due (skills come back after 1, 3, 7, 14 and 30 days)</p></section>';
     }).join('');
+    return html + (mods.length ? '<section class="td-panel"><div class="td-panel-h"><h2>🎯 Practice to 100: Grade ' + esc(C.grade) + '</h2><a class="td-linkbtn" href="g23-practice.html?preview=1&grade=' + esc(C.grade) + '" target="_blank" rel="noopener">See every skill ↗</a></div><p class="td-sub">' + plural(all.length, 'skill') + ' in ' + plural(mods.length, 'topic') + '. ' + (idle === mods.length ? 'Nobody has started yet: students find them on their home page.' : idle ? plural(idle, 'topic') + ' not started by anyone ' + (idle === 1 ? 'is' : 'are') + ' not shown.' : '') + '</p></section>' : '');
   }
   routes['class'] = function (code) {
     var C = S.cls(code); if (!C) { location.hash = '#classes'; return; }
@@ -391,7 +395,12 @@
       var G = grade(String(b.grade)); G.built++; G.skills += sk.length;
       put(G, { kind: 'built', id: b.id, info: b, title: b.title, strand: b.strand, standard: b.standard || '', skills: sk });
     });
+    TOPICS.forEach(function (t) {
+      var sk = PR.filter(function (p) { return p.module === t.id; }), G = grade(String(t.grade)); G.skills += sk.length; G.topics = (G.topics || 0) + 1;
+      put(G, { kind: 'topic', id: t.id, info: t, title: t.title, strand: t.strand, standard: t.standard, skills: sk });
+    });
     PL.forEach(function (p) {
+      if (TOPICS.some(function (t) { return planKey(t) === 'p:' + p.grade + ':' + p.standard; })) return;
       var G = grade(String(p.grade)); G.planned++; put(G, { kind: 'planned', title: p.title, strand: p.strand, standard: p.standard, tool: p.tool });
     });
     return Object.keys(g).sort(natCmp).map(function (k) {
@@ -426,19 +435,19 @@
     var lessonUrl = function (mode) { return 'g23.html?guest=1&m=' + encodeURIComponent(c.id) + '&mode=' + mode; };
     var find = [c.title, c.standard, c.strand, c.id].concat(c.skills.map(function (p) { return p.title + ' ' + (p.blurb || ''); })).join(' ').toLowerCase();
     return '<details class="lb-mod" data-find="' + esc(find) + '"><summary class="lb-sum"><span class="lb-ic" aria-hidden="true">' + esc(c.info.icon || '•') + '</span><span class="lb-t"><b>' + esc(c.title) + '</b><small>' + esc(c.standard) + ' · <code>' + esc(c.id) + '</code></small></span>' +
-      '<span class="lb-chip built">✓ Lesson</span><span class="lb-chip' + (c.skills.length ? ' built' : ' planned') + '">' + (c.skills.length ? '🎯 ' + plural(c.skills.length, 'skill') : 'Practice planned') + '</span></summary>' +
-      '<div class="lb-body"><div class="td-actrow"><span class="lb-lab">Preview the lesson:</span>' +
+      (c.kind === 'topic' ? '<span class="lb-chip planned">Lesson planned</span>' : '<span class="lb-chip built">✓ Lesson</span>') + '<span class="lb-chip' + (c.skills.length ? ' built' : ' planned') + '">' + (c.skills.length ? '🎯 ' + plural(c.skills.length, 'skill') : 'Practice planned') + '</span></summary>' +
+      '<div class="lb-body"><div class="td-actrow">' + (c.kind === 'topic' ? '<span class="lb-lab">Practice only: the lesson is not built yet.</span><span class="td-spacer"></span><button type="button" class="td-btn xs primary" data-prac="' + esc(c.id) + '">Assign practice…</button>' : '<span class="lb-lab">Preview the lesson:</span>' +
       ['adaptive', 'introduce', 'practice', 'assess'].map(function (m) { return '<a class="td-btn xs ghost" href="' + lessonUrl(m) + '" target="_blank" rel="noopener">' + MODEN[m] + ' ↗</a>'; }).join('') +
-      '<span class="td-spacer"></span><button type="button" class="td-btn xs primary" data-assign="' + esc(c.id) + '">Assign…</button><a class="td-btn xs ghost" href="#studio/' + esc(c.id) + '">Studio</a></div>' +
+      '<span class="td-spacer"></span><button type="button" class="td-btn xs primary" data-assign="' + esc(c.id) + '">Assign…</button><a class="td-btn xs ghost" href="#studio/' + esc(c.id) + '">Studio</a>') + '</div><div class="lb-pform"></div>' +
       (c.skills.length ? '<ol class="lb-skills">' + c.skills.map(function (p) {
         return '<li data-find="' + esc((p.title + ' ' + (p.blurb || '')).toLowerCase()) + '"><span class="lb-sk-ic" aria-hidden="true">' + esc(p.icon || '🎯') + '</span><span class="lb-t"><b>' + esc(p.title) + '</b>' + (p.blurb ? '<small>' + esc(p.blurb) + '</small>' : '') + '</span><code class="lb-id">' + esc(p.id) + '</code><a class="td-btn xs ghost" href="g23-practice.html?preview=1&s=' + encodeURIComponent(p.id) + '" target="_blank" rel="noopener">Try ↗</a></li>';
       }).join('') + '</ol>' : '<p class="td-empty">Practice to 100 is not built for this lesson yet.</p>') + '</div></details>';
   }
   routes.library = function (gsel) {
-    var G = libGrades(), tot = { built: 0, skills: 0, planned: 0 };
-    G.forEach(function (g) { tot.built += g.built; tot.skills += g.skills; tot.planned += g.planned; });
+    var G = libGrades(), tot = { built: 0, skills: 0, planned: 0, topics: 0 };
+    G.forEach(function (g) { tot.built += g.built; tot.skills += g.skills; tot.planned += g.planned; tot.topics += g.topics || 0; });
     gsel = gsel || '';
-    var h = head('All grades', 'Everything, grade by grade', tot.built + ' lessons built, with ' + tot.skills + ' practice skills. ' + tot.planned + ' more concepts are planned (shown greyed out). Open a concept to preview its lesson or try any practice skill as a teacher.');
+    var h = head('All grades', 'Everything, grade by grade', tot.skills + ' practice skills: ' + tot.built + ' concepts with a lesson and ' + tot.topics + ' practice topics whose lesson is still planned.' + (tot.planned ? ' ' + tot.planned + ' more concepts are planned (shown greyed out).' : '') + ' Open a concept to preview its lesson or try any practice skill as a teacher.');
     h += '<div class="td-toolbar lb-bar"><div class="lb-grades" role="group" aria-label="Grade">' + [['', 'All']].concat(G.map(function (g) { return [g.grade, 'G' + g.grade]; })).map(function (x) {
       return '<a class="lb-g" href="#library' + (x[0] ? '/' + x[0] : '') + '" aria-current="' + (x[0] === gsel ? 'true' : 'false') + '">' + x[1] + '</a>'; }).join('') + '</div>' +
       '<input class="td-input lb-q" id="lbq" type="search" placeholder="Search concepts, skills or standards" aria-label="Search concepts, skills or standards" value="' + esc(LIB.q) + '">' +
@@ -447,7 +456,7 @@
     h += '<details class="td-panel lb-pending" id="lbpend"' + (gsel ? '' : ' open') + '><summary><h2>Pending work (from NEXT.md)</h2></summary><div id="lbnext"><p class="td-empty">Loading NEXT.md…</p></div></details>';
     h += G.filter(function (g) { return !gsel || g.grade === gsel; }).map(function (g) {
       return '<section class="td-panel lb-grade" data-grade="' + g.grade + '"><div class="td-panel-h"><h2>Grade ' + esc(g.grade) + (g.grade === '9' ? ' · Integrated Math I' : g.grade === '10' ? ' · Integrated Math II' : '') + '</h2>' +
-        '<span class="td-sub">' + plural(g.built, 'lesson') + ' built · ' + plural(g.skills, 'practice skill') + (g.planned ? ' · ' + g.planned + ' planned' : '') + '</span></div>' +
+        '<span class="td-sub">' + plural(g.built, 'lesson') + (g.topics ? ' · ' + plural(g.topics, 'practice topic') : '') + ' · ' + plural(g.skills, 'practice skill') + (g.planned ? ' · ' + g.planned + ' planned' : '') + '</span></div>' +
         g.strands.map(function (s) { return '<div class="lb-strand"><h3>' + esc(s) + '</h3>' + g.byStrand[s].map(libConcept).join('') + '</div>'; }).join('') + '</section>';
     }).join('');
     h += '<p class="td-sub" id="lbnone" hidden>Nothing matches that search.</p>';
@@ -468,6 +477,7 @@
     $('#lbpl').onchange = function () { LIB.planned = this.checked; filter(); };
     $('#lbopen').onclick = function () { $$('details.lb-mod', main).forEach(function (d) { if (!d.hidden) d.open = true; }); };
     $('#lbclose').onclick = function () { $$('details.lb-mod', main).forEach(function (d) { d.open = false; }); };
+    $$('[data-prac]', main).forEach(function (b) { b.onclick = function () { var box = $('.lb-pform', b.closest('.lb-body')); if (box.firstChild) { box.innerHTML = ''; return; } box.appendChild(practiceForm({ module: b.dataset.prac })); }; });
     $$('[data-assign]', main).forEach(function (b) { b.onclick = function () { toCurriculum({ module: b.dataset.assign }); }; });
     filter();
     fetch('NEXT.md', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (md) {
@@ -486,7 +496,7 @@
   function practiceForm(o) {
     o = o || {};
     var sk = skillsOf(o.module), pick = o.pick && o.pick.length ? o.pick : sk.map(function (p) { return p.id; });
-    var gr = String(((window.G23_BUILT || []).filter(function (x) { return x.id === o.module; })[0] || {}).grade || ''), byGr = gr && S.classes().filter(function (c) { return String(c.grade) === gr; })[0];
+    var gr = String(binfo(o.module).grade || ''), byGr = gr && S.classes().filter(function (c) { return String(c.grade) === gr; })[0];
     var C = S.cls(o.cls) || (byGr && !(curCls() && String(curCls().grade) === gr) ? byGr : curCls()), tgt = +S.pref('ptarget') || 80, uid = 'pf' + Math.random().toString(36).slice(2, 7);
     var f = document.createElement('form'); f.className = 'pf'; f.setAttribute('aria-label', 'Assign practice');
     f.innerHTML = '<div class="pf-h"><b>Assign practice</b><span class="td-sub">Students practise these skills until each score reaches the target. No lesson is assigned.</span></div>' +
@@ -559,7 +569,9 @@
   function gmConcepts() {
     var PR = window.G23_PRACTICE || [], out = [];
     BUILT.forEach(function (b) { out.push({ id: b.id, kind: 'built', info: b, title: b.title, grade: String(b.grade), strand: b.strand, standard: b.standard || '', after: b.after || [], skills: PR.filter(function (p) { return p.module === b.id; }).sort(function (x, y) { return (x.order || 0) - (y.order || 0); }) }); });
-    (window.K10_PLANNED || []).forEach(function (p) { out.push({ id: 'p:' + p.grade + ':' + p.standard, kind: 'planned', info: { icon: '' }, title: p.title, grade: String(p.grade), strand: p.strand, standard: p.standard, tool: p.tool, after: [], skills: [] }); });
+    // a practice topic takes its planned line's id, so the research links and order still apply
+    var had = {}; TOPICS.forEach(function (t) { had[planKey(t)] = 1; out.push({ id: planKey(t), mod: t.id, kind: 'topic', info: t, title: t.title, grade: String(t.grade), strand: t.strand, standard: t.standard, after: (t.after || []).map(function (a) { var o = TOPICS.filter(function (x) { return x.id === a; })[0]; return o ? planKey(o) : a; }), skills: skillsOf(t.id) }); });
+    (window.K10_PLANNED || []).forEach(function (p) { if (had['p:' + p.grade + ':' + p.standard]) return; out.push({ id: 'p:' + p.grade + ':' + p.standard, kind: 'planned', info: { icon: '' }, title: p.title, grade: String(p.grade), strand: p.strand, standard: p.standard, tool: p.tool, after: [], skills: [] }); });
     // research links (curriculum/k10/progressions.js) replace the uncited catalog `after` lists for the map
     var PG = window.K10_PROGRESSIONS; if (PG && PG.links) out.forEach(function (c) {
       var pre = PG.links.filter(function (l) { return l.to === c.id && (l.type === 'prerequisite' || l.type === 'cross-grade'); }).map(function (l) { return l.from; });
@@ -587,11 +599,11 @@
   // progress on one concept for the current view: nobody (curriculum only), a whole class, or one student
   function gmProgress(c, C, sid) {
     var r = { teeth: c.skills.map(function () { return 0; }), hub: 0, hubStyle: 'none', secure: 0, started: 0, n: 0, pr: null, avg: null };
-    if (c.kind !== 'built' || !C) return r;
+    if (c.kind === 'planned' || !C) return r;
     var studs = sid ? C.students.filter(function (s) { return s.sid === sid; }) : C.students; r.n = studs.length;
     r.teeth = c.skills.map(function (p) { var t = 0; studs.forEach(function (st) { var x = S.practice && S.practice(st.sid, p.id); t += x ? x.score : 0; }); return studs.length ? Math.round(t / studs.length) : 0; });
     r.avg = r.teeth.length ? Math.round(r.teeth.reduce(function (a, b) { return a + b; }, 0) / r.teeth.length) : null;
-    var styles = studs.map(function (st) { return gmHubStyle(evid(st.sid, c.id)); });
+    var styles = studs.map(function (st) { return c.kind === 'built' ? gmHubStyle(evid(st.sid, c.id)) : 'none'; });
     r.secure = styles.filter(function (x) { return x === 'secure' || x === 'transfer'; }).length; r.started = styles.filter(function (x) { return x !== 'none'; }).length;
     if (sid) { r.hubStyle = styles[0]; r.hub = null; }
     else { r.hub = studs.length ? r.secure / studs.length : 0; r.hubStyle = r.secure === studs.length && studs.length ? 'secure' : r.started ? 'developing' : 'none'; }
@@ -615,8 +627,8 @@
     var inG = all.filter(function (c) { return c.grade === grade; }), strands = [];
     inG.slice().sort(function (a, b) { return natCmp(a.standard, b.standard); }).forEach(function (c) { if (strands.indexOf(c.strand) < 0) strands.push(c.strand); });
     var asm = strands.map(function (s) { var list = gmOrder(inG.filter(function (c) { return c.strand === s; }), grade + '|' + s); return { strand: s, list: list, P: list.map(function (c) { return gmProgress(c, C, GM.sid); }) }; });
-    var built = inG.filter(function (c) { return c.kind === 'built'; }), teethN = 0, teethDone = 0, secN = 0, hubN = 0;
-    asm.forEach(function (a) { a.P.forEach(function (P, i) { if (a.list[i].kind !== 'built') return; teethN += P.teeth.length; teethDone += P.teeth.filter(function (x) { return x >= 100; }).length; secN += P.secure; hubN += P.n; }); });
+    var built = inG.filter(function (c) { return c.kind !== 'planned'; }), teethN = 0, teethDone = 0, secN = 0, hubN = 0;
+    asm.forEach(function (a) { a.P.forEach(function (P, i) { if (a.list[i].kind === 'planned') return; teethN += P.teeth.length; teethDone += P.teeth.filter(function (x) { return x >= 100; }).length; if (a.list[i].kind === 'built') { secN += P.secure; hubN += P.n; } }); });
     var tabs = '<nav class="gm-tabs" aria-label="Curriculum views"><a href="#curriculum/g/' + grade + '" aria-current="page">⚙ Gear map</a><a href="#curriculum/list">Search and assign</a></nav>';
     var h = head('Curriculum', 'Grade ' + esc(grade) + (grade === '9' ? ' · Integrated Math I' : grade === '10' ? ' · Integrated Math II' : '') + ': the machine',
       'Each concept is a gear. Its teeth are its practice skills; its centre is understanding shown in the lesson. Gears that fit together come one after the other. ' + plural(built.length, 'concept') + ' built' + (inG.length > built.length ? ', ' + (inG.length - built.length) + ' planned' : '') + '.', '');
@@ -636,7 +648,7 @@
       '<figure>' + G23Gear.figure({ planned: true, size: 64, label: 'planned' }) + '<figcaption>Dashed = planned</figcaption></figure></div>' +
       '<p class="td-sub">For a class, a tooth shows the class average on that skill and the centre fills with the share of students who are secure. Practice never fills the centre: understanding comes from the lesson evidence.</p></details>';
     h += asm.map(function (a, ai) {
-      var nb = a.list.filter(function (c) { return c.kind === 'built'; }).length;
+      var nb = a.list.filter(function (c) { return c.kind !== 'planned'; }).length;
       return '<section class="td-panel gm-asm" data-a="' + ai + '"><div class="td-panel-h"><h2>' + esc(a.strand) + '</h2><span class="td-sub">' + plural(nb, 'concept') + ' built' + (a.list.length > nb ? ' · ' + (a.list.length - nb) + ' planned' : '') + '</span></div>' +
         '<div class="gm-svg" data-a="' + ai + '"></div><ol class="gm-list">' + a.list.map(function (c, i) {
           var P = a.P[i], st = c.kind === 'planned' ? 'Planned' : who ? (who === 'student' ? G23Gear.state(P.teeth, P.hubStyle).label : 'Practice ' + P.avg + ' · ' + P.secure + '/' + P.n + ' secure') : plural(c.skills.length, 'skill');
@@ -648,7 +660,7 @@
     function draw() {
       $$('.gm-svg', main).forEach(function (box) {
         var a = asm[+box.dataset.a], w = Math.max(280, box.clientWidth);
-        box.innerHTML = G23Gear.assembly(a.list.map(function (c, i) { var P = a.P[i]; return { teeth: c.kind === 'built' && c.skills.length ? P.teeth : null, hub: P.hub, hubStyle: P.hubStyle, icon: c.info.icon, num: i + 1, planned: c.kind === 'planned', label: gmLabel(c, P, i + 1, who) }; }), w, { label: a.strand + ' gears' }).svg;
+        box.innerHTML = G23Gear.assembly(a.list.map(function (c, i) { var P = a.P[i]; return { teeth: c.kind !== 'planned' && c.skills.length ? P.teeth : null, hub: P.hub, hubStyle: P.hubStyle, icon: c.info.icon, num: i + 1, planned: c.kind === 'planned', label: gmLabel(c, P, i + 1, who) }; }), w, { label: a.strand + ' gears' }).svg;
         G23Gear.still(box);
       });
       $$('.gr-gear', main).forEach(function (gEl) {
@@ -671,7 +683,7 @@
       var before = c.after.map(rel).filter(Boolean), after = all.filter(function (x) { return x.after.indexOf(c.id) >= 0; });
       var stl = c.kind === 'planned' ? 'Planned' : G23Gear.state(P.teeth, P.hubStyle).label;
       var x = '<button type="button" class="gm-x td-linkbtn" aria-label="Close">✕ Close</button><div class="gm-dgrid"><div class="gm-big">' +
-        G23Gear.figure({ teeth: c.kind === 'built' && c.skills.length ? P.teeth : null, hub: P.hub, hubStyle: P.hubStyle, icon: c.info.icon, planned: c.kind === 'planned', size: 200, label: gmLabel(c, P, i + 1, who) }) + '</div><div>' +
+        G23Gear.figure({ teeth: c.kind !== 'planned' && c.skills.length ? P.teeth : null, hub: P.hub, hubStyle: P.hubStyle, icon: c.info.icon, planned: c.kind === 'planned', size: 200, label: gmLabel(c, P, i + 1, who) }) + '</div><div>' +
         '<div class="td-kicker">' + esc(a.strand) + ' · Grade ' + esc(c.grade) + ' · ' + esc(c.standard) + '</div><h2 class="gm-h">' + (i + 1) + '. ' + esc(c.title) + '</h2>';
       if (c.kind === 'planned') {
         x += '<p class="td-sub">Planned: the lesson and its practice skills are not built yet.' + (c.tool ? ' Likely tool: ' + esc(c.tool) + '.' : '') + ' (Draft list in <code>curriculum/k10/planned.js</code>.)</p>';
@@ -681,10 +693,10 @@
           var pr = P.avg || 0, un = Math.round(100 * P.secure / P.n), sig = pr >= 70 && un < 50 ? 'Practice is strong but few students have shown understanding. Try the lesson in Introduce or Adaptive mode, or a concept task.' : pr < 50 && un >= 70 ? 'Understanding is secure but practice is low. Assign the practice skills for fluency.' : pr >= 70 && un >= 70 ? 'Both are strong. Offer stretch or transfer problems, or move on.' : P.started || pr ? 'Both are still building. Check the concepts it builds on (below) and gather more evidence.' : '';
           if (sig) x += '<p class="gm-sig">' + esc(sig) + '</p>';
         }
-        x += '<div class="td-actrow"><button type="button" class="td-btn sm primary" id="gmAssign">Assign the lesson…</button>' +
+        x += c.kind === 'topic' ? '<p class="td-sub">Practice is ready. The lesson for this concept is planned, so its centre stays empty for now.</p>' : '<div class="td-actrow"><button type="button" class="td-btn sm primary" id="gmAssign">Assign the lesson…</button>' +
           ['introduce', 'practice', 'assess'].map(function (m) { return '<a class="td-btn sm ghost" href="g23.html?guest=1&m=' + encodeURIComponent(c.id) + '&mode=' + m + '" target="_blank" rel="noopener">Preview ' + MODEN[m] + ' ↗</a>'; }).join('') +
           '<a class="td-btn sm ghost" href="#studio/' + esc(c.id) + '">Studio</a>' + (C ? '<a class="td-btn sm ghost" href="#class/' + C.code + '">Class grid</a>' : '') + '</div>';
-        var pas = C ? S.practiceAssignments(C.code).filter(function (pa) { return pa.module === c.id; }) : [];
+        var pas = C ? S.practiceAssignments(C.code).filter(function (pa) { return pa.module === (c.mod || c.id); }) : [];
         if (pas.length) x += '<p class="gm-pas">🎯 ' + pas.map(function (pa) { return 'Practice goal: ' + plural(pa.skills.length, 'skill') + ', target ' + pa.target + (pa.due ? ', due ' + esc(dueText(pa.due)) : ''); }).join(' · ') + ' <a href="#class/' + C.code + '">Track</a></p>';
         if (c.skills.length) x += '<div class="td-actrow"><button type="button" class="td-btn sm gm-pbtn" data-pick="">🎯 Assign practice only…</button><span class="td-sub">Skills with a target score (70 to 100), no lesson.</span></div><div class="gm-pform"></div>';
         x += c.skills.length ? '<h3 class="gm-h3">Teeth: ' + plural(c.skills.length, 'practice skill') + (who ? ' <small>(' + (who === 'class' ? 'class average' : 'score') + ')</small>' : '') + '</h3><ol class="gm-skills">' + c.skills.map(function (p, k) {
@@ -699,7 +711,7 @@
       x += '</div></div>';
       d.innerHTML = x; $('.gm-asm[data-a="' + ai + '"]', main).appendChild(d);
       $('.gm-x', d).onclick = function () { d.remove(); if (gEl) { gEl.classList.remove('sel'); gEl.focus(); } history.replaceState(null, '', '#curriculum/g/' + grade); };
-      $$('.gm-pbtn', d).forEach(function (b) { b.onclick = function () { var box = $('.gm-pform', d); box.innerHTML = ''; box.appendChild(practiceForm({ module: c.id, pick: b.dataset.pick ? [b.dataset.pick] : null, cls: C ? C.code : undefined, sids: GM.sid ? [GM.sid] : undefined })); box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); var first = box.querySelector('input'); if (first) first.focus(); }; });
+      $$('.gm-pbtn', d).forEach(function (b) { b.onclick = function () { var box = $('.gm-pform', d); box.innerHTML = ''; box.appendChild(practiceForm({ module: c.mod || c.id, pick: b.dataset.pick ? [b.dataset.pick] : null, cls: C ? C.code : undefined, sids: GM.sid ? [GM.sid] : undefined })); box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); var first = box.querySelector('input'); if (first) first.focus(); }; });
       if ($('#gmAssign', d)) $('#gmAssign', d).onclick = function () { toCurriculum({ module: c.id, cls: C ? C.code : undefined, sids: GM.sid ? [GM.sid] : undefined }); };
       history.replaceState(null, '', '#curriculum/g/' + grade + '/' + encodeURIComponent(c.id));
       d.scrollIntoView({ block: 'nearest', behavior: 'smooth' });

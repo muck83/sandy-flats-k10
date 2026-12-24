@@ -18,12 +18,14 @@
       { sid: 'e04', name: 'Kofi', pic: '🐨', sim: 1 }, { sid: 'e05', name: 'Hana', pic: '🐳', sim: 1 }, { sid: 'e06', name: 'Lucas', pic: '🦜', sim: 1 },
       { sid: 'e07', name: 'Elena', pic: '🐞', sim: 1 }, { sid: 'e08', name: 'Yusuf', pic: '🦔', sim: 1 }
     ] },
-    // demo classes for the Grade 4-10 flagships: three empty students each, yours to try (no simulated history)
+    // demo classes for Grades 4-10: three empty students each, yours to try. DEMO8 also has seven simulated students (g23/seed-desk.js) for the Practice Desk
     DEMO4: { code: 'DEMO4', name: 'Grade 4 Demo', teacher: 'Demo Teacher', grade: '4', students: [{ sid: 'g401', name: 'Maya', pic: '🦊' }, { sid: 'g402', name: 'Idris', pic: '🐢' }, { sid: 'g403', name: 'Chloe', pic: '🐼' }] },
     DEMO5: { code: 'DEMO5', name: 'Grade 5 Demo', teacher: 'Demo Teacher', grade: '5', students: [{ sid: 'g501', name: 'Tariq', pic: '🦁' }, { sid: 'g502', name: 'Aiko', pic: '🐬' }, { sid: 'g503', name: 'Ben', pic: '🦉' }] },
     DEMO6: { code: 'DEMO6', name: 'Grade 6 Demo', teacher: 'Demo Teacher', grade: '6', students: [{ sid: 'g601', name: 'Zara', pic: '🐝' }, { sid: 'g602', name: 'Diego', pic: '🐙' }, { sid: 'g603', name: 'Amina', pic: '🦒' }] },
     DEMO7: { code: 'DEMO7', name: 'Grade 7 Demo', teacher: 'Demo Teacher', grade: '7', students: [{ sid: 'g701', name: 'Leo', pic: '🐧' }, { sid: 'g702', name: 'Nadia', pic: '🦋' }, { sid: 'g703', name: 'Sami', pic: '🐨' }] },
-    DEMO8: { code: 'DEMO8', name: 'Grade 8 Demo', teacher: 'Demo Teacher', grade: '8', students: [{ sid: 'g801', name: 'Ines', pic: '🐳' }, { sid: 'g802', name: 'Karim', pic: '🦜' }, { sid: 'g803', name: 'Grace', pic: '🐞' }] },
+    DEMO8: { code: 'DEMO8', name: 'Grade 8 Demo', teacher: 'Demo Teacher', grade: '8', students: [{ sid: 'g801', name: 'Ines', pic: '🐳' }, { sid: 'g802', name: 'Karim', pic: '🦜' }, { sid: 'g803', name: 'Grace', pic: '🐞' },
+      { sid: 'g804', name: 'Haruto', pic: '🦊', sim: 1 }, { sid: 'g805', name: 'Lina', pic: '🐢', sim: 1 }, { sid: 'g806', name: 'Marcus', pic: '🐼', sim: 1 }, { sid: 'g807', name: 'Farah', pic: '🦁', sim: 1 },
+      { sid: 'g808', name: 'Tomas', pic: '🐬', sim: 1 }, { sid: 'g809', name: 'Adaeze', pic: '🦉', sim: 1 }, { sid: 'g810', name: 'Bilal', pic: '🐝', sim: 1 }] },
     DEMO9: { code: 'DEMO9', name: 'Grade 9 Demo', teacher: 'Demo Teacher', grade: '9', students: [{ sid: 'g901', name: 'Rami', pic: '🦔' }, { sid: 'g902', name: 'Mei', pic: '🦊' }, { sid: 'g903', name: 'Jonas', pic: '🐢' }] },
     DEMO10: { code: 'DEMO10', name: 'Grade 10 Demo', teacher: 'Demo Teacher', grade: '10', students: [{ sid: 'g1001', name: 'Salma', pic: '🐼' }, { sid: 'g1002', name: 'Theo', pic: '🦁' }, { sid: 'g1003', name: 'Rania', pic: '🐬' }] }
   };
@@ -92,6 +94,36 @@
     /* Practice to 100: one record per student and skill (current score, best, counts, recent questions) */
     practice: function (sid, skill) { return get('pr.' + sid + '.' + skill) || null; },
     savePractice: function (sid, skill, rec) { put('pr.' + sid + '.' + skill, rec); return rec; },
+    /* what a student did each day: { 'YYYY-MM-DD': { skill: [questions, right, ms] } }, the last 120 days */
+    practiceDays: function (sid) { return get('pd.' + sid) || {}; },
+    logPractice: function (sid, skill, ok, ms, at) {
+      var d = S.practiceDays(sid), k = S.dayKey(at || Date.now()), c = (d[k] = d[k] || {})[skill] || [0, 0, 0]; d[k][skill] = [c[0] + 1, c[1] + (ok ? 1 : 0), c[2] + (ms || 0)];
+      var ks = Object.keys(d).sort(); while (ks.length > 120) delete d[ks.shift()]; put('pd.' + sid, d);
+    },
+    dayKey: function (t) { var d = new Date(t); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); },
+    /* what a student is on right now: { skill, score, q, ok, run, last: [1, 0, ...], at } */
+    live: function (sid) { return get('plive.' + sid); },
+    setLive: function (sid, o) { o.at = Date.now(); put('plive.' + sid, o); },
+    /* a short permanent code for every skill (three letters, three digits), worked out from its id, so it never changes */
+    skillCode: function (id) { var h = 2166136261, L = 'BCDFGHJKLMNPRSTVWXZ', c = ''; for (var i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; h = (h ^ (h >>> 13)) >>> 0; for (i = 0; i < 3; i++) { c += L[h % 19]; h = Math.floor(h / 19); } return c + ('00' + h % 1000).slice(-3); },
+    skillByCode: function (code) { code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return code.length !== 6 ? null : (window.G23_PRACTICE || []).filter(function (p) { return S.skillCode(p.id) === code; })[0] || null; },
+    /* saved skill sets: { id, title, skills } */
+    skillSets: function () { return get('psets') || []; },
+    saveSkillSet: function (t, skills) { var l = S.skillSets(); l.unshift({ id: 's' + Date.now().toString(36), title: t, skills: skills }); put('psets', l); },
+    dropSkillSet: function (id) { put('psets', S.skillSets().filter(function (x) { return x.id !== id; })); },
+    /* quizzes: { id, cls, sids|null, title, items: [{ skill, level, seed }], due, at }; one try each. Answers: { at, done, ans: [{ ok, v, sa, t, tag }] } */
+    quizzes: function (code) { return (get('quiz') || []).filter(function (q) { return !code || q.cls === code; }); },
+    quiz: function (id) { return S.quizzes().filter(function (q) { return q.id === id; })[0] || null; },
+    addQuiz: function (q) { var l = get('quiz') || []; q.id = q.id || 'q' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36); q.at = q.at || Date.now(); l.unshift(q); put('quiz', l); return q; },
+    dropQuiz: function (id) { put('quiz', (get('quiz') || []).filter(function (q) { return q.id !== id; })); },
+    quizzesFor: function (sid) { var s = S.student(sid); return s ? S.quizzes(s.cls).filter(function (q) { return !q.sids || q.sids.indexOf(sid) >= 0; }) : []; },
+    quizResult: function (qid, sid) { return get('qres.' + qid + '.' + sid); },
+    saveQuizResult: function (qid, sid, r) { put('qres.' + qid + '.' + sid, r); },
+    /* level checks, newest first: [{ at, domains: { name: { grade, n, right } } }], and the one in progress */
+    levels: function (sid) { return get('lvl.' + sid) || []; },
+    saveLevel: function (sid, r) { var l = S.levels(sid); l.unshift(r); put('lvl.' + sid, l.slice(0, 12)); },
+    levelNow: function (sid, r) { if (r === undefined) return get('lvlnow.' + sid); if (r) put('lvlnow.' + sid, r); else del('lvlnow.' + sid); },
+    levelAsk: function (code, on) { var o = get('lvlask') || {}; if (on === undefined) return o[code] || null; if (on) o[code] = Date.now(); else delete o[code]; put('lvlask', o); },
     log: function (kind, data) { var l = get('tlog') || []; var r = Object.assign({ kind: kind, by: S.teacher(), at: Date.now() }, data || {}); l.unshift(r); put('tlog', l.slice(0, 500)); return r; },
     logs: function (kind) { return (get('tlog') || []).filter(function (r) { return !kind || r.kind === kind; }); },
     nudge: function (asg, sid, note) { return S.log('nudge', { asg: asg, sid: sid, note: note || '' }); },
