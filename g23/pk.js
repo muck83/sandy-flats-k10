@@ -147,7 +147,7 @@
     return num(x);
   }
   // a typed string for display: 2 1/3 and 5/8 stacked, long numbers with commas
-  function tidy(t) { return t.replace(/\+ −/g, '− ').replace(/− −/g, '+ '); }
+  function tidy(t) { return t.replace(/\+ −/g, '− ').replace(/− −/g, '+ ').replace(/(^|[=(+−] ?|− )1(?=[a-z](?![a-z]))/g, '$1'); }
   function pretty(x) {
     var s = String(x).trim().replace(/-/g, '−'), m = /^(−?)(\d+) (\d+)\/(\d+)$/.exec(s); if (m) return m[1] + '{{frac:' + m[2] + '|' + m[3] + '|' + m[4] + '}}';
     m = /^(−?)(\d+)\/(\d+)$/.exec(s); if (m) return m[1] + '{{frac:' + m[2] + '|' + m[3] + '}}';
