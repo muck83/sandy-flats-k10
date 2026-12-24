@@ -131,7 +131,7 @@
       };
       W.forEach(function (w) { var t = slug(w[1]); if (!tips[t]) tips[t] = w[2]; });
       q.detect = function (v) { var l = vals(v); if (l && same(l.map(function (x) { return x.v; })) && !notForm(l)) return null; if (l) { l = l.map(function (x) { return x.v; }); for (var i = 0; i < W.length; i++) if (same(l, [].concat(W[i][0]))) return slug(W[i][1]); } return 'slip'; };
-      q.show = function (v) { var l = [].concat(v), i = 0; return q.tpl.replace(/_(?!\{)/g, function () { var x = l[i++]; return pretty(x); }) + (raw.unit ? (/^[%°]/.test(raw.unit) ? '' : ' ') + raw.unit : ''); };
+      q.show = function (v) { var l = [].concat(v), i = 0, sar = /SAR|riyal/i.test((raw.pre || '') + (raw.unit || '')); return (raw.pre ? raw.pre + ' ' : '') + q.tpl.replace(/_(?!\{)/g, function () { var x = l[i++]; return pretty(sar && /^[−-]?\d+\.\d$/.test(String(x)) ? x + '0' : x); }) + (raw.unit ? (/^[%°]/.test(raw.unit) ? '' : ' ') + raw.unit : ''); };
       q.unit = raw.unit || ''; q.pre = raw.pre || '';
       if (raw.ansText) { var sh = q.show; q.show = function (v) { return v === q.ans ? raw.ansText : sh(v); }; }
       q.wrongs = W;
