@@ -30,6 +30,7 @@ Static site, no build step. Plain HTML, CSS and ES5-style JavaScript, served by 
 | `g23/practice.js`, `g23/whiteboard.js` | Practice to 100 runner (scoring, question contract, the whiteboard opening after two misses); whiteboard player |
 | `g23/practice/<module>/` | `_kit.js` (generators, tags, tips, whiteboards) plus one file per skill |
 | `g23/tools/` | checks and helpers (below) |
+| `gdc.html`, `gdc/` | Key Trainer for IB Maths AI HL: two original calculators (Falcon follows the fx-CG100 steps, Oryx the TI-Nspire CX II) and 60 skills. Separate from the lessons; not narrated. `course.js` is the content, `ops.js` turns a task into key presses. Check with `node gdc/tools/check.js all 25` and `node gdc/tools/walk.js`. |
 | `curriculum/grade2-3/` | Grade 2–3 curriculum map, IXL crosswalk (codes only), demo guide, teacher guide, lesson↔practice proposal |
 | `curriculum/k10/` | research brief, flagship build brief, build-out plan, overview |
 
