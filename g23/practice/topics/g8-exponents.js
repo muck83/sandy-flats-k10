@@ -76,9 +76,13 @@
         return { text: 'What is n?', math: M + ' = ' + p(k, b, tot), ans: x, pre: 'n =', chk: t === 0 ? tot - a : t === 2 ? tot / a : /^n/.test(st[0]) ? tot + a : a - tot, wrong: W, steps: st };
       } },
       { id: 'compare', title: 'Which are equal?', blurb: 'Spot the same value in another form', make: function (k, L) {
-        var b = k.pick(L < 3 ? [2, 3, 5, 7, 10] : [2, 3, 5]), e = L < 3 ? k.int(4, 9) : k.nz(-8, 8, 1), forms = function (e) { var a = k.int(1, 6), d = k.int(2, 5), l = [p(k, b, e - a || 1) + ' × ' + p(k, b, e - a ? a : e - 1), p(k, b, e + d) + ' ÷ ' + p(k, b, d)]; [2, 3].forEach(function (q) { if (e % q === 0 && Math.abs(e) > q) l.push('(' + p(k, b, e / q) + ')^{' + q + '}'); }); if (L > 2) { if (e < 0) l.push(k.f(1, p(k, b, -e))); else l.push(k.f(1, p(k, b, -e))); l.push(k.f(p(k, b, a), p(k, b, a - e))); } return l; };
-        var ok = k.pick(forms(e)), near = until(function () { var l = k.some([e + 1, e - 1, -e, e + 2, e - 2].filter(function (x) { return x && Math.abs(x) !== 1; }), 3).map(function (x) { return [k.pick(forms(x)), x]; }); var h = l.map(function (x) { return x[0]; }).concat([ok]); return h.every(function (y, i) { return h.indexOf(y) === i; }) && !/\^\{(0|1)\}/.test(h.join()) ? l : null; });
-        if (/\^\{0\}/.test(ok)) ok = p(k, b, e + 3) + ' ÷ ' + p(k, b, 3); if (/\^\{1\}/.test(ok)) ok = p(k, b, e + 3) + ' ÷ ' + p(k, b, 3); if (/\^\{0\}|\^\{1\}/.test(ok)) ok = p(k, b, e - 2) + ' × ' + p(k, b, 2);
+        var b = k.pick(L < 3 ? [2, 3, 5, 7, 10] : [2, 3, 5]), e = L < 3 ? k.int(4, 9) : k.nz(-8, 8, 1), forms = function (e) {
+          var l = [], bad = function (x) { return x === 0 || x === 1; };
+          for (var a = 2; a <= 6; a++) { if (!bad(e - a) && (L > 2 || e > a)) l.push(p(k, b, e - a) + ' × ' + p(k, b, a)); if (!bad(e + a)) l.push(p(k, b, e + a) + ' ÷ ' + p(k, b, a)); if (L > 2 && a - e > 1) l.push(k.f(p(k, b, a), p(k, b, a - e))); }
+          [2, 3].forEach(function (q) { if (e % q === 0 && Math.abs(e) > q) l.push('(' + p(k, b, e / q) + ')^{' + q + '}', '(' + p(k, b, e / q) + ')^{' + q + '}'); });
+          if (L > 2 && e < 0) l.push(k.f(1, p(k, b, -e)), k.f(1, p(k, b, -e))); return l;
+        };
+        var ok = k.pick(forms(e)), near = k.some([e + 1, e - 1, -e, e + 2, e - 2].filter(function (x) { return x && x !== 1 && x !== -1 && (L > 2 || x > 1); }), 3).map(function (x) { return [k.pick(forms(x)), x]; });
         var l = uniq(ok, near.map(function (x) { return [x[0], 'uses the wrong exponent rule', 'This is ' + p(k, b, x[1]) + '. Add to multiply, subtract to divide, multiply for a power of a power.']; }));
         return { text: 'Which expression is equal to this one?', math: p(k, b, e), choices: l, chk: ok, steps: ['Write each choice as a single power of ' + b + '.', 'Multiply: add. Divide: subtract. Power of a power: multiply.', ok + ' = ' + p(k, b, e)] };
       } },

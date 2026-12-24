@@ -40,7 +40,7 @@
         w = w.filter(function (q) { return q[0] > 0; });
         // a second way: put the numbers into the expression and let the computer work it out
         var js = e.replace(/\{\{frac:([^|]*)\|([^}]*)\}\}/g, '(($1)/($2))').replace(/−/g, '-').replace(/²/g, '**2').replace(/³/g, '**3').replace(/(\d)([a-z(])/g, '$1*$2').replace(new RegExp(x, 'g'), '(' + (L === 4 && F === 1 ? n + '/' + d : X) + ')').replace(new RegExp(y, 'g'), '(' + Y + ')');
-        return { text: 'Work out the value when ' + given + '.', math: e, ans: val, chk: k.round((new Function('return ' + js))(), 6), wrong: w, steps: ['Put the number in place of the letter: ' + given + '.', L === 3 ? (F === 2 ? 'Brackets first: ' + X + ' + ' + b + ' = ' + (X + b) : 'Exponents first: ' + X + (F ? '³ = ' + X * X * X : '² = ' + X * X)) : 'A number next to a letter or a bracket means multiply. A fraction bar means divide.', st] };
+        return { text: 'Work out the value when ' + given + '.', math: e, ans: val, chk: k.round((new Function('return ' + js))(), 6), wrong: w, tip: 'Put the number in place of the letter. Then work in order: brackets, exponents, × and ÷, + and −.', steps: ['Put the number in place of the letter: ' + given + '.', L === 3 ? (F === 2 ? 'Brackets first: ' + X + ' + ' + b + ' = ' + (X + b) : 'Exponents first: ' + X + (F ? '³ = ' + X * X * X : '² = ' + X * X)) : 'A number next to a letter or a bracket means multiply. A fraction bar means divide.', st] };
       } },
       { id: 'formulas', title: 'Use a formula', blurb: 'A formula is a rule with letters', make: function (k, L) {
         var a, b, c, d, F, P;
