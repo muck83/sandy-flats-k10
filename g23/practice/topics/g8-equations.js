@@ -33,7 +33,7 @@
     skills: [
       { id: 'both', title: 'x on both sides', blurb: '5x + 2 = 3x + 10', make: function (k, L) {
         var a, c, x, b, d, fr = L === 4;
-        do { c = L < 3 ? k.int(1, 5) : k.nz(-6, 6); a = L < 2 ? c + k.int(1, 3) : k.int(2, 9); x = L < 3 ? k.int(2, 9) : k.nz(-9, 9); b = L < 2 ? k.int(1, 9) : k.nz(-12, 12); d = (a - c) * x + b; if (fr) d = k.nz(-12, 12); if (L > 1 && k.flip()) { var t = a; a = c; c = t; t = b; b = d; d = t; } } while (a === c || a === -c || d === 0 || b === d || (L < 2 && d > 40) || (fr && ((d - b) % (a - c) === 0 || Math.abs(a - c) > 9)));
+        do { c = L < 3 ? k.int(1, 5) : k.nz(-6, 6); a = L < 2 ? c + k.int(1, 3) : k.int(2, 9); x = L < 3 ? k.int(2, 9) : k.nz(-9, 9); b = L < 2 ? k.int(1, 9) : k.nz(-12, 12); d = (a - c) * x + b; if (fr) d = k.nz(-12, 12); if (L > 1 && k.flip()) { var t = a; a = c; c = t; t = b; b = d; d = t; } } while (a === c || a === -c || d === 0 || b === 0 || b === d || (L < 2 && d > 40) || (fr && ((d - b) % (a - c) === 0 || Math.abs(a - c) > 9)));
         x = (d - b) / (a - c); var m = { };
         if (L < 2) { var U = Math.max(x, 2.6), i, p1 = [], p2 = []; for (i = 0; i < a; i++) p1.push({ w: U, label: 'x', c: 0 }); p1.push({ w: b * U / x, label: String(b), c: 1 }); for (i = 0; i < c; i++) p2.push({ w: U, label: 'x', c: 0 }); p2.push({ w: d * U / x, label: String(d), c: 1 }); m.fig = k.fig.bar({ rows: [{ parts: p1 }, { parts: p2 }], label: 'Two bars of equal length: ' + a + ' x’s and ' + b + ', and ' + c + ' x’s and ' + d }); }
         return pack(k, 'Solve for x.', lin(k, a, b) + ' = ' + lin(k, c, d), function (v) { return a * v + b - c * v - d; }, x, slips(a, b, c, d), solve(k, a, b, c, d), m);

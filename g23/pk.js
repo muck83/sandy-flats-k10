@@ -11,7 +11,7 @@
   /* ---------- numbers ---------- */
   function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
   function lcm(a, b) { return Math.abs(a * b) / gcd(a, b); }
-  function round(x, d) { var p = Math.pow(10, d || 0); return Math.round((x + (x < 0 ? -1 : 1) * 1e-9) * p) / p; }
+  function round(x, d) { var p = Math.pow(10, d || 0); return Math.round(x * p + (x < 0 ? -1 : 1) * 1e-7) / p; }
   // a number for display: true minus, commas from 10,000, at most 10 decimals
   function num(x, dp) {
     if (typeof x !== 'number') return String(x);
@@ -84,7 +84,7 @@
 
   /* ---------- from an author's question to the runner's contract ---------- */
   function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
-  function words(s) { return String(FR().say(String(s == null ? '' : s).replace(/<br\s*\/?>/g, '. ').replace(/<[^>]*>/g, ' '))).replace(/_{2,}/g, ' blank ').replace(/≤/g, ' is at most ').replace(/≥/g, ' is at least ').replace(/≠/g, ' is not equal to ').replace(/ {2,}/g, ' ').trim(); }
+  function words(s) { return String(FR().say(String(s == null ? '' : s).replace(/<br\s*\/?>/g, '. ').replace(/<\/?[a-z][^>]*>/gi, ' '))).replace(/_{2,}/g, ' blank ').replace(/≤/g, ' is at most ').replace(/≥/g, ' is at least ').replace(/≠/g, ' is not equal to ').replace(/ {2,}/g, ' ').trim(); }
   function figOf(f) { return f == null ? null : { html: typeof f === 'function' ? f() : f }; }
   function node(html) { return { html: html, node: function () { var d = document.createElement('div'); d.className = 'pk-fig'; d.innerHTML = FR().html(html); return d; } }; }
   PK.build = function (raw, sk, L, R) {

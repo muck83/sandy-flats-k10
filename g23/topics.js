@@ -60,8 +60,10 @@ window.G23_TOPICS = [
   {"id":"g8-irrational","title":"Rational and irrational numbers","strand":"The number system","grade":"8","standard":"8.NS.1","also":["8.NS.2"],"icon":"√","after":["g7-rationals"],"topic":true,"plan":"p:8:8.NS.1"},
   {"id":"g8-exponents","title":"Integer exponents","strand":"Expressions and equations","grade":"8","standard":"8.EE.1","also":[],"icon":"⚡","after":["g6-exponents","g7-int-mult"],"topic":true,"plan":"p:8:8.EE.1"},
   {"id":"g8-scientific","title":"Scientific notation","strand":"Expressions and equations","grade":"8","standard":"8.EE.4","also":["8.EE.3"],"icon":"🔭","after":["g8-exponents"],"topic":true,"plan":"p:8:8.EE.4"},
+  {"id":"g8-equations","title":"Equations with variables on both sides","strand":"Expressions and equations","grade":"8","standard":"8.EE.7","also":[],"icon":"⚖️","after":["g7-two-step"],"topic":true,"plan":"p:8:8.EE.7"},
   {"id":"g8-pythagoras","title":"The Pythagorean theorem","strand":"Geometry","grade":"8","standard":"8.G.7","also":["8.G.6","8.G.8"],"icon":"📐","after":["g8-roots"],"topic":true,"plan":"p:8:8.G.7"},
-  {"id":"g8-volume","title":"Cylinders, cones and spheres","strand":"Geometry","grade":"8","standard":"8.G.9","also":[],"icon":"🥫","after":["g6-volume","g7-circles"],"topic":true,"plan":"p:8:8.G.9"}
+  {"id":"g8-volume","title":"Cylinders, cones and spheres","strand":"Geometry","grade":"8","standard":"8.G.9","also":[],"icon":"🥫","after":["g6-volume","g7-circles"],"topic":true,"plan":"p:8:8.G.9"},
+  {"id":"g9-linear-equations","title":"Equations of lines","strand":"Algebra","grade":"9","standard":"A-CED.2","also":["A-REI.10","A-CED.3"],"icon":"📏","after":["g8-slope","g9-equations"],"topic":true,"plan":""}
 ];
 window.G23_PRACTICE = (window.G23_PRACTICE || []).concat([
   {"id":"g4-compare-times.say-it","module":"g4-compare-times","order":1,"title":"Say a fact as a comparison","blurb":"12 = 3 × 4: 12 is 3 times as many as 4","grade":"4","icon":"🧮","topic":true,"std":""},
@@ -677,6 +679,16 @@ window.G23_PRACTICE = (window.G23_PRACTICE || []).concat([
   {"id":"g8-scientific.units","module":"g8-scientific","order":9,"title":"Units and real sizes","blurb":"Sensible units and sensible powers","grade":"8","icon":"🔭","topic":true,"std":""},
   {"id":"g8-scientific.mistake","module":"g8-scientific","order":10,"title":"Find the mistake","blurb":"What went wrong in the working?","grade":"8","icon":"🔭","topic":true,"std":""},
   {"id":"g8-scientific","module":"g8-scientific","order":11,"title":"Mixed review","blurb":"Everything together, getting harder","grade":"8","icon":"🎯","topic":true,"std":""},
+  {"id":"g8-equations.both","module":"g8-equations","order":1,"title":"x on both sides","blurb":"5x + 2 = 3x + 10","grade":"8","icon":"⚖️","topic":true,"std":""},
+  {"id":"g8-equations.like","module":"g8-equations","order":2,"title":"Collect like terms first","blurb":"3x + 4 + 2x = 2x + 19","grade":"8","icon":"⚖️","topic":true,"std":""},
+  {"id":"g8-equations.brackets","module":"g8-equations","order":3,"title":"One bracket","blurb":"3(x + 2) = x + 14","grade":"8","icon":"⚖️","topic":true,"std":""},
+  {"id":"g8-equations.two-brackets","module":"g8-equations","order":4,"title":"Brackets on both sides","blurb":"4(x − 1) = 2(x + 5)","grade":"8","icon":"⚖️","topic":true,"std":""},
+  {"id":"g8-equations.fractions","module":"g8-equations","order":5,"title":"Fraction coefficients","blurb":"Multiply every term to clear the fractions","grade":"8","icon":"⚖️","topic":true,"std":""},
+  {"id":"g8-equations.how-many","module":"g8-equations","order":6,"title":"One, none or infinitely many","blurb":"What happens to the x terms?","grade":"8","icon":"⚖️","topic":true,"std":""},
+  {"id":"g8-equations.make-it","module":"g8-equations","order":7,"title":"Make it none or infinite","blurb":"Fill the box so the equation always works","grade":"8","icon":"⚖️","topic":true,"std":""},
+  {"id":"g8-equations.stories","module":"g8-equations","order":8,"title":"Write an equation and solve","blurb":"When are the two amounts equal?","grade":"8","icon":"⚖️","topic":true,"std":""},
+  {"id":"g8-equations.mistake","module":"g8-equations","order":9,"title":"Find the wrong line","blurb":"Check each line of the working","grade":"8","icon":"⚖️","topic":true,"std":""},
+  {"id":"g8-equations","module":"g8-equations","order":10,"title":"Mixed review","blurb":"Everything together, getting harder","grade":"8","icon":"🎯","topic":true,"std":""},
   {"id":"g8-pythagoras.hyp","module":"g8-pythagoras","order":1,"title":"Find the hypotenuse","blurb":"Two legs are known: a² + b² = c²","grade":"8","icon":"📐","topic":true,"std":""},
   {"id":"g8-pythagoras.leg","module":"g8-pythagoras","order":2,"title":"Find a missing leg","blurb":"The hypotenuse and one leg are known","grade":"8","icon":"📐","topic":true,"std":""},
   {"id":"g8-pythagoras.converse","module":"g8-pythagoras","order":3,"title":"Is it a right triangle?","blurb":"Check three side lengths with a² + b² = c²","grade":"8","icon":"📐","topic":true,"std":""},
@@ -692,5 +704,17 @@ window.G23_PRACTICE = (window.G23_PRACTICE || []).concat([
   {"id":"g8-volume.compound","module":"g8-volume","order":8,"title":"Hemispheres and joined solids","blurb":"Split it into solids you know","grade":"8","icon":"🥫","topic":true,"std":""},
   {"id":"g8-volume.mistake","module":"g8-volume","order":9,"title":"Find the mistake","blurb":"Which line of the working is wrong?","grade":"8","icon":"🥫","topic":true,"std":""},
   {"id":"g8-volume.stories","module":"g8-volume","order":10,"title":"Volume in real life","blurb":"Tanks, cups, piles of sand, balls","grade":"8","icon":"🥫","topic":true,"std":""},
-  {"id":"g8-volume","module":"g8-volume","order":11,"title":"Mixed review","blurb":"Everything together, getting harder","grade":"8","icon":"🎯","topic":true,"std":""}
+  {"id":"g8-volume","module":"g8-volume","order":11,"title":"Mixed review","blurb":"Everything together, getting harder","grade":"8","icon":"🎯","topic":true,"std":""},
+  {"id":"g9-linear-equations.read","module":"g9-linear-equations","order":1,"title":"Slope and y-intercept","blurb":"Read m and b from y = mx + b","grade":"9","icon":"📏","topic":true,"std":""},
+  {"id":"g9-linear-equations.graph","module":"g9-linear-equations","order":2,"title":"Write the equation of a graph","blurb":"Where it crosses, then how it climbs","grade":"9","icon":"📏","topic":true,"std":""},
+  {"id":"g9-linear-equations.on-line","module":"g9-linear-equations","order":3,"title":"Is the point on the line?","blurb":"Every point on a line makes its equation true","grade":"9","icon":"📏","topic":true,"std":""},
+  {"id":"g9-linear-equations.point-slope","module":"g9-linear-equations","order":4,"title":"Point-slope form","blurb":"y − y₁ = m(x − x₁)","grade":"9","icon":"📏","topic":true,"std":""},
+  {"id":"g9-linear-equations.two-points","module":"g9-linear-equations","order":5,"title":"A line through two points","blurb":"Find the slope, then the intercept","grade":"9","icon":"📏","topic":true,"std":""},
+  {"id":"g9-linear-equations.flat-steep","module":"g9-linear-equations","order":6,"title":"Horizontal and vertical lines","blurb":"y = 4 or x = 4","grade":"9","icon":"📏","topic":true,"std":""},
+  {"id":"g9-linear-equations.intercepts","module":"g9-linear-equations","order":7,"title":"Find both intercepts","blurb":"Set x = 0, then set y = 0","grade":"9","icon":"📏","topic":true,"std":""},
+  {"id":"g9-linear-equations.standard","module":"g9-linear-equations","order":8,"title":"Standard form","blurb":"Change between Ax + By = C and y = mx + b","grade":"9","icon":"📏","topic":true,"std":""},
+  {"id":"g9-linear-equations.story","module":"g9-linear-equations","order":9,"title":"Write the equation for a story","blurb":"A starting value and a steady change","grade":"9","icon":"📏","topic":true,"std":""},
+  {"id":"g9-linear-equations.meaning","module":"g9-linear-equations","order":10,"title":"What does the number mean?","blurb":"Slope, intercepts and terms in a story","grade":"9","icon":"📏","topic":true,"std":""},
+  {"id":"g9-linear-equations.mistake","module":"g9-linear-equations","order":11,"title":"Find the mistake","blurb":"Which line of the working goes wrong first?","grade":"9","icon":"📏","topic":true,"std":""},
+  {"id":"g9-linear-equations","module":"g9-linear-equations","order":12,"title":"Mixed review","blurb":"Everything together, getting harder","grade":"9","icon":"🎯","topic":true,"std":""}
 ]);
